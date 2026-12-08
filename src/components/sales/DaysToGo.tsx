@@ -15,7 +15,7 @@ const noChanges = () => () => {};
  * is always right on the day, however long the page has been cached. Shows
  * nothing until the browser has worked it out, so the page never flickers.
  */
-export function DaysToGo({ date }: { date: string }) {
+export function DaysToGo({ date, className = "text-navy", dotClassName = "text-gold" }: { date: string; className?: string; dotClassName?: string }) {
   const words = useSyncExternalStore(
     noChanges,
     () => {
@@ -27,10 +27,10 @@ export function DaysToGo({ date }: { date: string }) {
   if (!words) return null;
   return (
     <>
-      <span aria-hidden="true" className="text-gold">
+      <span aria-hidden="true" className={dotClassName}>
         ·
       </span>
-      <span className="text-navy">{words}</span>
+      <span className={className}>{words}</span>
     </>
   );
 }

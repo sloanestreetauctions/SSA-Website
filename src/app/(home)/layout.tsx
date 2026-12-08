@@ -2,6 +2,7 @@ import { SiteEnd } from "@/components/layout/SiteEnd";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { ViewTransition } from "react";
 import { LiveBar } from "@/components/sales/LiveBar";
+import { RevealOnScroll } from "@/components/layout/RevealOnScroll";
 
 /** Homepage: the same solid navy header as every other page, with the photograph below it. */
 export default function HomeLayout({ children }: LayoutProps<"/">) {
@@ -16,6 +17,7 @@ export default function HomeLayout({ children }: LayoutProps<"/">) {
         </main>
       </ViewTransition>
       <SiteEnd />
+      <RevealOnScroll />
     </div>
   );
 }

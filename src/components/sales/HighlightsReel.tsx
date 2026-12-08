@@ -1,5 +1,7 @@
 import { ObjectPhoto } from "@/components/ui/PhotoToCome";
-import { highlights } from "@/content";
+import { hasPhoto, highlights } from "@/content";
+import { versioned } from "@/lib/photo-version";
+import { Lightbox } from "./Lightbox";
 import { Reel } from "./Reel";
 import { Slideshow } from "./Slideshow";
 
@@ -34,13 +36,20 @@ export function HighlightsReel({ page }: { page: "home" | "auctions" }) {
     const slides = h.items.map((lot, i) => (
       <div key={`${lot.title}-${i}`} className="grid gap-8 md:grid-cols-12 md:items-center md:gap-x-12">
         <div className="bg-paper md:col-span-7">
-          <ObjectPhoto
-            photo={lot.photo}
-            sizes="(min-width: 1280px) 46rem, (min-width: 768px) 58vw, 100vw"
-            frameClassName="aspect-[5/4]"
-            insetWhenWhole
-            priority={i === 0}
-          />
+          <Lightbox
+            title={[lot.maker, lot.title].filter(Boolean).join(", ")}
+            images={[lot.photo, lot.photo2].flatMap((p) => (hasPhoto(p) ? [{ src: versioned(p.image), alt: p.alt ?? "", onWhite: p.onWhite }] : []))}
+          >
+            <PhotoPair
+              first={lot.photo}
+              second={lot.photo2}
+              sizes="(min-width: 1280px) 46rem, (min-width: 768px) 58vw, 100vw"
+              frameClassName="aspect-[5/4]"
+              ground="bg-paper"
+              insetWhenWhole
+              priority={i === 0}
+            />
+          </Lightbox>
         </div>
         <div className="font-serif [font-variation-settings:'opsz'_18] md:col-span-5">
           {lot.maker && <p className="font-sans text-[0.8125rem] tracking-[0.16em] text-ink-soft uppercase">{lot.maker}</p>}
@@ -81,10 +90,12 @@ export function HighlightsReel({ page }: { page: "home" | "auctions" }) {
         {h.items.map((lot, i) => {
           const body = (
             <>
-              <ObjectPhoto
-                photo={lot.photo}
+              <PhotoPair
+                first={lot.photo}
+                second={lot.photo2}
                 sizes="(min-width: 1280px) 22rem, (min-width: 768px) 30vw, 75vw"
                 frameClassName="aspect-[4/5]"
+                ground="bg-ivory"
               />
               <div className="mt-5 font-serif [font-variation-settings:'opsz'_18]">
                 {lot.maker && <p className="font-sans text-[0.8125rem] tracking-[0.14em] text-ink-soft uppercase">{lot.maker}</p>}
@@ -102,7 +113,7 @@ export function HighlightsReel({ page }: { page: "home" | "auctions" }) {
           return (
             <li key={`${lot.title}-${i}`} className="w-[75vw] shrink-0 snap-start sm:w-[45vw] md:w-[calc((100%-3rem)/3)] xl:w-[calc((100%-4.5rem)/4)]">
               {lot.link ? (
-                <a href={lot.link} className="group block hover:[&_h3]:text-navy">
+                <a href={lot.link} className="group/photo group block hover:[&_h3]:text-navy">
                   {body}
                 </a>
               ) : (
@@ -113,5 +124,41 @@ export function HighlightsReel({ page }: { page: "home" | "auctions" }) {
         })}
       </Reel>
     </section>
+  );
+}
+
+type Photo = Parameters<typeof ObjectPhoto>[0]["photo"];
+
+/**
+ * The lot's photograph, with its second photograph (if added) fading in on top
+ * while the pointer is over it. On a white-backed photo the second one sits on
+ * the same ground, so the two never show through each other.
+ */
+function PhotoPair({
+  first,
+  second,
+  ground,
+  ...rest
+}: {
+  first: Photo;
+  second: Photo;
+  ground: string;
+  sizes: string;
+  frameClassName: string;
+  insetWhenWhole?: boolean;
+  priority?: boolean;
+}) {
+  return (
+    <div className="group/photo relative">
+      <ObjectPhoto photo={first} {...rest} />
+      {hasPhoto(second) && (
+        <div
+          aria-hidden="true"
+          className={`absolute inset-0 opacity-0 transition-opacity duration-700 ease-(--ease-gallery) group-hover/photo:opacity-100 motion-reduce:transition-none ${ground}`}
+        >
+          <ObjectPhoto photo={{ ...second, alt: "" }} {...rest} priority={false} />
+        </div>
+      )}
+    </div>
   );
 }

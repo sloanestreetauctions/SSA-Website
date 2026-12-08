@@ -2,6 +2,7 @@ import { SiteEnd } from "@/components/layout/SiteEnd";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { ViewTransition } from "react";
 import { LiveBar } from "@/components/sales/LiveBar";
+import { RevealOnScroll } from "@/components/layout/RevealOnScroll";
 
 /** Content pages: warm ivory header with the navy logo. */
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
@@ -16,6 +17,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
         </main>
       </ViewTransition>
       <SiteEnd />
+      <RevealOnScroll />
     </>
   );
 }

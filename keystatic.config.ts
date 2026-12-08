@@ -206,6 +206,18 @@ export default config({
         },
         { label: "Consignment deadlines" },
       ),
+      nextBar: fields.object(
+        {
+          show: fields.checkbox({
+            label: "Show the next-auction bar",
+            description: "A slim bar across the top of every page with the next sale and how many days to go. Hidden on the day of a sale with live bidding (the Live now bar shows instead).",
+            defaultValue: true,
+          }),
+          label: line("Wording at the start of the bar", "e.g. Next auction"),
+          linkLabel: line("Wording of the link", "e.g. View the sale"),
+        },
+        { label: "Next-auction bar (top of every page)" },
+      ),
       live: fields.object(
         {
           barText: line("Wording at the start of the bar", "e.g. Live now. The sale’s name follows automatically."),
@@ -386,6 +398,11 @@ export default config({
       items: fields.array(
         fields.object({
           photo: objectPhoto("highlights", "Photograph", "Ideally an upright photo of the lot."),
+          photo2: objectPhoto(
+            "highlights",
+            "Second photograph (optional)",
+            "Shown when a visitor points at the lot, and in the enlarged view: e.g. the piece framed, in its box, or on view in the saleroom.",
+          ),
           maker: line("Artist or maker", "e.g. John Wootton (1682–1764)"),
           title: requiredLine("Title of the lot"),
           price: line(

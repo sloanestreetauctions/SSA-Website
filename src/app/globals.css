@@ -271,3 +271,21 @@
     transform: none;
   }
 }
+
+/* --------------------------------------------------------------------------
+   Reveal on scroll (src/components/layout/RevealOnScroll.tsx): sections below
+   the fold rise gently into place. Never applied with reduced motion.
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(1.5rem);
+    transition:
+      opacity 1s var(--ease-gallery),
+      transform 1s var(--ease-gallery);
+  }
+  [data-reveal][data-revealed] {
+    opacity: 1;
+    transform: none;
+  }
+}
