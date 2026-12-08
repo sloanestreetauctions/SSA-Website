@@ -8,6 +8,16 @@
     {
       "cover": {
         "image": "/images/pages/covers/items/0/cover/image.jpg",
+        "alt": "Catalogue cover for The Christmas Auction: a botanical watercolour of a flowering branch and pink fruit, set with jewels including pearl drop earrings, an emerald ring and a ruby and diamond bird brooch",
+        "onWhite": false
+      },
+      "title": "The Christmas Auction",
+      "date": "Thursday 3 December 2026",
+      "link": "https://heyzine.com/flip-book/c9c3cb2e21.html"
+    },
+    {
+      "cover": {
+        "image": "/images/pages/covers/items/1/cover/image.jpg",
         "onWhite": false
       },
       "title": "The October Estates Auction",
@@ -16,7 +26,7 @@
     },
     {
       "cover": {
-        "image": "/images/pages/covers/items/1/cover/image.jpg",
+        "image": "/images/pages/covers/items/2/cover/image.jpg",
         "alt": "Catalogue cover for The September Auction: a black and white photograph of a woman in a wide-brimmed black hat, on a blue ground with diamond drop earrings and a pearl bracelet",
         "onWhite": false
       },
@@ -25,7 +35,7 @@
     },
     {
       "cover": {
-        "image": "/images/pages/covers/items/2/cover/image.jpg",
+        "image": "/images/pages/covers/items/3/cover/image.jpg",
         "alt": "Catalogue cover for The Summer Auction: a painting of the Madonna and Child in an arched frame, set on an embroidered suzani textile with emerald drop earrings",
         "onWhite": false
       },
@@ -34,7 +44,7 @@
     },
     {
       "cover": {
-        "image": "/images/pages/covers/items/3/cover/image.jpg",
+        "image": "/images/pages/covers/items/4/cover/image.jpg",
         "onWhite": false
       },
       "title": "The June Fine Art Auction",
@@ -42,7 +52,7 @@
     },
     {
       "cover": {
-        "image": "/images/pages/covers/items/4/cover/image.jpg",
+        "image": "/images/pages/covers/items/5/cover/image.jpg",
         "onWhite": false
       },
       "title": "The Early Summer Auction",
@@ -50,7 +60,7 @@
     },
     {
       "cover": {
-        "image": "/images/pages/covers/items/5/cover/image.jpg",
+        "image": "/images/pages/covers/items/6/cover/image.jpg",
         "onWhite": false
       },
       "title": "The Spring Fine Art Auction",
@@ -58,7 +68,7 @@
     },
     {
       "cover": {
-        "image": "/images/pages/covers/items/6/cover/image.jpg",
+        "image": "/images/pages/covers/items/7/cover/image.jpg",
         "onWhite": false
       },
       "title": "The March Fine Art Auction",
@@ -66,7 +76,7 @@
     },
     {
       "cover": {
-        "image": "/images/pages/covers/items/7/cover/image.jpg",
+        "image": "/images/pages/covers/items/8/cover/image.jpg",
         "onWhite": false
       },
       "title": "The February Valentine's Fine Art Auction",
@@ -74,7 +84,7 @@
     },
     {
       "cover": {
-        "image": "/images/pages/covers/items/8/cover/image.jpg",
+        "image": "/images/pages/covers/items/9/cover/image.jpg",
         "onWhite": false
       },
       "title": "The Christmas Fine Art Auction",
@@ -82,7 +92,7 @@
     },
     {
       "cover": {
-        "image": "/images/pages/covers/items/9/cover/image.jpg",
+        "image": "/images/pages/covers/items/10/cover/image.jpg",
         "onWhite": false
       },
       "title": "The Baroness Margaret Thatcher, Princely and Noble Estates Auction",
@@ -90,7 +100,7 @@
     },
     {
       "cover": {
-        "image": "/images/pages/covers/items/10/cover/image.jpg",
+        "image": "/images/pages/covers/items/11/cover/image.jpg",
         "onWhite": false
       },
       "title": "The September Fine Art Auction",
@@ -98,7 +108,7 @@
     },
     {
       "cover": {
-        "image": "/images/pages/covers/items/11/cover/image.jpg",
+        "image": "/images/pages/covers/items/12/cover/image.jpg",
         "onWhite": false
       },
       "title": "The Summer Fine Art Auction",
@@ -106,7 +116,7 @@
     },
     {
       "cover": {
-        "image": "/images/pages/covers/items/12/cover/image.jpg",
+        "image": "/images/pages/covers/items/13/cover/image.jpg",
         "onWhite": false
       },
       "title": "The June Auction",
@@ -114,7 +124,7 @@
     },
     {
       "cover": {
-        "image": "/images/pages/covers/items/13/cover/image.jpg",
+        "image": "/images/pages/covers/items/14/cover/image.jpg",
         "onWhite": false
       },
       "title": "The Early Summer Auction",
