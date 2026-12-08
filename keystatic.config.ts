@@ -206,18 +206,6 @@ export default config({
         },
         { label: "Consignment deadlines" },
       ),
-      nextBar: fields.object(
-        {
-          show: fields.checkbox({
-            label: "Show the next-auction bar",
-            description: "A slim bar across the top of every page with the next sale and how many days to go. Hidden on the day of a sale with live bidding (the Live now bar shows instead).",
-            defaultValue: true,
-          }),
-          label: line("Wording at the start of the bar", "e.g. Next auction"),
-          linkLabel: line("Wording of the link", "e.g. View the sale"),
-        },
-        { label: "Next-auction bar (top of every page)" },
-      ),
       live: fields.object(
         {
           barText: line("Wording at the start of the bar", "e.g. Live now. The sale’s name follows automatically."),
