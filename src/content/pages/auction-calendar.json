@@ -45,20 +45,12 @@
       "description": "To include Noble Estates, Old and Modern Masters, Sculpture and Jewellery",
       "viewing": "Friday 20 November | 9:30am - 6:00pm\nSaturday 21 November | 10:00am - 4:00pm\nSunday 22 November | 12:00pm - 4:00pm\nMonday 23 November | 9:30am - 6:00pm\nTuesday 24 November | 9:30am - 6:00pm\nWednesday 25 November | 9:30am - 6:00pm\nThursday 26 November | 9:30am - 8:00pm\nFriday 27 November | 9:30am - 6:00pm\nSaturday 28 November | 10:00am - 4:00pm\nSunday 29 November | 12:00pm - 4:00pm\nMonday 30 November | 9:30am - 6:00pm\nTuesday 1 December | 9:30am - 6:00pm\nWednesday 2 December | 9:30am - 6:00pm\nThursday 3 December | 9:30am - 10:30am",
       "photo": {
+        "image": "/images/pages/calendar/sales/1/photo/image.jpg",
+        "alt": "A highlight from The Christmas Auction: Le Somnambule by René Magritte",
         "onWhite": false
       },
-      "featuredLots": []
-    },
-    {
-      "title": "The Subterranean Sale",
-      "kind": "timed",
-      "date": "2026-11-06",
-      "closingDate": "2026-11-13",
-      "time": "14:00",
-      "photo": {
-        "onWhite": false
-      },
-      "featuredLots": []
+      "featuredLots": [],
+      "catalogueLink": "https://www.sloanestreetauctions.com/catalogue/467a9063ac73db92709de5752709f611/f696df3e52c0cf46109d4cecaabb248f/the-christmas-auction-to-include-noble-estates-old-and-mod/"
     },
     {
       "title": "The October Estates Auction",

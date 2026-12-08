@@ -8,6 +8,78 @@
     {
       "photo": {
         "image": "/images/pages/highlights/items/0/photo/image.jpg",
+        "alt": "Le Somnambule, a 1946 pencil drawing by René Magritte",
+        "onWhite": false
+      },
+      "maker": "René Magritte (Belgian, 1898-1967)",
+      "title": "Le Somnambule, 1946",
+      "price": "£170,000",
+      "sale": "The Christmas Auction, December 2026",
+      "link": "https://www.sloanestreetauctions.com/catalogue/lot/d7b809a0db30c89d5eee18ab8b372136/f696df3e52c0cf46109d4cecaabb248f/the-christmas-auction-to-include-noble-estates-old-an-lot-459/"
+    },
+    {
+      "photo": {
+        "image": "/images/pages/highlights/items/1/photo/image.jpg",
+        "alt": "Marriage Procession, an oil on panel by Ragheb Ayad",
+        "onWhite": false
+      },
+      "maker": "Ragheb Ayad (Egyptian, 1892-1982)",
+      "title": "Marriage Procession, 1941",
+      "price": "£72,000",
+      "sale": "The Christmas Auction, December 2026",
+      "link": "https://www.sloanestreetauctions.com/catalogue/lot/c8d5007e8f9b13caab7791e374c3a261/f696df3e52c0cf46109d4cecaabb248f/the-christmas-auction-to-include-noble-estates-old-an-lot-434/"
+    },
+    {
+      "photo": {
+        "image": "/images/pages/highlights/items/2/photo/image.jpg",
+        "alt": "A Van Cleef & Arpels gold and horn ram’s head bangle and ring",
+        "onWhite": true
+      },
+      "maker": "Van Cleef & Arpels",
+      "title": "A rare yellow gold and moulded horn ram’s head bangle and ring, circa 1960s",
+      "price": "£40,000",
+      "sale": "The Christmas Auction, December 2026",
+      "link": "https://www.sloanestreetauctions.com/catalogue/lot/313ff6e1672f626a55e9633de1c15c1b/f696df3e52c0cf46109d4cecaabb248f/the-christmas-auction-to-include-noble-estates-old-an-lot-212/"
+    },
+    {
+      "photo": {
+        "image": "/images/pages/highlights/items/3/photo/image.jpg",
+        "alt": "Faunes et chèvre, a 1959 colour linocut by Pablo Picasso",
+        "onWhite": false
+      },
+      "maker": "Pablo Picasso (Spanish, 1881-1973)",
+      "title": "Faunes et chèvre (Fauns and goat), 1959",
+      "price": "£38,000",
+      "sale": "The Christmas Auction, December 2026",
+      "link": "https://www.sloanestreetauctions.com/catalogue/lot/71ce5c503ebaca4f0d365df746a28f04/f696df3e52c0cf46109d4cecaabb248f/the-christmas-auction-to-include-noble-estates-old-an-lot-442/"
+    },
+    {
+      "photo": {
+        "image": "/images/pages/highlights/items/4/photo/image.jpg",
+        "alt": "A view of Harrow School, a 1950 ink drawing by Fahrelnissa Zeid",
+        "onWhite": false
+      },
+      "maker": "Fahrelnissa Zeid (Turkish, 1901-1991)",
+      "title": "A view of Harrow School, 1950",
+      "price": "£38,000",
+      "sale": "The Christmas Auction, December 2026",
+      "link": "https://www.sloanestreetauctions.com/catalogue/lot/5ebedbe2c3e67d18cbcfa202ceaf5518/f696df3e52c0cf46109d4cecaabb248f/the-christmas-auction-to-include-noble-estates-old-an-lot-416/"
+    },
+    {
+      "photo": {
+        "image": "/images/pages/highlights/items/5/photo/image.jpg",
+        "alt": "Courtly figures in a capriccio landscape, oil on panel attributed to Domenico Zampieri",
+        "onWhite": false
+      },
+      "maker": "Attributed to Domenico Zampieri (Italian, 1581-1641)",
+      "title": "Courtly figures in an extensive capriccio landscape",
+      "price": "£32,000",
+      "sale": "The Christmas Auction, December 2026",
+      "link": "https://www.sloanestreetauctions.com/catalogue/lot/6afc61a7b40c20e50cbd5af5089f52b3/f696df3e52c0cf46109d4cecaabb248f/the-christmas-auction-to-include-noble-estates-old-an-lot-542/"
+    },
+    {
+      "photo": {
+        "image": "/images/pages/highlights/items/6/photo/image.jpg",
         "alt": "Sporting Painting",
         "onWhite": false
       },
@@ -19,7 +91,7 @@
     },
     {
       "photo": {
-        "image": "/images/pages/highlights/items/1/photo/image.png",
+        "image": "/images/pages/highlights/items/7/photo/image.png",
         "onWhite": true
       },
       "title": "A rare Mughal gold-damascened steel crutch dagger Zafar Takieh or throne of victory.",
@@ -29,7 +101,7 @@
     },
     {
       "photo": {
-        "image": "/images/pages/highlights/items/2/photo/image.jpg",
+        "image": "/images/pages/highlights/items/8/photo/image.jpg",
         "alt": "Sporting Painting",
         "onWhite": true
       },
@@ -41,7 +113,7 @@
     },
     {
       "photo": {
-        "image": "/images/pages/highlights/items/3/photo/image.png",
+        "image": "/images/pages/highlights/items/9/photo/image.png",
         "onWhite": true
       },
       "maker": "Piaget",
@@ -52,7 +124,7 @@
     },
     {
       "photo": {
-        "image": "/images/pages/highlights/items/4/photo/image.jpg",
+        "image": "/images/pages/highlights/items/10/photo/image.jpg",
         "alt": "British Sporting",
         "onWhite": false
       },
