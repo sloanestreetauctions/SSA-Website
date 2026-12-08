@@ -369,6 +369,16 @@ export default config({
       }),
       showOnHome: fields.checkbox({ label: "Show on the homepage", defaultValue: true }),
       showOnAuctionsPage: fields.checkbox({ label: "Also show on the Auctions page", defaultValue: true }),
+      layout: fields.select({
+        label: "How to show the lots",
+        description:
+          "“Slideshow” shows one lot at a time, large, fading gently to the next (visitors can pause it or use the arrows). “Row” shows several lots side by side to scroll through.",
+        options: [
+          { label: "Slideshow", value: "slideshow" },
+          { label: "Row", value: "row" },
+        ],
+        defaultValue: "slideshow",
+      }),
       eyebrow: line("Small heading", "e.g. Sale highlights"),
       title: line("Heading", "e.g. Recent results"),
       intro: paragraph("Text under the heading"),
