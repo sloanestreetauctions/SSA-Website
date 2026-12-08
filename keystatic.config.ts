@@ -206,6 +206,18 @@ export default config({
         },
         { label: "Consignment deadlines" },
       ),
+      nextBar: fields.object(
+        {
+          show: fields.checkbox({
+            label: "Show the next-auction bar",
+            description: "A slim bar across the top of every page with the next sale and how many days to go. Hidden on the day of a sale with live bidding (the Live now bar shows instead).",
+            defaultValue: true,
+          }),
+          label: line("Wording at the start of the bar", "e.g. Next auction"),
+          linkLabel: line("Wording of the link", "e.g. View the sale"),
+        },
+        { label: "Next-auction bar (top of every page)" },
+      ),
       live: fields.object(
         {
           barText: line("Wording at the start of the bar", "e.g. Live now. The sale’s name follows automatically."),
@@ -369,6 +381,16 @@ export default config({
       }),
       showOnHome: fields.checkbox({ label: "Show on the homepage", defaultValue: true }),
       showOnAuctionsPage: fields.checkbox({ label: "Also show on the Auctions page", defaultValue: true }),
+      layout: fields.select({
+        label: "How to show the lots",
+        description:
+          "“Slideshow” shows one lot at a time, large, fading gently to the next (visitors can pause it or use the arrows). “Row” shows several lots side by side to scroll through.",
+        options: [
+          { label: "Slideshow", value: "slideshow" },
+          { label: "Row", value: "row" },
+        ],
+        defaultValue: "slideshow",
+      }),
       eyebrow: line("Small heading", "e.g. Sale highlights"),
       title: line("Heading", "e.g. Recent results"),
       intro: paragraph("Text under the heading"),
@@ -376,6 +398,11 @@ export default config({
       items: fields.array(
         fields.object({
           photo: objectPhoto("highlights", "Photograph", "Ideally an upright photo of the lot."),
+          photo2: objectPhoto(
+            "highlights",
+            "Second photograph (optional)",
+            "Shown when a visitor points at the lot, and in the enlarged view: e.g. the piece framed, in its box, or on view in the saleroom.",
+          ),
           maker: line("Artist or maker", "e.g. John Wootton (1682–1764)"),
           title: requiredLine("Title of the lot"),
           price: line(

@@ -5,6 +5,11 @@
     "showOnSell": true,
     "sellText": "Now consigning for"
   },
+  "nextBar": {
+    "show": true,
+    "label": "Next auction",
+    "linkLabel": "View the sale"
+  },
   "live": {
     "barText": "Live now",
     "buttonLabel": "Bid live"
@@ -25,16 +30,82 @@
   },
   "sales": [
     {
-      "title": "The February Fine Art Sale",
+      "title": "The Summer Fine Art Sale",
       "kind": "live",
-      "date": "2027-02-04",
+      "date": "2027-07-01",
       "time": "10:30",
-      "consignmentDeadline": "2027-01-15",
-      "description": " To include Noble Estates, Old and Modern Masters, Sculpture and Jewellery",
+      "consignmentDeadline": "2027-06-10",
+      "description": "To include Noble Estates, Old and Modern Masters, Sculpture and Jewellery",
+      "viewing": "Friday 18 June | 9:30am - 6:00pm\nSaturday 19 June | 10:00am - 4:00pm\nSunday 20 June | 12:00pm - 4:00pm\nMonday 21 June | 9:30am - 6:00pm\nTuesday 22 June | 9:30am - 6:00pm\nWednesday 23 June | 9:30am - 6:00pm\nThursday 24 June | 9:30am - 8:00pm\nFriday 25 June | 9:30am - 6:00pm\nSaturday 26 June | 10:00am - 4:00pm\nSunday 27 June | 12:00pm - 4:00pm\nMonday 28 June | 9:30am - 6:00pm\nTuesday 29 June | 9:30am - 6:00pm\nWednesday 30 June | 9:30am - 6:00pm\nThursday 1 July | 9:30am - 10:30am",
       "photo": {
         "onWhite": false
       },
       "featuredLots": []
+    },
+    {
+      "title": "The June Fine Art Sale",
+      "kind": "live",
+      "date": "2027-06-03",
+      "time": "10:30",
+      "consignmentDeadline": "2027-05-13",
+      "description": "To include Noble Estates, Old and Modern Masters, Sculpture and Jewellery",
+      "viewing": "Friday 21 May | 9:30am - 6:00pm\nSaturday 22 May | 10:00am - 4:00pm\nSunday 23 May | 12:00pm - 4:00pm\nMonday 24 May | 9:30am - 6:00pm\nTuesday 25 May | 9:30am - 6:00pm\nWednesday 26 May | 9:30am - 6:00pm\nThursday 27 May | 9:30am - 8:00pm\nFriday 28 May | 9:30am - 6:00pm\nSaturday 29 May | 10:00am - 4:00pm\nSunday 30 May | 12:00pm - 4:00pm\nMonday 31 May | 9:30am - 6:00pm\nTuesday 1 June | 9:30am - 6:00pm\nWednesday 2 June | 9:30am - 6:00pm\nThursday 3 June | 9:30am - 10:30am",
+      "photo": {
+        "onWhite": false
+      },
+      "featuredLots": []
+    },
+    {
+      "title": "The Late Spring Fine Art Sale",
+      "kind": "live",
+      "date": "2027-04-28",
+      "time": "10:30",
+      "consignmentDeadline": "2027-04-01",
+      "description": "To include Noble Estates, Old and Modern Masters, Sculpture and Jewellery",
+      "viewing": "Friday 16 April | 9:30am - 6:00pm\nSaturday 17 April | 10:00am - 4:00pm\nSunday 18 April | 12:00pm - 4:00pm\nMonday 19 April | 9:30am - 6:00pm\nTuesday 20 April | 9:30am - 6:00pm\nWednesday 21 April | 9:30am - 6:00pm\nThursday 22 April | 9:30am - 8:00pm\nFriday 23 April | 9:30am - 6:00pm\nSaturday 24 April | 10:00am - 4:00pm\nSunday 25 April | 12:00pm - 4:00pm\nMonday 26 April | 9:30am - 6:00pm\nTuesday 27 April | 9:30am - 6:00pm\nWednesday 28 April | 9:30am - 10:30am",
+      "photo": {
+        "onWhite": false
+      },
+      "featuredLots": []
+    },
+    {
+      "title": "The Spring Fine Art Sale",
+      "kind": "live",
+      "date": "2027-04-02",
+      "time": "10:30",
+      "consignmentDeadline": "2027-03-11",
+      "description": "To include Noble Estates, Old and Modern Masters, Sculpture and Jewellery",
+      "viewing": "Friday 19 March | 9:30am - 6:00pm\nSaturday 20 March | 10:00am - 4:00pm\nSunday 21 March | 12:00pm - 4:00pm\nMonday 22 March | 9:30am - 6:00pm\nTuesday 23 March | 9:30am - 6:00pm\nWednesday 24 March | 9:30am - 6:00pm\nThursday 25 March | 9:30am - 8:00pm\nFriday 26 March | 9:30am - 6:00pm\nSaturday 27 March | 10:00am - 4:00pm\nSunday 28 March | 12:00pm - 4:00pm\nMonday 29 March | 9:30am - 6:00pm\nTuesday 30 March | 9:30am - 6:00pm\nWednesday 31 March | 9:30am - 6:00pm\nThursday 1 April | 9:30am - 6:00pm\nFriday 2 April | 9:30am - 10:30am",
+      "photo": {
+        "onWhite": false
+      },
+      "featuredLots": []
+    },
+    {
+      "title": "The March Fine Art Sale",
+      "kind": "live",
+      "date": "2027-03-04",
+      "time": "10:30",
+      "consignmentDeadline": "2027-02-11",
+      "description": "To include Noble Estates, Old and Modern Masters, Sculpture and Jewellery",
+      "viewing": "Friday 19 February | 9:30am - 6:00pm\nSaturday 20 February | 10:00am - 4:00pm\nSunday 21 February | 12:00pm - 4:00pm\nMonday 22 February | 9:30am - 6:00pm\nTuesday 23 February | 9:30am - 6:00pm\nWednesday 24 February | 9:30am - 6:00pm\nThursday 25 February | 9:30am - 8:00pm\nFriday 26 February | 9:30am - 6:00pm\nSaturday 27 February | 10:00am - 4:00pm\nSunday 28 February | 12:00pm - 4:00pm\nMonday 1 March | 9:30am - 6:00pm\nTuesday 2 March | 9:30am - 6:00pm\nWednesday 3 March | 9:30am - 6:00pm\nThursday 4 March | 9:30am - 10:30am",
+      "photo": {
+        "onWhite": false
+      },
+      "featuredLots": []
+    },
+    {
+      "title": "The February Fine Art Sale",
+      "kind": "live",
+      "date": "2027-02-04",
+      "time": "10:30",
+      "consignmentDeadline": "2027-01-14",
+      "description": "To include Noble Estates, Old and Modern Masters, Sculpture and Jewellery",
+      "photo": {
+        "onWhite": false
+      },
+      "featuredLots": [],
+      "viewing": "Friday 22 January | 9:30am - 6:00pm\nSaturday 23 January | 10:00am - 4:00pm\nSunday 24 January | 12:00pm - 4:00pm\nMonday 25 January | 9:30am - 6:00pm\nTuesday 26 January | 9:30am - 6:00pm\nWednesday 27 January | 9:30am - 6:00pm\nThursday 28 January | 9:30am - 8:00pm\nFriday 29 January | 9:30am - 6:00pm\nSaturday 30 January | 10:00am - 4:00pm\nSunday 31 January | 12:00pm - 4:00pm\nMonday 1 February | 9:30am - 6:00pm\nTuesday 2 February | 9:30am - 6:00pm\nWednesday 3 February | 9:30am - 6:00pm\nThursday 4 February | 9:30am - 10:30am"
     },
     {
       "title": "The Christmas Auction",
@@ -45,20 +116,12 @@
       "description": "To include Noble Estates, Old and Modern Masters, Sculpture and Jewellery",
       "viewing": "Friday 20 November | 9:30am - 6:00pm\nSaturday 21 November | 10:00am - 4:00pm\nSunday 22 November | 12:00pm - 4:00pm\nMonday 23 November | 9:30am - 6:00pm\nTuesday 24 November | 9:30am - 6:00pm\nWednesday 25 November | 9:30am - 6:00pm\nThursday 26 November | 9:30am - 8:00pm\nFriday 27 November | 9:30am - 6:00pm\nSaturday 28 November | 10:00am - 4:00pm\nSunday 29 November | 12:00pm - 4:00pm\nMonday 30 November | 9:30am - 6:00pm\nTuesday 1 December | 9:30am - 6:00pm\nWednesday 2 December | 9:30am - 6:00pm\nThursday 3 December | 9:30am - 10:30am",
       "photo": {
+        "image": "/images/pages/calendar/sales/1/photo/image.jpg",
+        "alt": "A highlight from The Christmas Auction: Le Somnambule by René Magritte",
         "onWhite": false
       },
-      "featuredLots": []
-    },
-    {
-      "title": "The Subterranean Sale",
-      "kind": "timed",
-      "date": "2026-11-06",
-      "closingDate": "2026-11-13",
-      "time": "14:00",
-      "photo": {
-        "onWhite": false
-      },
-      "featuredLots": []
+      "featuredLots": [],
+      "catalogueLink": "https://www.sloanestreetauctions.com/catalogue/467a9063ac73db92709de5752709f611/f696df3e52c0cf46109d4cecaabb248f/the-christmas-auction-to-include-noble-estates-old-and-mod/"
     },
     {
       "title": "The October Estates Auction",
