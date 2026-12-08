@@ -5,11 +5,6 @@
     "showOnSell": true,
     "sellText": "Now consigning for"
   },
-  "nextBar": {
-    "show": true,
-    "label": "Next auction",
-    "linkLabel": "View the sale"
-  },
   "live": {
     "barText": "Live now",
     "buttonLabel": "Bid live"
