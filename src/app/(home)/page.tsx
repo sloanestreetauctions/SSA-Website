@@ -15,6 +15,9 @@ import { SaleCard } from "@/components/sales/SaleCard";
 import { DaysToGo } from "@/components/sales/DaysToGo";
 import type { Sale } from "@/lib/sales";
 import { Arrow } from "@/components/ui/Button";
+import { FeatureCarousel } from "@/components/home/FeatureCarousel";
+import { ObjectPhoto } from "@/components/ui/PhotoToCome";
+import { PressStrip } from "@/components/news/PressStrip";
 import photoSizes from "@/content/photo-sizes.json";
 
 const measured = photoSizes as Record<string, { width: number; height: number }>;
@@ -47,7 +50,9 @@ export default async function HomePage() {
       {/* Information for Google: the house, its hours and the upcoming sales (not shown on the page) */}
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd([organisationData(), ...salesData(upcoming)])} />
       {/* ================================================================ HERO */}
-      {illustration ? (
+      {hero.style === "features" && (hero.features ?? []).length > 0 ? (
+        <FeatureHero hero={hero} nextSale={upcoming.find((s) => s.kind !== "timed") ?? upcoming[0]} />
+      ) : illustration ? (
         <IllustrationHero hero={hero} image={illustration} sellOn={sellOn} nextSale={upcoming.find((s) => s.kind !== "timed") ?? upcoming[0]} />
       ) : (
         <section
@@ -129,6 +134,9 @@ export default async function HomePage() {
         </section>
       )}
 
+      {/* ======================================================= NUMBERS BAND */}
+      <ProofBand />
+
       {/* =================================================== UPCOMING AUCTIONS */}
       {isShown(upcomingText) && (
         <section aria-labelledby="upcoming-title" className="shell pt-14 pb-9 md:pt-[3.6rem]">
@@ -163,14 +171,20 @@ export default async function HomePage() {
         </section>
       )}
 
+      {/* ====================================================== WHAT WE SELL */}
+      <Departments />
+
       {/* ======================================================= FEATURED LOTS */}
       <FeaturedLots sales={upcoming} page="home" />
+
+      {/* ===================================================== SALE HIGHLIGHTS */}
+      <HighlightsReel page="home" />
 
       {/* =============================================== PAST CATALOGUE COVERS */}
       <CoversReel page="home" />
 
-      {/* ===================================================== SALE HIGHLIGHTS */}
-      <HighlightsReel page="home" />
+      {/* ======================================================= IN THE PRESS */}
+      <PressStrip />
 
       {/* ======================================================= NAVY BAND */}
       {isShown(approach) && (
@@ -217,6 +231,237 @@ export default async function HomePage() {
 }
 
 /* ---------------------------------------------------------------- helpers */
+
+type Hero = typeof home.hero;
+
+/**
+ * FEATURE SLIDESHOW — the opening when "Feature slideshow" is chosen: each
+ * slide is a large picture with a headline, text and buttons beside it
+ * (Homepage → Opening → the slides). One slide can carry the next auction and
+ * its countdown, taken from the Auction calendar.
+ */
+function FeatureHero({ hero, nextSale }: { hero: Hero; nextSale?: Sale }) {
+  const features = hero.features ?? [];
+  const slides = features.map((f, i) => {
+    const nextLine = f.showNextSale && nextSale?.date ? nextSale : null;
+    return {
+      label: f.label,
+      picture: f.picture?.image ? (
+        <ObjectPhoto photo={f.picture} priority={i === 0} sizes="(min-width: 1024px) 58vw, 100vw" frameClassName="h-full w-full" insetWhenWhole />
+      ) : (
+        <div className="h-full w-full bg-navy-deep" />
+      ),
+      words: (
+        <div className="max-w-[34rem]">
+          {f.eyebrow && <p className="font-sans text-[0.75rem] font-[600] tracking-[0.2em] text-gold-ink uppercase">{f.eyebrow}</p>}
+          <h2 className="mt-4 font-serif text-[2.5rem] leading-[1.04] font-[350] tracking-[-0.015em] text-balance text-navy [font-variation-settings:'opsz'_72] md:text-[3.25rem] xl:text-[3.75rem]">
+            {f.title}
+          </h2>
+          {f.text && <p className="mt-5 font-serif text-[1.1875rem] leading-[1.5] text-ink-soft [font-variation-settings:'opsz'_18] md:text-[1.3125rem]">{f.text}</p>}
+          {nextLine && (
+            <p className="mt-5 flex flex-wrap items-baseline gap-x-2 font-serif text-[1.125rem] text-ink [font-variation-settings:'opsz'_18]">
+              <span className="font-sans text-[0.75rem] font-[600] tracking-[0.18em] text-gold-ink uppercase">{hero.nextSaleLabel || "Next auction"}</span>
+              <span>
+                {new Intl.DateTimeFormat("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "Europe/London" }).format(new Date(`${nextLine.date}T12:00:00Z`))}
+                {nextLine.time && <>, {nextLine.time}</>}
+              </span>
+              <DaysToGo date={nextLine.date!} />
+            </p>
+          )}
+          {(f.buttonLabel || f.linkLabel) && (
+            <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
+              {f.buttonLabel && f.buttonLink && (
+                <SmartLink
+                  href={f.buttonLink}
+                  className="group inline-flex min-h-14 items-center gap-4 bg-navy-deep px-8 font-serif text-[1.125rem] text-ivory transition-colors [font-variation-settings:'opsz'_18] hover:bg-navy-soft"
+                >
+                  {f.buttonLabel} <Arrow />
+                </SmartLink>
+              )}
+              {f.linkLabel && f.linkHref && (
+                <SmartLink
+                  href={f.linkHref}
+                  className="group inline-flex min-h-11 items-center gap-3 border-b border-ink/40 font-serif text-[1.125rem] text-ink [font-variation-settings:'opsz'_18] hover:border-ink"
+                >
+                  {f.linkLabel} <Arrow />
+                </SmartLink>
+              )}
+            </div>
+          )}
+        </div>
+      ),
+    };
+  });
+  return (
+    <section aria-labelledby="hero-title" className="border-b border-line">
+      <h1 id="hero-title" className="sr-only">
+        {hero.title}
+      </h1>
+      <FeatureCarousel slides={slides} label="Featured" />
+    </section>
+  );
+}
+
+/**
+ * LAST SALE BAND — a navy band straight after the opening: the last sale's
+ * total and its top lots, with a link to the highlights (Homepage → Last sale band).
+ */
+function ProofBand() {
+  const p = home.proof;
+  if (!p || !isShown(p) || !p.total) return null;
+  const lots = p.lots ?? [];
+  return (
+    <section aria-labelledby="last-sale-title" className="theme-dark bg-navy-deep text-ivory">
+      <div className="shell grid gap-12 py-14 md:grid-cols-12 md:items-center md:gap-x-10 md:py-16">
+        <div className="md:col-span-5">
+          {p.eyebrow && <p className="font-sans text-[0.75rem] font-[600] tracking-[0.22em] text-gold-pale uppercase">{p.eyebrow}</p>}
+          {p.saleName && (
+            <h2 id="last-sale-title" className="mt-4 font-serif text-[1.75rem] leading-tight font-[380] [font-variation-settings:'opsz'_48] md:text-[2rem]">
+              {p.saleName}
+            </h2>
+          )}
+          {p.saleDate && <p className="mt-1 font-serif text-[1.0625rem] text-ivory/65 [font-variation-settings:'opsz'_18]">{p.saleDate}</p>}
+          <p className="mt-8 font-serif text-[3.75rem] leading-none font-[300] tracking-[-0.02em] text-tan [font-variation-settings:'opsz'_72] md:text-[4.5rem] xl:text-[5.25rem]">
+            {p.total}
+          </p>
+          {p.totalLabel && <p className="mt-3 font-serif text-[1.125rem] text-ivory/75 italic [font-variation-settings:'opsz'_18]">{p.totalLabel}</p>}
+        </div>
+        {lots.length > 0 && (
+          <div className="md:col-span-6 md:col-start-7">
+            {p.lotsLabel && <p className="font-sans text-[0.75rem] font-[600] tracking-[0.22em] text-gold-pale uppercase">{p.lotsLabel}</p>}
+            <ol className="mt-4 border-t border-ivory/15">
+              {lots.map((l, i) => (
+                <li key={i} className="flex items-baseline justify-between gap-6 border-b border-ivory/15 py-4">
+                  <span className="font-serif text-[1.125rem] leading-snug text-ivory/90 [font-variation-settings:'opsz'_18] md:text-[1.25rem]">{l.name}</span>
+                  <span className="shrink-0 font-serif text-[1.25rem] text-tan tabular-nums [font-variation-settings:'opsz'_36] md:text-[1.375rem]">{l.price}</span>
+                </li>
+              ))}
+            </ol>
+            {p.linkLabel && p.link && (
+              <SmartLink
+                href={p.link}
+                className="group mt-7 inline-flex min-h-11 items-center gap-3 border-b border-ivory/40 font-serif text-[1.1875rem] text-ivory [font-variation-settings:'opsz'_18] hover:border-ivory"
+              >
+                {p.linkLabel} <Arrow />
+              </SmartLink>
+            )}
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
+
+/**
+ * WHAT WE SELL — the house's departments as a grid of pictures, each with a
+ * recent result, so a visitor sees the range at a glance (Homepage → What we sell).
+ * Pictures sit on a soft stone ground, as if hung in the saleroom.
+ */
+function Departments() {
+  const d = home.departments;
+  const items = (d?.items ?? []).filter((it) => it.picture?.image);
+  if (!d || !isShown(d) || items.length === 0) return null;
+  return (
+    <section aria-labelledby="departments-title" className="shell py-14 md:py-[4.5rem]">
+      <div className="grid gap-6 md:grid-cols-12 md:items-end">
+        <div className="md:col-span-6">
+          {d.eyebrow && <p className="type-eyebrow text-ink-soft">{d.eyebrow}</p>}
+          {d.title && (
+            <h2 id="departments-title" className="mt-3 font-serif text-[2.25rem] leading-tight font-[380] [font-variation-settings:'opsz'_60] md:text-[3.25rem]">
+              {d.title}
+            </h2>
+          )}
+        </div>
+        <div className="md:col-span-5 md:col-start-8">
+          {d.text && <p className="font-serif text-[1.1875rem] leading-[1.5] text-ink-soft [font-variation-settings:'opsz'_18]">{d.text}</p>}
+        </div>
+      </div>
+      <ul className="mt-10 grid gap-x-5 gap-y-10 sm:grid-cols-2 md:mt-12 md:grid-cols-3 md:gap-x-8 md:gap-y-12">
+        {items.map((it, i) => (
+          <li key={i}>
+            <Link href={d.buttonLink || "/valuation"} className="group block" aria-label={`${it.name}: request a valuation`}>
+              <Collage
+                pictures={[
+                  { photo: it.picture, label: it.label },
+                  { photo: it.picture2, label: it.label2 },
+                  { photo: it.picture3, label: it.label3 },
+                ]}
+              />
+              <div className="mt-4 flex items-baseline justify-between gap-4">
+                <h3 className="font-serif text-[1.25rem] leading-snug transition-colors [font-variation-settings:'opsz'_36] group-hover:text-navy md:text-[1.5rem]">
+                  {it.name}
+                </h3>
+                <span aria-hidden="true" className="shrink-0 text-ink-soft transition-[translate,color] duration-300 group-hover:translate-x-1 group-hover:text-navy">
+                  <Arrow />
+                </span>
+              </div>
+              {it.caption && <p className="mt-1 font-sans text-[0.75rem] tracking-[0.14em] text-ink-soft uppercase">{it.caption}</p>}
+            </Link>
+          </li>
+        ))}
+      </ul>
+      {d.buttonLabel && d.buttonLink && (
+        <div className="mt-12 flex justify-center">
+          <SmartLink
+            href={d.buttonLink}
+            className="group inline-flex min-h-14 items-center gap-4 bg-navy-deep px-9 font-serif text-[1.125rem] text-ivory transition-colors [font-variation-settings:'opsz'_18] hover:bg-navy-soft"
+          >
+            {d.buttonLabel} <Arrow />
+          </SmartLink>
+        </div>
+      )}
+    </section>
+  );
+}
+
+/**
+ * A department's pictures: the main lot large on the left and up to two more
+ * stacked beside it, each on the soft stone ground. Pointing at a picture
+ * zooms it gently and slides up its lot and price; on touch screens the
+ * labels stay in view.
+ */
+type CollagePicture = { photo: Parameters<typeof ObjectPhoto>[0]["photo"]; label?: string | null };
+function Collage({ pictures }: { pictures: CollagePicture[] }) {
+  const shown = pictures.filter((p) => p.photo?.image);
+  if (shown.length === 0) return null;
+  const [main, ...rest] = shown;
+  const cell = (p: CollagePicture, sizes: string, extra = "", small = false) => (
+    <div className={`group/cell relative overflow-hidden bg-stone/55 ${extra}`}>
+      <div className="h-full w-full transition-transform duration-[900ms] ease-(--ease-gallery) group-hover/cell:scale-[1.06] motion-reduce:transition-none">
+        <ObjectPhoto photo={p.photo} sizes={sizes} frameClassName="h-full w-full" insetWhenWhole />
+      </div>
+      {p.label && (
+        <span className={`pointer-events-none absolute inset-x-0 bottom-0 translate-y-0 bg-gradient-to-t from-navy-deep/85 to-navy-deep/0 px-3 pt-6 pb-2.5 font-sans text-[0.6875rem] leading-snug tracking-[0.08em] text-ivory transition-[opacity,translate] duration-500 ease-(--ease-gallery) [@media(hover:hover)]:translate-y-2 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover/cell:translate-y-0 [@media(hover:hover)]:group-hover/cell:opacity-100 ${small ? "[@media(hover:none)]:hidden" : ""}`}>
+          {p.label}
+        </span>
+      )}
+    </div>
+  );
+  if (rest.length === 0) return <div className="aspect-[4/3]">{cell(main, "(min-width: 768px) 30vw, 100vw", "h-full")}</div>;
+  return (
+    <div className="grid aspect-[4/3] grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] grid-rows-2 gap-1.5">
+      {cell(main, "(min-width: 768px) 20vw, 60vw", "row-span-2")}
+      {rest.map((p, i) => (
+        <div key={i} className={rest.length === 1 ? "row-span-2" : ""}>
+          {cell(p, "(min-width: 768px) 12vw, 35vw", "h-full", true)}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/** A link to a page on this site, or (in a new tab) to another website. */
+function SmartLink({ href, className, children }: { href: string; className: string; children: ReactNode }) {
+  return href.startsWith("/") || href.startsWith("#") ? (
+    <Link href={href} className={className}>
+      {children}
+    </Link>
+  ) : (
+    <a href={href} className={className} target="_blank" rel="noopener">
+      {children}
+    </a>
+  );
+}
 
 /** The two centred buttons used when the opening shows the photograph only (headline switched off). */
 function HeroButtons({

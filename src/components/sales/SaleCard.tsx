@@ -97,6 +97,7 @@ export function SaleCard({
               <>
                 {d.day} {d.month} {d.year}
                 {sale.time && <> · {sale.time}</>}
+                {!past && <> · Live · Chelsea</>}
               </>
             )}
           </p>

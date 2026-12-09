@@ -22,6 +22,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/about",
     "/about/team",
     "/about/bar-cafe",
+    "/about/news",
     "/contact",
     "/terms-and-conditions",
     "/privacy-policy",

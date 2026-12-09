@@ -13,13 +13,250 @@
       "alt": "A dimly lit gallery room with a gilt-framed painting of a horse above a walnut chest, a classical bust and porcelain vases"
     },
     "photoPosition": "lower",
-    "nextSaleLabel": "Next auction"
+    "nextSaleLabel": "Next auction",
+    "features": [
+      {
+        "label": "Next sale",
+        "eyebrow": "Chelsea · Fulham Road",
+        "title": "The February Fine Art Sale",
+        "text": "Old and Modern Masters, sculpture, jewellery and property from noble estates. Viewing in our Chelsea saleroom from Friday 22 January.",
+        "showNextSale": true,
+        "buttonLabel": "Explore our auctions",
+        "buttonLink": "/auctions",
+        "linkLabel": "Request a valuation",
+        "linkHref": "/valuation",
+        "picture": {
+          "image": "/images/pages/home/hero/illustration/image.PNG",
+          "alt": "Watercolour illustration of the Sloane Street Auctions shopfront, with navy awnings and planters along the pavement",
+          "onWhite": true
+        }
+      },
+      {
+        "label": "Results",
+        "eyebrow": "The Christmas Auction",
+        "title": "Magritte’s Le Somnambule sold for £170,000",
+        "text": "The top lot of our December sale, alongside Ayad, Van Cleef & Arpels and Picasso.",
+        "showNextSale": false,
+        "buttonLabel": "See the results",
+        "buttonLink": "/auctions#highlights",
+        "linkLabel": "",
+        "linkHref": "",
+        "picture": {
+          "image": "/images/pages/home/features/1/picture/image.jpg",
+          "alt": "Le Somnambule, a 1946 pencil drawing of an owl smoking a pipe by René Magritte",
+          "onWhite": false
+        }
+      },
+      {
+        "label": "Consign",
+        "eyebrow": "Selling with us",
+        "title": "Consign for February by 14 January",
+        "text": "Free valuations, Monday to Friday, in our saleroom or at home. No seller’s commission.",
+        "showNextSale": false,
+        "buttonLabel": "Request a valuation",
+        "buttonLink": "/valuation",
+        "linkLabel": "How selling works",
+        "linkHref": "/sell",
+        "picture": {
+          "image": "/images/pages/home/features/2/picture/image.jpg",
+          "alt": "A Van Cleef & Arpels gold and horn ram’s head bangle and ring, sold in the Christmas Auction",
+          "onWhite": true
+        }
+      },
+      {
+        "label": "Press",
+        "eyebrow": "News",
+        "title": "The Telegraph on Marco Pierre White’s Hirst parody",
+        "text": "Our sales in the papers, from the Thatcher collection to Magritte’s owl.",
+        "showNextSale": false,
+        "buttonLabel": "Read the news",
+        "buttonLink": "/about/news",
+        "linkLabel": "",
+        "linkHref": "",
+        "picture": {
+          "image": "/images/pages/home/features/3/picture/image.jpg",
+          "alt": "Sketches of newspapers reporting on Sloane Street Auctions",
+          "onWhite": true
+        }
+      }
+    ]
+  },
+  "proof": {
+    "show": true,
+    "eyebrow": "Our last sale",
+    "saleName": "The Christmas Auction",
+    "saleDate": "Thursday 3 December 2026",
+    "total": "£1.88 million",
+    "totalLabel": "including buyer’s premium",
+    "lotsLabel": "Top lots, hammer prices",
+    "lots": [
+      {
+        "name": "René Magritte, Le Somnambule",
+        "price": "£170,000"
+      },
+      {
+        "name": "Ragheb Ayad, Marriage Procession",
+        "price": "£72,000"
+      },
+      {
+        "name": "Van Cleef & Arpels, ram’s head bangle and ring",
+        "price": "£40,000"
+      },
+      {
+        "name": "Pablo Picasso, Faunes et chèvre",
+        "price": "£38,000"
+      }
+    ],
+    "linkLabel": "See the highlights",
+    "link": "/auctions#highlights"
   },
   "upcoming": {
     "show": true,
     "title": "Upcoming auctions",
     "viewAllLabel": "View all auctions",
     "noUpcoming": "Our next sales will be announced here shortly."
+  },
+  "departments": {
+    "show": true,
+    "eyebrow": "Our specialists",
+    "title": "What we sell",
+    "text": "",
+    "buttonLabel": "Request a valuation",
+    "buttonLink": "/valuation",
+    "items": [
+      {
+        "name": "Old Master Paintings",
+        "caption": "Gheeraerts · Rubens · Maes",
+        "picture": {
+          "image": "/images/pages/home/departments/0/picture/image.jpg",
+          "alt": "A portrait of a lady in an embroidered gown, circle of Marcus Gheeraerts the Younger",
+          "onWhite": true
+        },
+        "label": "Circle of Marcus Gheeraerts the Younger · £45,000",
+        "picture2": {
+          "image": "/images/pages/home/departments/0/picture2/image.jpg",
+          "alt": "A groom with a grey horse and hound, circle of Peter Paul Rubens",
+          "onWhite": true
+        },
+        "label2": "Circle of Peter Paul Rubens · £28,000",
+        "picture3": {
+          "image": "/images/pages/home/departments/0/picture3/image.jpg",
+          "alt": "A portrait of a gentleman in armour by Nicolaes Maes",
+          "onWhite": true
+        },
+        "label3": "Nicolaes Maes · £16,000"
+      },
+      {
+        "name": "British & Sporting Art",
+        "caption": "Reynolds · Samuel Scott · James Seymour",
+        "picture": {
+          "image": "/images/pages/home/departments/1/picture/image.jpg",
+          "alt": "A portrait of a gentleman in a red coat by Sir Joshua Reynolds",
+          "onWhite": true
+        },
+        "label": "Sir Joshua Reynolds · £50,000",
+        "picture2": {
+          "image": "/images/pages/home/departments/1/picture2/image.jpg",
+          "alt": "A view of the Thames with the Royal Hospital, Chelsea, by Samuel Scott",
+          "onWhite": true
+        },
+        "label2": "Samuel Scott · £56,000",
+        "picture3": {
+          "image": "/images/pages/home/departments/1/picture3/image.jpg",
+          "alt": "A Hunt in Full Cry by James Seymour",
+          "onWhite": true
+        },
+        "label3": "James Seymour · £30,000"
+      },
+      {
+        "name": "Modern & Contemporary Art",
+        "caption": "Poliakoff · Fontana · Denis Mitchell",
+        "picture": {
+          "image": "/images/pages/home/departments/2/picture/image.jpg",
+          "alt": "An abstract composition in blue, green and black by Serge Poliakoff",
+          "onWhite": true
+        },
+        "label": "Serge Poliakoff · £32,000",
+        "picture2": {
+          "image": "/images/pages/home/departments/2/picture2/image.jpg",
+          "alt": "Two works on paper by Lucio Fontana",
+          "onWhite": true
+        },
+        "label2": "Lucio Fontana · £11,000",
+        "picture3": {
+          "image": "/images/pages/home/departments/2/picture3/image.jpg",
+          "alt": "Zelah, a bronze sculpture by Denis Mitchell",
+          "onWhite": true
+        },
+        "label3": "Denis Mitchell · £20,000"
+      },
+      {
+        "name": "Modern Indian, Asian & Middle Eastern Art",
+        "caption": "Souza · Ragheb Ayad · Vu Cao Dam",
+        "picture": {
+          "image": "/images/pages/home/departments/3/picture/image.jpg",
+          "alt": "A head on a red ground by Francis Newton Souza",
+          "onWhite": true
+        },
+        "label": "Francis Newton Souza · £56,000",
+        "picture2": {
+          "image": "/images/pages/home/departments/3/picture2/image.jpg",
+          "alt": "Marriage Procession by Ragheb Ayad",
+          "onWhite": true
+        },
+        "label2": "Ragheb Ayad · £72,000",
+        "picture3": {
+          "image": "/images/pages/home/departments/3/picture3/image.jpg",
+          "alt": "A lady seated in a garden with horses by Vu Cao Dam",
+          "onWhite": true
+        },
+        "label3": "Vu Cao Dam · £19,000"
+      },
+      {
+        "name": "Jewellery, Watches & Handbags",
+        "caption": "Piaget · Cartier · Hermès",
+        "picture": {
+          "image": "/images/pages/home/departments/4/picture/image.jpg",
+          "alt": "A Piaget coral and gold bracelet wristwatch",
+          "onWhite": true
+        },
+        "label": "Piaget coral bracelet watch · £85,000",
+        "picture2": {
+          "image": "/images/pages/home/departments/4/picture2/image.jpg",
+          "alt": "A Cartier diamond, onyx and emerald Panthère ring",
+          "onWhite": true
+        },
+        "label2": "Cartier Panthère ring · £18,000",
+        "picture3": {
+          "image": "/images/pages/home/departments/4/picture3/image.jpg",
+          "alt": "An Hermès Micro Kelly bag in tan leather",
+          "onWhite": true
+        },
+        "label3": "Hermès Micro Kelly · £11,500"
+      },
+      {
+        "name": "Works of Art & Antiques",
+        "caption": "Qianlong · HMS Victory · Fabergé",
+        "picture": {
+          "image": "/images/pages/home/departments/5/picture/image.jpg",
+          "alt": "A Chinese vase, Qianlong mark and period",
+          "onWhite": true
+        },
+        "label": "Qianlong vase · £125,000",
+        "picture2": {
+          "image": "/images/pages/home/departments/5/picture2/image.jpg",
+          "alt": "A boxwood model of Nelson’s flagship HMS Victory",
+          "onWhite": true
+        },
+        "label2": "HMS Victory model · £92,000",
+        "picture3": {
+          "image": "/images/pages/home/departments/5/picture3/image.jpg",
+          "alt": "A carved hardstone hippopotamus by Carl Fabergé",
+          "onWhite": true
+        },
+        "label3": "Fabergé hippopotamus · £13,000"
+      }
+    ]
   },
   "approach": {
     "show": false,

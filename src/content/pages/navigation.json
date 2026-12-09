@@ -82,6 +82,10 @@
           "href": "/about/team"
         },
         {
+          "label": "News",
+          "href": "/about/news"
+        },
+        {
           "label": "Stories & insights",
           "href": "/stories"
         },
@@ -101,6 +105,7 @@
     "team": true,
     "stories": false,
     "privateSales": true,
-    "jewellery": false
+    "jewellery": false,
+    "news": true
   }
 }

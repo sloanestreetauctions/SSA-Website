@@ -35,7 +35,7 @@ export function HighlightsReel({ page }: { page: "home" | "auctions" }) {
   if (h.layout !== "row") {
     const slides = h.items.map((lot, i) => (
       <div key={`${lot.title}-${i}`} className="grid gap-8 md:grid-cols-12 md:items-center md:gap-x-12">
-        <div className="bg-paper md:col-span-7">
+        <div className="md:col-span-7">
           <Lightbox
             title={[lot.maker, lot.title].filter(Boolean).join(", ")}
             images={[lot.photo, lot.photo2].flatMap((p) => (hasPhoto(p) ? [{ src: versioned(p.image), alt: p.alt ?? "", onWhite: p.onWhite }] : []))}
@@ -45,7 +45,7 @@ export function HighlightsReel({ page }: { page: "home" | "auctions" }) {
               second={lot.photo2}
               sizes="(min-width: 1280px) 46rem, (min-width: 768px) 58vw, 100vw"
               frameClassName="aspect-[5/4]"
-              ground="bg-paper"
+              ground="bg-ivory"
               insetWhenWhole
               priority={i === 0}
             />
@@ -77,7 +77,7 @@ export function HighlightsReel({ page }: { page: "home" | "auctions" }) {
       </div>
     ));
     return (
-      <section className="shell py-14 md:py-[4.5rem]">
+      <section id="highlights" className="shell scroll-mt-8 py-14 md:py-[4.5rem]">
         <div className="mb-10 md:mb-12">{heading}</div>
         <Slideshow label={h.title || h.eyebrow || "Sale highlights"} slides={slides} />
       </section>

@@ -60,6 +60,7 @@ export function siteMenu({ bookingLive }: { bookingLive: boolean }): SiteMenu {
         { label: "About Us", href: "/about" },
         { label: "Meet the Team", href: "/about/team" },
         { label: "Bar & Cafe", href: "/about/bar-cafe" },
+        { label: "News", href: "/about/news" },
       ]),
       link(h.contact.label, "/contact", h.contact.description),
     ]),

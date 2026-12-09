@@ -172,7 +172,7 @@ export default config({
     brand: { name: "Sloane Street Auctions" },
     navigation: {
       "Sales and results": ["calendar", "covers", "highlights"],
-      "Pages (in menu order)": ["home", "auctions", "howToBuy", "faq", "sell", "privateSales", "jewellery", "appointments", "about", "team", "contact", "valuation", "barCafe", "stories", "notFound"],
+      "Pages (in menu order)": ["home", "auctions", "howToBuy", "faq", "sell", "privateSales", "jewellery", "appointments", "about", "team", "contact", "valuation", "barCafe", "news", "stories", "notFound"],
       "Contact details and menus": ["settings", "navigation", "mailingList", "instagram"],
       "Legal pages": ["terms", "privacy"],
     },
@@ -190,6 +190,11 @@ export default config({
           signIn: fields.url({
             label: "Sign in / create account page",
             description: "Where “Sign in or register to bid” goes. Leave empty until Easy Live gives you the address.",
+          }),
+          lotSearch: fields.url({
+            label: "Lot search page",
+            description:
+              "The Easy Live search address with the search word left off the end, e.g. https://auctions.sloanestreetauctions.com/search?keywords= — the visitor’s words are added after it. Shows the “Search lots” box on Upcoming auctions. Leave empty until it is set up.",
           }),
         },
         { label: "Easy Live links" },
@@ -529,6 +534,7 @@ export default config({
             about: pageSwitch("About"),
             team: pageSwitch("Meet the Team"),
             barCafe: pageSwitch("Bar & Cafe (shown once opening hours or a menu are added)"),
+            news: pageSwitch("News (shown once at least one article is added)"),
             stories: pageSwitch("Stories & Insights"),
           },
           {
@@ -557,7 +563,7 @@ export default config({
           {
             label: "Main menu wording",
             description:
-              "The menu: Auctions (Upcoming, Past) · Buying (How to Buy, Conditions of Sale) · Selling (Sell With Us, Request a Valuation, Book a Jewellery Valuation) · Private Sales · About (About Us, Meet the Team) · Contact. The pages stay the same; only the wording changes. Pages switched off are left out of the menu automatically.",
+              "The menu: Auctions (Upcoming, Past) · Buying (How to Buy, Conditions of Sale) · Selling (Sell With Us, Request a Valuation, Book a Jewellery Valuation) · Private Sales · About (About Us, Meet the Team, Bar & Cafe, News) · Contact. The pages stay the same; only the wording changes. Pages switched off are left out of the menu automatically.",
           },
         ),
         footerColumns: fields.array(
@@ -587,11 +593,34 @@ export default config({
             description:
               "“Illustration” shows the illustration below whole, on white, with the headline and buttons underneath (also on phones). “Photograph” fills the top of the page with the background photograph, with the words over it.",
             options: [
+              { label: "Feature slideshow", value: "features" },
               { label: "Illustration", value: "illustration" },
               { label: "Photograph", value: "photo" },
             ],
             defaultValue: "photo",
           }),
+          features: fields.array(
+            fields.object({
+              label: requiredLine("Name on its tab", "One or two words, e.g. Next auction, Results, Consign, In the press."),
+              eyebrow: line("Small heading", "e.g. The Christmas Auction"),
+              title: requiredLine("Headline"),
+              text: paragraph("Text"),
+              showNextSale: fields.checkbox({
+                label: "Show the next auction and its countdown",
+                description: "Adds a line with the next sale in the Auction calendar, its date and how many days to go.",
+              }),
+              buttonLabel: line("Button", "e.g. Explore our auctions"),
+              buttonLink: line("Where the button goes", "A page on this site, e.g. /auctions or /about/news, or a full web address."),
+              linkLabel: line("Second link (optional)", "e.g. Request a valuation"),
+              linkHref: line("Where the second link goes", "e.g. /valuation"),
+              picture: objectPhoto("home", "Picture", "Shown large beside the words. Tick “on a white background” for studio photographs, drawings and illustrations; they are shown whole."),
+            }),
+            {
+              label: "Feature slideshow: the slides",
+              description: "Used when “Feature slideshow” is chosen above. Slides play in this order, one at a time; visitors can also click the tabs.",
+              itemLabel: (p) => p.fields.label.value || "New slide",
+            },
+          ),
           illustration: photo("home", "Illustration", "Shown whole, never cropped. Best on a plain white background."),
           showWords: fields.checkbox({
             label: "Show the headline and text (headline on/off)",
@@ -633,6 +662,47 @@ export default config({
           noUpcoming: paragraph("Shown when no sales are coming up"),
         },
         "The sales themselves are added in the Auction calendar. Featured lots, catalogue covers and sale highlights appear after this; they are edited under “Sales and results”.",
+      ),
+      proof: section(
+        "Last sale band (under the opening)",
+        {
+          eyebrow: line("Small heading", "e.g. Our last sale"),
+          saleName: line("Sale", "e.g. The Christmas Auction"),
+          saleDate: line("Date", "e.g. Thursday 3 December 2026"),
+          total: line("Total", "Rounded, e.g. £1.88 million"),
+          totalLabel: line("Under the total", "e.g. including buyer’s premium"),
+          lotsLabel: line("Heading for the top lots", "e.g. Top lots"),
+          lots: fields.array(
+            fields.object({ name: requiredLine("Lot", "e.g. René Magritte, Le Somnambule"), price: requiredLine("Price", "e.g. £170,000") }),
+            { label: "Top lots", description: "Three or four.", itemLabel: (p) => p.fields.name.value || "New lot" },
+          ),
+          linkLabel: line("Link", "e.g. See all the highlights"),
+          link: line("Where the link goes", "e.g. /auctions#highlights"),
+        },
+        "A navy band with the last sale’s total and top lots, straight after the opening. Update it after each sale.",
+      ),
+      departments: section(
+        "What we sell (after Upcoming auctions)",
+        {
+          eyebrow: line("Small heading", "e.g. Our specialists"),
+          title: line("Heading", "e.g. What we sell"),
+          text: paragraph("Text"),
+          buttonLabel: line("Button", "e.g. Request a valuation"),
+          buttonLink: line("Where the button goes", "e.g. /valuation"),
+          items: fields.array(
+            fields.object({
+              name: requiredLine("Department", "e.g. Old Master Paintings"),
+              caption: line("Caption", "A recent result, e.g. Zampieri, £32,000."),
+              picture: objectPhoto("home", "Main picture", "A strong recent lot from this department, shown large."),
+              label: line("Main picture: lot and price", "Shown when pointed at, e.g. Sir Joshua Reynolds · £50,000."),
+              picture2: objectPhoto("home", "Second picture (optional)", "Shown smaller beside the main picture."),
+              label2: line("Second picture: lot and price"),
+              picture3: objectPhoto("home", "Third picture (optional)", "Shown smaller beside the main picture."),
+              label3: line("Third picture: lot and price"),
+            }),
+            { label: "Departments", description: "Best with six. Shown as a grid of pictures.", itemLabel: (p) => p.fields.name.value || "New department" },
+          ),
+        },
       ),
       approach: section("3. Navy band", {
         eyebrow: line("Small heading"),
@@ -929,6 +999,31 @@ export default config({
       daySheetEmail: line(
         "Next day's appointments are emailed to",
         "At 6pm every Tuesday, a printable PDF of Wednesday's appointments goes to this address (e.g. Stephen's email). Several addresses can be separated by commas. Leave empty to send none.",
+      ),
+    }),
+
+    /* ============================================================ NEWS (About) */
+    news: singlePage("News", "news", {
+      seo: seo({ title: "News" }),
+      eyebrow: line("Small heading", "e.g. In the press"),
+      title: requiredLine("Page heading"),
+      intro: fields.text({ label: "Introduction (optional)", multiline: true }),
+      articles: fields.array(
+        fields.object({
+          keyword: requiredLine(
+            "Word on the newspaper",
+            "One or two words, printed large on the little newspaper sketch, e.g. Thatcher, Magritte, Jewellery.",
+          ),
+          publication: requiredLine("Publication", "e.g. The Telegraph, Antiques Trade Gazette, Tatler."),
+          headline: requiredLine("Headline", "The article's headline, shown under the sketch."),
+          date: line("Date", "e.g. February 2025."),
+          link: fields.url({ label: "Link to the article", validation: { isRequired: true } }),
+        }),
+        {
+          label: "Articles",
+          description: "Newest first: the page shows them in this order. Each one is drawn as a small newspaper; clicking it opens the article.",
+          itemLabel: (p) => [p.fields.keyword.value, p.fields.publication.value].filter(Boolean).join(" · ") || "New article",
+        },
       ),
     }),
 
