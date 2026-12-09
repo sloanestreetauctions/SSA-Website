@@ -149,7 +149,8 @@ function PhotoPair({
   priority?: boolean;
 }) {
   return (
-    <div className="group/photo relative">
+    /* The ground sits behind the photo too, so a white-backed photo blends into it even while its slide fades. */
+    <div className={`group/photo relative ${ground}`}>
       <ObjectPhoto photo={first} {...rest} />
       {hasPhoto(second) && (
         <div
