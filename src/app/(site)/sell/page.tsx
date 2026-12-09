@@ -107,7 +107,7 @@ export default async function SellPage() {
       )}
 
       {/* ==================================================== RECENT RESULTS */}
-      <LotWall eyebrow="Recently sold for our clients" title="Results that speak for themselves" start={0} />
+      <LotWall eyebrow="Recently sold for our clients" title="Results that speak for themselves" start={0} count={8} />
 
       {/* ========================================================== SHOWROOM */}
       {isShown(showroom) && (

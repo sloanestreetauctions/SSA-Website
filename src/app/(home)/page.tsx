@@ -21,7 +21,10 @@ import { PressStrip } from "@/components/news/PressStrip";
 import { lotPool } from "@/lib/lot-pool";
 import photoSizes from "@/content/photo-sizes.json";
 
-const measured = photoSizes as Record<string, { width: number; height: number }>;
+const measured = photoSizes as Record<
+  string,
+  { width: number; height: number }
+>;
 
 /**
  * HOMEPAGE — built to the approved Direction C mockup.
@@ -44,17 +47,34 @@ export default async function HomePage() {
   const upcoming = (await getSales()).upcoming.slice(0, 3);
   const { hero, upcoming: upcomingText, approach, values } = home;
   const sellOn = isPageOn("/sell");
-  const illustration = hero.style === "illustration" && hero.illustration?.image ? hero.illustration.image : null;
+  const illustration =
+    hero.style === "illustration" && hero.illustration?.image
+      ? hero.illustration.image
+      : null;
 
   return (
     <>
       {/* Information for Google: the house, its hours and the upcoming sales (not shown on the page) */}
-      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd([organisationData(), ...salesData(upcoming)])} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={jsonLd([
+          organisationData(),
+          ...salesData(upcoming),
+        ])}
+      />
       {/* ================================================================ HERO */}
       {hero.style === "features" && (hero.features ?? []).length > 0 ? (
-        <FeatureHero hero={hero} nextSale={upcoming.find((s) => s.kind !== "timed") ?? upcoming[0]} />
+        <FeatureHero
+          hero={hero}
+          nextSale={upcoming.find((s) => s.kind !== "timed") ?? upcoming[0]}
+        />
       ) : illustration ? (
-        <IllustrationHero hero={hero} image={illustration} sellOn={sellOn} nextSale={upcoming.find((s) => s.kind !== "timed") ?? upcoming[0]} />
+        <IllustrationHero
+          hero={hero}
+          image={illustration}
+          sellOn={sellOn}
+          nextSale={upcoming.find((s) => s.kind !== "timed") ?? upcoming[0]}
+        />
       ) : (
         <section
           aria-labelledby="hero-title"
@@ -87,7 +107,10 @@ export default async function HomePage() {
           ) : (
             <>
               {/* Photograph only: a gentle shade at the bottom for the buttons */}
-              <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-[38%] bg-gradient-to-t from-black/60 to-transparent" />
+              <div
+                aria-hidden="true"
+                className="absolute inset-x-0 bottom-0 -z-10 h-[38%] bg-gradient-to-t from-black/60 to-transparent"
+              />
             </>
           )}
 
@@ -129,7 +152,11 @@ export default async function HomePage() {
               <h1 id="hero-title" className="sr-only">
                 {hero.title}
               </h1>
-              <HeroButtons buttonLabel={hero.buttonLabel} linkLabel={sellOn ? hero.linkLabel : ""} valuationLabel={hero.valuationLabel ?? ""} />
+              <HeroButtons
+                buttonLabel={hero.buttonLabel}
+                linkLabel={sellOn ? hero.linkLabel : ""}
+                valuationLabel={hero.valuationLabel ?? ""}
+              />
             </div>
           )}
         </section>
@@ -140,15 +167,24 @@ export default async function HomePage() {
 
       {/* =================================================== UPCOMING AUCTIONS */}
       {isShown(upcomingText) && (
-        <section aria-labelledby="upcoming-title" className="shell pt-14 pb-9 md:pt-[3.6rem]">
+        <section
+          aria-labelledby="upcoming-title"
+          className="shell pt-14 pb-9 md:pt-[3.6rem]"
+        >
           <div className="flex flex-wrap items-baseline justify-between gap-6">
             {upcomingText.title && (
-              <h2 id="upcoming-title" className="font-serif text-[2.25rem] leading-tight font-[380] [font-variation-settings:'opsz'_60] md:text-[3.25rem]">
+              <h2
+                id="upcoming-title"
+                className="font-serif text-[2.25rem] leading-tight font-[380] [font-variation-settings:'opsz'_60] md:text-[3.25rem]"
+              >
                 {upcomingText.title}
               </h2>
             )}
             {upcomingText.viewAllLabel && (
-              <Link href={routes.auctions} className="group inline-flex shrink-0 items-center gap-3 border-b border-ink/40 pb-0.5 font-serif [font-variation-settings:'opsz'_18] text-[1.25rem] hover:border-ink">
+              <Link
+                href={routes.auctions}
+                className="group inline-flex shrink-0 items-center gap-3 border-b border-ink/40 pb-0.5 font-serif [font-variation-settings:'opsz'_18] text-[1.25rem] hover:border-ink"
+              >
                 {upcomingText.viewAllLabel} <Arrow />
               </Link>
             )}
@@ -192,10 +228,18 @@ export default async function HomePage() {
 
       {/* ======================================================= NAVY BAND */}
       {isShown(approach) && (
-        <section aria-labelledby={approach.title ? "approach-title" : undefined} aria-label={approach.title ? undefined : "Our approach"} className="theme-dark bg-navy text-ivory">
+        <section
+          aria-labelledby={approach.title ? "approach-title" : undefined}
+          aria-label={approach.title ? undefined : "Our approach"}
+          className="theme-dark bg-navy text-ivory"
+        >
           <div className="shell grid gap-10 py-16 md:grid-cols-12 md:items-center md:py-[3.9rem]">
             <div className="md:col-span-6">
-              {approach.eyebrow && <p className="type-eyebrow text-[0.875rem] text-ivory/80">{approach.eyebrow}</p>}
+              {approach.eyebrow && (
+                <p className="type-eyebrow text-[0.875rem] text-ivory/80">
+                  {approach.eyebrow}
+                </p>
+              )}
               {approach.title && (
                 <h2
                   id="approach-title"
@@ -207,10 +251,15 @@ export default async function HomePage() {
             </div>
             <div className="md:col-span-5 md:col-start-8">
               {approach.text && (
-                <p className="font-serif text-[1.375rem] leading-[1.5] text-ivory/85 [font-variation-settings:'opsz'_18]">{approach.text}</p>
+                <p className="font-serif text-[1.375rem] leading-[1.5] text-ivory/85 [font-variation-settings:'opsz'_18]">
+                  {approach.text}
+                </p>
               )}
               {approach.linkLabel && sellOn && (
-                <Link href="/sell" className="group mt-4 inline-flex min-h-11 items-center gap-3 border-b border-ivory/40 font-serif [font-variation-settings:'opsz'_18] text-[1.3125rem] hover:border-ivory">
+                <Link
+                  href="/sell"
+                  className="group mt-4 inline-flex min-h-11 items-center gap-3 border-b border-ivory/40 font-serif [font-variation-settings:'opsz'_18] text-[1.3125rem] hover:border-ivory"
+                >
                   {approach.linkLabel} <Arrow />
                 </Link>
               )}
@@ -223,9 +272,16 @@ export default async function HomePage() {
           Each point restates terms published on the current website. */}
       {home.valuesShow !== false && values.length > 0 && (
         <section aria-label="Why sell with us">
-          <ul className={`shell grid gap-10 py-14 md:gap-8 md:py-[4.2rem] ${values.length === 1 ? "" : values.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3"}`}>
+          <ul
+            className={`shell grid gap-10 py-14 md:gap-8 md:py-[4.2rem] ${values.length === 1 ? "" : values.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3"}`}
+          >
             {values.map((v) => (
-              <ValuePoint key={v.title} icon={icons[v.icon]} title={v.title} body={v.body} />
+              <ValuePoint
+                key={v.title}
+                icon={icons[v.icon]}
+                title={v.title}
+                body={v.body}
+              />
             ))}
           </ul>
         </section>
@@ -251,22 +307,43 @@ function FeatureHero({ hero, nextSale }: { hero: Hero; nextSale?: Sale }) {
     return {
       label: f.label,
       picture: f.picture?.image ? (
-        <ObjectPhoto photo={f.picture} priority={i === 0} sizes="(min-width: 1024px) 58vw, 100vw" frameClassName="h-full w-full" insetWhenWhole />
+        <ObjectPhoto
+          photo={f.picture}
+          priority={i === 0}
+          sizes="(min-width: 1024px) 58vw, 100vw"
+          frameClassName="h-full w-full"
+          insetWhenWhole
+        />
       ) : (
         <div className="h-full w-full bg-navy-deep" />
       ),
       words: (
         <div className="max-w-[34rem]">
-          {f.eyebrow && <p className="font-sans text-[0.75rem] font-[600] tracking-[0.2em] text-gold-ink uppercase">{f.eyebrow}</p>}
+          {f.eyebrow && (
+            <p className="font-sans text-[0.75rem] font-[600] tracking-[0.2em] text-gold-ink uppercase">
+              {f.eyebrow}
+            </p>
+          )}
           <h2 className="mt-4 font-serif text-[2.5rem] leading-[1.04] font-[350] tracking-[-0.015em] text-balance text-navy [font-variation-settings:'opsz'_72] md:text-[3.25rem] xl:text-[3.75rem]">
             {f.title}
           </h2>
-          {f.text && <p className="mt-5 font-serif text-[1.1875rem] leading-[1.5] text-ink-soft [font-variation-settings:'opsz'_18] md:text-[1.3125rem]">{f.text}</p>}
+          {f.text && (
+            <p className="mt-5 font-serif text-[1.1875rem] leading-[1.5] text-ink-soft [font-variation-settings:'opsz'_18] md:text-[1.3125rem]">
+              {f.text}
+            </p>
+          )}
           {nextLine && (
             <p className="mt-5 flex flex-wrap items-baseline gap-x-2 font-serif text-[1.125rem] text-ink [font-variation-settings:'opsz'_18]">
-              <span className="font-sans text-[0.75rem] font-[600] tracking-[0.18em] text-gold-ink uppercase">{hero.nextSaleLabel || "Next auction"}</span>
+              <span className="font-sans text-[0.75rem] font-[600] tracking-[0.18em] text-gold-ink uppercase">
+                {hero.nextSaleLabel || "Next auction"}
+              </span>
               <span>
-                {new Intl.DateTimeFormat("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "Europe/London" }).format(new Date(`${nextLine.date}T12:00:00Z`))}
+                {new Intl.DateTimeFormat("en-GB", {
+                  weekday: "long",
+                  day: "numeric",
+                  month: "long",
+                  timeZone: "Europe/London",
+                }).format(new Date(`${nextLine.date}T12:00:00Z`))}
                 {nextLine.time && <>, {nextLine.time}</>}
               </span>
               <DaysToGo date={nextLine.date!} />
@@ -320,9 +397,17 @@ function PrivateSalesPanel() {
   if (!p || !isShown(p) || !p.title) return null;
   const link = p.buttonLink || "/private-sales";
   return (
-    <section aria-labelledby="private-sales-title" className="shell pb-16 md:pb-24">
+    <section
+      aria-labelledby="private-sales-title"
+      className="shell pb-16 md:pb-24"
+    >
       <div className="grid overflow-hidden md:grid-cols-2">
-        <Link href={link} tabIndex={-1} aria-hidden="true" className="group relative block aspect-[4/3.4] overflow-hidden bg-stone md:aspect-auto md:min-h-[34rem]">
+        <Link
+          href={link}
+          tabIndex={-1}
+          aria-hidden="true"
+          className="group relative block aspect-[4/3.4] overflow-hidden bg-stone md:aspect-auto md:min-h-[34rem]"
+        >
           {p.picture?.image && (
             <Image
               src={versioned(p.picture.image)}
@@ -334,11 +419,16 @@ function PrivateSalesPanel() {
           )}
         </Link>
         <div className="flex flex-col justify-center bg-paper px-7 py-12 md:px-[clamp(2.5rem,6vw,6rem)] md:py-16">
-          <h2 id="private-sales-title" className="font-serif text-[2.5rem] leading-[1.08] font-[360] [font-variation-settings:'opsz'_72] md:text-[3.5rem]">
+          <h2
+            id="private-sales-title"
+            className="font-serif text-[2.5rem] leading-[1.08] font-[360] [font-variation-settings:'opsz'_72] md:text-[3.5rem]"
+          >
             {p.title}
           </h2>
           {p.text && (
-            <p className="mt-5 max-w-[34rem] font-serif text-[1.25rem] leading-[1.55] text-ink-soft [font-variation-settings:'opsz'_18]">{p.text}</p>
+            <p className="mt-5 max-w-[34rem] font-serif text-[1.25rem] leading-[1.55] text-ink-soft [font-variation-settings:'opsz'_18]">
+              {p.text}
+            </p>
           )}
           {p.buttonLabel && (
             <Link
@@ -364,16 +454,28 @@ function LotThumb({ name }: { name: string }) {
   const lot =
     pool.find((l) => {
       const hay = `${l.maker ?? ""} ${l.title ?? ""}`.toLowerCase();
-      return words.filter((w) => hay.includes(w)).length >= Math.min(2, words.length);
+      return (
+        words.filter((w) => hay.includes(w)).length >= Math.min(2, words.length)
+      );
     }) ?? null;
   if (!lot) return null;
   return (
     <span
       aria-hidden="true"
       className="relative block size-14 shrink-0 overflow-hidden md:size-16"
-      style={{ background: "radial-gradient(ellipse 85% 80% at 50% 45%, #2a3a64 0%, #15214a 70%, #0e1734 100%)" }}
+      style={{
+        background:
+          "radial-gradient(ellipse 85% 80% at 50% 45%, #2a3a64 0%, #15214a 70%, #0e1734 100%)",
+      }}
     >
-      <Image src={versioned(lot.image)} alt="" fill sizes="64px" className="object-contain p-1.5" style={{ filter: "drop-shadow(0 4px 5px rgba(0,0,0,.45))" }} />
+      <Image
+        src={versioned(lot.image)}
+        alt=""
+        fill
+        sizes="64px"
+        className="object-contain p-1.5"
+        style={{ filter: "drop-shadow(0 4px 5px rgba(0,0,0,.45))" }}
+      />
     </span>
   );
 }
@@ -383,32 +485,61 @@ function ProofBand() {
   if (!p || !isShown(p) || !p.total) return null;
   const lots = p.lots ?? [];
   return (
-    <section aria-labelledby="last-sale-title" className="theme-dark bg-navy-deep text-ivory">
+    <section
+      aria-labelledby="last-sale-title"
+      className="theme-dark bg-navy-deep text-ivory"
+    >
       <div className="shell grid gap-12 py-14 md:grid-cols-12 md:items-center md:gap-x-10 md:py-16">
         <div className="md:col-span-5">
-          {p.eyebrow && <p className="font-sans text-[0.75rem] font-[600] tracking-[0.22em] text-gold-pale uppercase">{p.eyebrow}</p>}
+          {p.eyebrow && (
+            <p className="font-sans text-[0.75rem] font-[600] tracking-[0.22em] text-gold-pale uppercase">
+              {p.eyebrow}
+            </p>
+          )}
           {p.saleName && (
-            <h2 id="last-sale-title" className="mt-4 font-serif text-[1.75rem] leading-tight font-[380] [font-variation-settings:'opsz'_48] md:text-[2rem]">
+            <h2
+              id="last-sale-title"
+              className="mt-4 font-serif text-[1.75rem] leading-tight font-[380] [font-variation-settings:'opsz'_48] md:text-[2rem]"
+            >
               {p.saleName}
             </h2>
           )}
-          {p.saleDate && <p className="mt-1 font-serif text-[1.0625rem] text-ivory/65 [font-variation-settings:'opsz'_18]">{p.saleDate}</p>}
+          {p.saleDate && (
+            <p className="mt-1 font-serif text-[1.0625rem] text-ivory/65 [font-variation-settings:'opsz'_18]">
+              {p.saleDate}
+            </p>
+          )}
           <p className="mt-8 font-serif text-[3.75rem] leading-none font-[300] tracking-[-0.02em] text-tan [font-variation-settings:'opsz'_72] md:text-[4.5rem] xl:text-[5.25rem]">
             {p.total}
           </p>
-          {p.totalLabel && <p className="mt-3 font-serif text-[1.125rem] text-ivory/75 italic [font-variation-settings:'opsz'_18]">{p.totalLabel}</p>}
+          {p.totalLabel && (
+            <p className="mt-3 font-serif text-[1.125rem] text-ivory/75 italic [font-variation-settings:'opsz'_18]">
+              {p.totalLabel}
+            </p>
+          )}
         </div>
         {lots.length > 0 && (
           <div className="md:col-span-6 md:col-start-7">
-            {p.lotsLabel && <p className="font-sans text-[0.75rem] font-[600] tracking-[0.22em] text-gold-pale uppercase">{p.lotsLabel}</p>}
+            {p.lotsLabel && (
+              <p className="font-sans text-[0.75rem] font-[600] tracking-[0.22em] text-gold-pale uppercase">
+                {p.lotsLabel}
+              </p>
+            )}
             <ol className="mt-4 border-t border-ivory/15">
               {lots.map((l, i) => (
-                <li key={i} className="flex items-center justify-between gap-5 border-b border-ivory/15 py-3.5">
+                <li
+                  key={i}
+                  className="flex items-center justify-between gap-5 border-b border-ivory/15 py-3.5"
+                >
                   <span className="flex min-w-0 items-center gap-4 md:gap-5">
                     <LotThumb name={l.name} />
-                    <span className="font-serif text-[1.125rem] leading-snug text-ivory/90 [font-variation-settings:'opsz'_18] md:text-[1.25rem]">{l.name}</span>
+                    <span className="font-serif text-[1.125rem] leading-snug text-ivory/90 [font-variation-settings:'opsz'_18] md:text-[1.25rem]">
+                      {l.name}
+                    </span>
                   </span>
-                  <span className="shrink-0 font-serif text-[1.25rem] text-tan tabular-nums [font-variation-settings:'opsz'_36] md:text-[1.375rem]">{l.price}</span>
+                  <span className="shrink-0 font-serif text-[1.25rem] text-tan tabular-nums [font-variation-settings:'opsz'_36] md:text-[1.375rem]">
+                    {l.price}
+                  </span>
                 </li>
               ))}
             </ol>
@@ -437,24 +568,40 @@ function Departments() {
   const items = (d?.items ?? []).filter((it) => it.picture?.image);
   if (!d || !isShown(d) || items.length === 0) return null;
   return (
-    <section aria-labelledby="departments-title" className="shell py-14 md:py-[4.5rem]">
+    <section
+      aria-labelledby="departments-title"
+      className="shell py-14 md:py-[4.5rem]"
+    >
       <div className="grid gap-6 md:grid-cols-12 md:items-end">
         <div className="md:col-span-6">
-          {d.eyebrow && <p className="type-eyebrow text-ink-soft">{d.eyebrow}</p>}
+          {d.eyebrow && (
+            <p className="type-eyebrow text-ink-soft">{d.eyebrow}</p>
+          )}
           {d.title && (
-            <h2 id="departments-title" className="mt-3 font-serif text-[2.25rem] leading-tight font-[380] [font-variation-settings:'opsz'_60] md:text-[3.25rem]">
+            <h2
+              id="departments-title"
+              className="mt-3 font-serif text-[2.25rem] leading-tight font-[380] [font-variation-settings:'opsz'_60] md:text-[3.25rem]"
+            >
               {d.title}
             </h2>
           )}
         </div>
         <div className="md:col-span-5 md:col-start-8">
-          {d.text && <p className="font-serif text-[1.1875rem] leading-[1.5] text-ink-soft [font-variation-settings:'opsz'_18]">{d.text}</p>}
+          {d.text && (
+            <p className="font-serif text-[1.1875rem] leading-[1.5] text-ink-soft [font-variation-settings:'opsz'_18]">
+              {d.text}
+            </p>
+          )}
         </div>
       </div>
       <ul className="mt-10 grid gap-x-5 gap-y-10 sm:grid-cols-2 md:mt-12 md:grid-cols-3 md:gap-x-8 md:gap-y-12">
         {items.map((it, i) => (
           <li key={i}>
-            <Link href={d.buttonLink || "/valuation"} className="group block" aria-label={`${it.name}: request a valuation`}>
+            <Link
+              href={d.buttonLink || "/valuation"}
+              className="group block"
+              aria-label={`${it.name}: request a valuation`}
+            >
               <Collage
                 pictures={[
                   { photo: it.picture, label: it.label },
@@ -466,11 +613,18 @@ function Departments() {
                 <h3 className="font-serif text-[1.25rem] leading-snug transition-colors [font-variation-settings:'opsz'_36] group-hover:text-navy md:text-[1.5rem]">
                   {it.name}
                 </h3>
-                <span aria-hidden="true" className="shrink-0 text-ink-soft transition-[translate,color] duration-300 group-hover:translate-x-1 group-hover:text-navy">
+                <span
+                  aria-hidden="true"
+                  className="shrink-0 text-ink-soft transition-[translate,color] duration-300 group-hover:translate-x-1 group-hover:text-navy"
+                >
                   <Arrow />
                 </span>
               </div>
-              {it.caption && <p className="mt-1 font-sans text-[0.75rem] tracking-[0.14em] text-ink-soft uppercase">{it.caption}</p>}
+              {it.caption && (
+                <p className="mt-1 font-sans text-[0.75rem] tracking-[0.14em] text-ink-soft uppercase">
+                  {it.caption}
+                </p>
+              )}
             </Link>
           </li>
         ))}
@@ -495,24 +649,44 @@ function Departments() {
  * zooms it gently and slides up its lot and price; on touch screens the
  * labels stay in view.
  */
-type CollagePicture = { photo: Parameters<typeof ObjectPhoto>[0]["photo"]; label?: string | null };
+type CollagePicture = {
+  photo: Parameters<typeof ObjectPhoto>[0]["photo"];
+  label?: string | null;
+};
 function Collage({ pictures }: { pictures: CollagePicture[] }) {
   const shown = pictures.filter((p) => p.photo?.image);
   if (shown.length === 0) return null;
   const [main, ...rest] = shown;
-  const cell = (p: CollagePicture, sizes: string, extra = "", small = false) => (
+  const cell = (
+    p: CollagePicture,
+    sizes: string,
+    extra = "",
+    small = false,
+  ) => (
     <div className={`group/cell relative overflow-hidden bg-stone/55 ${extra}`}>
       <div className="h-full w-full transition-transform duration-[900ms] ease-(--ease-gallery) group-hover/cell:scale-[1.06] motion-reduce:transition-none">
-        <ObjectPhoto photo={p.photo} sizes={sizes} frameClassName="h-full w-full" insetWhenWhole />
+        <ObjectPhoto
+          photo={p.photo}
+          sizes={sizes}
+          frameClassName="h-full w-full"
+          insetWhenWhole
+        />
       </div>
       {p.label && (
-        <span className={`pointer-events-none absolute inset-x-0 bottom-0 translate-y-0 bg-gradient-to-t from-navy-deep/85 to-navy-deep/0 px-3 pt-6 pb-2.5 font-sans text-[0.6875rem] leading-snug tracking-[0.08em] text-ivory transition-[opacity,translate] duration-500 ease-(--ease-gallery) [@media(hover:hover)]:translate-y-2 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover/cell:translate-y-0 [@media(hover:hover)]:group-hover/cell:opacity-100 ${small ? "[@media(hover:none)]:hidden" : ""}`}>
+        <span
+          className={`pointer-events-none absolute inset-x-0 bottom-0 translate-y-0 bg-gradient-to-t from-navy-deep/85 to-navy-deep/0 px-3 pt-6 pb-2.5 font-sans text-[0.6875rem] leading-snug tracking-[0.08em] text-ivory transition-[opacity,translate] duration-500 ease-(--ease-gallery) [@media(hover:hover)]:translate-y-2 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover/cell:translate-y-0 [@media(hover:hover)]:group-hover/cell:opacity-100 ${small ? "[@media(hover:none)]:hidden" : ""}`}
+        >
           {p.label}
         </span>
       )}
     </div>
   );
-  if (rest.length === 0) return <div className="aspect-[4/3]">{cell(main, "(min-width: 768px) 30vw, 100vw", "h-full")}</div>;
+  if (rest.length === 0)
+    return (
+      <div className="aspect-[4/3]">
+        {cell(main, "(min-width: 768px) 30vw, 100vw", "h-full")}
+      </div>
+    );
   return (
     <div className="grid aspect-[4/3] grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] grid-rows-2 gap-1.5">
       {cell(main, "(min-width: 768px) 20vw, 60vw", "row-span-2")}
@@ -526,7 +700,15 @@ function Collage({ pictures }: { pictures: CollagePicture[] }) {
 }
 
 /** A link to a page on this site, or (in a new tab) to another website. */
-function SmartLink({ href, className, children }: { href: string; className: string; children: ReactNode }) {
+function SmartLink({
+  href,
+  className,
+  children,
+}: {
+  href: string;
+  className: string;
+  children: ReactNode;
+}) {
   return href.startsWith("/") || href.startsWith("#") ? (
     <Link href={href} className={className}>
       {children}
@@ -562,7 +744,9 @@ function HeroButtons({
     "group inline-flex min-h-16 items-center justify-center gap-4 px-9 font-serif text-[1.1875rem] transition-colors [font-variation-settings:'opsz'_18] xl:min-h-[4.25rem] xl:px-11 xl:text-[1.3125rem]";
   return (
     /* Side by side from tablet width, all the same width, so the row sits exactly in the middle. */
-    <div className={`flex flex-col gap-3 sm:mx-auto sm:grid sm:w-fit sm:auto-cols-fr sm:grid-flow-col sm:gap-4 ${className}`}>
+    <div
+      className={`flex flex-col gap-3 sm:mx-auto sm:grid sm:w-fit sm:auto-cols-fr sm:grid-flow-col sm:gap-4 ${className}`}
+    >
       {buttonLabel && (
         <Link
           href={routes.auctions}
@@ -594,11 +778,68 @@ function HeroButtons({
  * sits in a white box, with the headline and buttons underneath.
  * On laptops it is sized so the headline and buttons are visible without scrolling.
  */
-function IllustrationHero({ hero, image, sellOn, nextSale }: { hero: typeof home.hero; image: string; sellOn: boolean; nextSale?: Sale }) {
-  const size = measured[image] ?? { width: 4000, height: 1852 };
+function IllustrationHero({
+  hero,
+  image,
+  sellOn,
+  nextSale,
+}: {
+  hero: typeof home.hero;
+  image: string;
+  sellOn: boolean;
+  nextSale?: Sale;
+}) {
+  const size = measured[image] ?? { width: 2172, height: 724 };
+  const day = nextSale?.date
+    ? new Intl.DateTimeFormat("en-GB", {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        timeZone: "Europe/London",
+      }).format(new Date(`${nextSale.date}T12:00:00Z`))
+    : null;
+  const label = hero.nextSaleLabel || "Next auction";
   return (
     <section aria-labelledby="hero-title">
-      <div className="mx-auto pt-4 md:w-[90%] md:pt-8">
+      <div className="shell flex flex-col items-center pt-12 text-center md:pt-16">
+        <h1 id="hero-title" className="sr-only">
+          {hero.title}
+        </h1>
+        {nextSale && day ? (
+          <>
+            <p className="font-sans text-[0.75rem] font-[600] tracking-[0.24em] text-gold-ink uppercase md:text-[0.8125rem]">
+              {label}
+            </p>
+            <Link
+              href={routes.auctions}
+              className="mt-4 font-serif text-[2.75rem] leading-[1.02] font-[350] tracking-[-0.02em] text-navy text-balance [font-variation-settings:'opsz'_72] hover:text-navy-soft md:text-[4.25rem] xl:text-[5rem]"
+            >
+              {nextSale.title}
+            </Link>
+            <p className="mt-4 flex flex-wrap items-baseline justify-center gap-x-2.5 font-serif text-[1.25rem] text-ink-soft [font-variation-settings:'opsz'_18] md:text-[1.5rem]">
+              <span>{day}</span>
+              <DaysToGo
+                date={nextSale.date!}
+                className="text-navy"
+                dotClassName="text-gold"
+              />
+            </p>
+          </>
+        ) : (
+          <p className="font-serif text-[2.75rem] leading-[1.02] font-[350] tracking-[-0.02em] text-navy [font-variation-settings:'opsz'_72] md:text-[4.25rem]">
+            {hero.title}
+          </p>
+        )}
+        <HeroButtons
+          buttonLabel={hero.buttonLabel}
+          linkLabel={sellOn ? hero.linkLabel : ""}
+          valuationLabel={hero.valuationLabel ?? ""}
+          tone="light"
+          className="mt-8 w-full md:mt-10"
+        />
+      </div>
+      {/* The shopfront underneath, a signature rather than the headline: shown whole, its white blended into the page. */}
+      <div className="mx-auto mt-6 max-w-[78rem] px-2 pb-6 md:mt-8 md:w-[78%] md:px-0 md:pb-10">
         <Image
           quality={90}
           src={versioned(image)}
@@ -606,77 +847,35 @@ function IllustrationHero({ hero, image, sellOn, nextSale }: { hero: typeof home
           width={size.width}
           height={size.height}
           preload
-          sizes="100vw"
+          sizes="(min-width: 1640px) 78rem, (min-width: 768px) 78vw, 100vw"
           className="block h-auto w-full mix-blend-multiply"
-        />
-      </div>
-      <div className="shell flex flex-col items-center pt-6 pb-12 text-center md:pt-8 md:pb-14">
-        {hero.showWords ? (
-          <>
-            <h1
-              id="hero-title"
-              className="font-serif text-[2.5rem] leading-[1.02] font-[350] tracking-[-0.02em] text-navy [font-variation-settings:'opsz'_72] md:text-[3.25rem] xl:text-[3.75rem]"
-            >
-              {hero.title}
-            </h1>
-            {hero.text && (
-              <p className="mt-4 max-w-[36rem] font-serif text-[1.25rem] leading-[1.45] text-ink-soft [font-variation-settings:'opsz'_18] xl:text-[1.375rem]">
-                {hero.text}
-              </p>
-            )}
-          </>
-        ) : (
-          <h1 id="hero-title" className="sr-only">
-            {hero.title}
-          </h1>
-        )}
-        <NextSaleLine sale={nextSale} label={hero.nextSaleLabel ?? ""} className={hero.showWords ? "mt-6" : ""} />
-        <HeroButtons
-          buttonLabel={hero.buttonLabel}
-          linkLabel={sellOn ? hero.linkLabel : ""}
-          valuationLabel={hero.valuationLabel ?? ""}
-          tone="light"
-          className={`w-full ${hero.showWords ? "mt-7" : ""}`}
         />
       </div>
     </section>
   );
 }
 
-/**
- * NEXT AUCTION — one quiet line above the buttons: "Next auction  The Christmas
- * Auction · Thursday 3 December · in 30 days". The countdown is worked out in the
- * visitor's browser, so it is right every day. Hidden when the editor's wording is
- * empty or no sale is coming up.
- */
-function NextSaleLine({ sale, label, className = "" }: { sale?: Sale; label: string; className?: string }) {
-  if (!label || !sale?.date) return null;
-  const day = new Intl.DateTimeFormat("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "Europe/London" }).format(
-    new Date(`${sale.date}T12:00:00Z`),
-  );
-  return (
-    <Link
-      href={routes.auctions}
-      className={`group mb-7 inline-flex max-w-full flex-wrap items-baseline justify-center gap-x-2.5 gap-y-1 font-serif text-[1.125rem] text-ink-soft [font-variation-settings:'opsz'_18] md:text-[1.25rem] ${className}`}
-    >
-      <span className="w-full font-sans text-[0.75rem] font-[600] tracking-[0.18em] text-gold-ink uppercase sm:w-auto">{label}</span>
-      <span className="text-ink underline decoration-transparent underline-offset-4 transition-colors group-hover:decoration-ink/40">{sale.title}</span>
-      <span aria-hidden="true" className="hidden text-gold sm:inline">
-        ·
-      </span>
-      <span>{day}</span>
-      <DaysToGo date={sale.date} />
-    </Link>
-  );
-}
-
-function ValuePoint({ icon, title, body }: { icon: ReactNode; title: string; body: string }) {
+function ValuePoint({
+  icon,
+  title,
+  body,
+}: {
+  icon: ReactNode;
+  title: string;
+  body: string;
+}) {
   return (
     <li className={icon ? "grid grid-cols-[3.5rem_1fr] gap-5" : ""}>
       {icon && <span className="text-gold-ink">{icon}</span>}
       <div>
-        <h3 className="font-serif text-[1.625rem] leading-snug [font-variation-settings:'opsz'_36]">{title}</h3>
-        {body && <p className="mt-2 font-serif text-[1.1875rem] leading-snug text-ink-soft [font-variation-settings:'opsz'_18]">{body}</p>}
+        <h3 className="font-serif text-[1.625rem] leading-snug [font-variation-settings:'opsz'_36]">
+          {title}
+        </h3>
+        {body && (
+          <p className="mt-2 font-serif text-[1.1875rem] leading-snug text-ink-soft [font-variation-settings:'opsz'_18]">
+            {body}
+          </p>
+        )}
       </div>
     </li>
   );

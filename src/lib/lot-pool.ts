@@ -1,4 +1,4 @@
-import { hasPhoto, highlights, home } from "@/content";
+import { hasPhoto, highlights, home, pastResults } from "@/content";
 
 /**
  * Every recent lot the site already has a picture and a price for: the sale
@@ -57,19 +57,45 @@ export function lotPool(): PoolLot[] {
       });
     }
   }
+  // top lots from earlier auctions
+  if (pastResults.show !== false) {
+    for (const lot of pastResults.items ?? []) {
+      if (!hasPhoto(lot.photo)) continue;
+      add({
+        image: lot.photo.image,
+        alt: lot.photo.alt ?? "",
+        maker: lot.maker ?? null,
+        title: lot.title ?? null,
+        price: lot.price ?? null,
+        link: lot.link ?? null,
+        cutout: Boolean(lot.photo.onWhite),
+      });
+    }
+  }
   return out;
 }
 
-/** A fixed, even mix: paintings and objects interleaved, starting from `start`, so each page shows different lots. */
+/** A steady shuffle (the same on every build), so lots from every sale and year are spread evenly. */
+function shuffled<T>(list: T[], seed = 7): T[] {
+  const out = [...list];
+  let x = seed;
+  for (let i = out.length - 1; i > 0; i--) {
+    x = (x * 1103515245 + 12345) % 2147483648;
+    const k = x % (i + 1);
+    [out[i], out[k]] = [out[k], out[i]];
+  }
+  return out;
+}
+
+/** A fixed, even mix: paintings and objects alternating, drawn from every sale, starting from `start` so each page shows different lots. */
 export function pickLots(count: number, start = 0): PoolLot[] {
-  const pool = lotPool();
+  const pool = shuffled(lotPool());
   const things = pool.filter((l) => l.cutout);
   const pictures = pool.filter((l) => !l.cutout);
   const mixed: PoolLot[] = [];
-  for (let i = 0; mixed.length < pool.length; i++) {
+  for (let i = 0; i < Math.max(things.length, pictures.length); i++) {
     if (pictures[i]) mixed.push(pictures[i]);
     if (things[i]) mixed.push(things[i]);
-    if (!pictures[i] && !things[i]) break;
   }
   if (mixed.length === 0) return [];
   return Array.from({ length: Math.min(count, mixed.length) }, (_, i) => mixed[(start + i) % mixed.length]);
