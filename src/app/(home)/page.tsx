@@ -15,6 +15,9 @@ import { SaleCard } from "@/components/sales/SaleCard";
 import { DaysToGo } from "@/components/sales/DaysToGo";
 import type { Sale } from "@/lib/sales";
 import { Arrow } from "@/components/ui/Button";
+import { FeatureCarousel } from "@/components/home/FeatureCarousel";
+import { ObjectPhoto } from "@/components/ui/PhotoToCome";
+import { PressStrip } from "@/components/news/PressStrip";
 import photoSizes from "@/content/photo-sizes.json";
 
 const measured = photoSizes as Record<string, { width: number; height: number }>;
@@ -47,7 +50,9 @@ export default async function HomePage() {
       {/* Information for Google: the house, its hours and the upcoming sales (not shown on the page) */}
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd([organisationData(), ...salesData(upcoming)])} />
       {/* ================================================================ HERO */}
-      {illustration ? (
+      {hero.style === "features" && (hero.features ?? []).length > 0 ? (
+        <FeatureHero hero={hero} nextSale={upcoming.find((s) => s.kind !== "timed") ?? upcoming[0]} />
+      ) : illustration ? (
         <IllustrationHero hero={hero} image={illustration} sellOn={sellOn} nextSale={upcoming.find((s) => s.kind !== "timed") ?? upcoming[0]} />
       ) : (
         <section
@@ -166,11 +171,14 @@ export default async function HomePage() {
       {/* ======================================================= FEATURED LOTS */}
       <FeaturedLots sales={upcoming} page="home" />
 
+      {/* ===================================================== SALE HIGHLIGHTS */}
+      <HighlightsReel page="home" />
+
       {/* =============================================== PAST CATALOGUE COVERS */}
       <CoversReel page="home" />
 
-      {/* ===================================================== SALE HIGHLIGHTS */}
-      <HighlightsReel page="home" />
+      {/* ======================================================= IN THE PRESS */}
+      <PressStrip />
 
       {/* ======================================================= NAVY BAND */}
       {isShown(approach) && (
@@ -217,6 +225,89 @@ export default async function HomePage() {
 }
 
 /* ---------------------------------------------------------------- helpers */
+
+type Hero = typeof home.hero;
+
+/**
+ * FEATURE SLIDESHOW — the opening when "Feature slideshow" is chosen: each
+ * slide is a large picture with a headline, text and buttons beside it
+ * (Homepage → Opening → the slides). One slide can carry the next auction and
+ * its countdown, taken from the Auction calendar.
+ */
+function FeatureHero({ hero, nextSale }: { hero: Hero; nextSale?: Sale }) {
+  const features = hero.features ?? [];
+  const slides = features.map((f, i) => {
+    const nextLine = f.showNextSale && nextSale?.date ? nextSale : null;
+    return {
+      label: f.label,
+      picture: f.picture?.image ? (
+        <ObjectPhoto photo={f.picture} priority={i === 0} sizes="(min-width: 1024px) 58vw, 100vw" frameClassName="h-full w-full" insetWhenWhole />
+      ) : (
+        <div className="h-full w-full bg-navy-deep" />
+      ),
+      words: (
+        <div className="max-w-[34rem]">
+          {f.eyebrow && <p className="font-sans text-[0.75rem] font-[600] tracking-[0.2em] text-gold-ink uppercase">{f.eyebrow}</p>}
+          <h2 className="mt-4 font-serif text-[2.5rem] leading-[1.04] font-[350] tracking-[-0.015em] text-balance text-navy [font-variation-settings:'opsz'_72] md:text-[3.25rem] xl:text-[3.75rem]">
+            {f.title}
+          </h2>
+          {f.text && <p className="mt-5 font-serif text-[1.1875rem] leading-[1.5] text-ink-soft [font-variation-settings:'opsz'_18] md:text-[1.3125rem]">{f.text}</p>}
+          {nextLine && (
+            <p className="mt-5 flex flex-wrap items-baseline gap-x-2 font-serif text-[1.125rem] text-ink [font-variation-settings:'opsz'_18]">
+              <span className="font-sans text-[0.75rem] font-[600] tracking-[0.18em] text-gold-ink uppercase">{hero.nextSaleLabel || "Next auction"}</span>
+              <span>
+                {new Intl.DateTimeFormat("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "Europe/London" }).format(new Date(`${nextLine.date}T12:00:00Z`))}
+                {nextLine.time && <>, {nextLine.time}</>}
+              </span>
+              <DaysToGo date={nextLine.date!} />
+            </p>
+          )}
+          {(f.buttonLabel || f.linkLabel) && (
+            <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
+              {f.buttonLabel && f.buttonLink && (
+                <SmartLink
+                  href={f.buttonLink}
+                  className="group inline-flex min-h-14 items-center gap-4 bg-navy-deep px-8 font-serif text-[1.125rem] text-ivory transition-colors [font-variation-settings:'opsz'_18] hover:bg-navy-soft"
+                >
+                  {f.buttonLabel} <Arrow />
+                </SmartLink>
+              )}
+              {f.linkLabel && f.linkHref && (
+                <SmartLink
+                  href={f.linkHref}
+                  className="group inline-flex min-h-11 items-center gap-3 border-b border-ink/40 font-serif text-[1.125rem] text-ink [font-variation-settings:'opsz'_18] hover:border-ink"
+                >
+                  {f.linkLabel} <Arrow />
+                </SmartLink>
+              )}
+            </div>
+          )}
+        </div>
+      ),
+    };
+  });
+  return (
+    <section aria-labelledby="hero-title" className="border-b border-line">
+      <h1 id="hero-title" className="sr-only">
+        {hero.title}
+      </h1>
+      <FeatureCarousel slides={slides} label="Featured" />
+    </section>
+  );
+}
+
+/** A link to a page on this site, or (in a new tab) to another website. */
+function SmartLink({ href, className, children }: { href: string; className: string; children: ReactNode }) {
+  return href.startsWith("/") || href.startsWith("#") ? (
+    <Link href={href} className={className}>
+      {children}
+    </Link>
+  ) : (
+    <a href={href} className={className} target="_blank" rel="noopener">
+      {children}
+    </a>
+  );
+}
 
 /** The two centred buttons used when the opening shows the photograph only (headline switched off). */
 function HeroButtons({

@@ -18,7 +18,18 @@ export function NewspaperSketch({ publication, keyword, date }: { publication: s
     return `M${(x1 + j()).toFixed(1)} ${(y1 + j()).toFixed(1)} Q${mx.toFixed(1)} ${my.toFixed(1)} ${(x2 + j()).toFixed(1)} ${(y2 + j()).toFixed(1)}`;
   };
   // A wobbly closed outline through the given corners.
-  const outline = (pts: [number, number][]) => pts.map(([x, y], i) => line(x, y, ...pts[(i + 1) % pts.length], 1.4)).join(" ");
+  const outline = (pts: [number, number][]) => {
+    const j = () => (rand() - 0.5) * 0.8;
+    const start = pts[0];
+    const edges = pts.map(([x1, y1], i) => {
+      const [x2, y2] = pts[(i + 1) % pts.length];
+      const mx = (x1 + x2) / 2 + (rand() - 0.5) * 1.4;
+      const my = (y1 + y2) / 2 + (rand() - 0.5) * 1.4;
+      const end = i === pts.length - 1 ? start : [x2 + j(), y2 + j()];
+      return `Q${mx.toFixed(1)} ${my.toFixed(1)} ${end[0].toFixed(1)} ${end[1].toFixed(1)}`;
+    });
+    return `M${start[0]} ${start[1]} ${edges.join(" ")} Z`;
+  };
   // Lines of "type": short strokes across a column, the last line of each paragraph shorter.
   const typeLines = (x: number, y0: number, y1: number, width: number) => {
     const out: string[] = [];

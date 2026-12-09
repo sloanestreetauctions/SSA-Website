@@ -1,6 +1,6 @@
 {
   "hero": {
-    "style": "illustration",
+    "style": "features",
     "illustration": {
       "image": "/images/pages/home/hero/illustration/image.PNG",
       "alt": "Watercolour illustration of the Sloane Street Auctions shopfront, with navy awnings and planters along the pavement"
@@ -13,7 +13,73 @@
       "alt": "A dimly lit gallery room with a gilt-framed painting of a horse above a walnut chest, a classical bust and porcelain vases"
     },
     "photoPosition": "lower",
-    "nextSaleLabel": "Next auction"
+    "nextSaleLabel": "Next auction",
+    "features": [
+      {
+        "label": "Next sale",
+        "eyebrow": "Chelsea · Fulham Road",
+        "title": "The February Fine Art Sale",
+        "text": "Old and Modern Masters, sculpture, jewellery and property from noble estates. Viewing in our Chelsea saleroom from Friday 22 January.",
+        "showNextSale": true,
+        "buttonLabel": "Explore our auctions",
+        "buttonLink": "/auctions",
+        "linkLabel": "Request a valuation",
+        "linkHref": "/valuation",
+        "picture": {
+          "image": "/images/pages/home/hero/illustration/image.PNG",
+          "alt": "Watercolour illustration of the Sloane Street Auctions shopfront, with navy awnings and planters along the pavement",
+          "onWhite": true
+        }
+      },
+      {
+        "label": "Results",
+        "eyebrow": "The Christmas Auction",
+        "title": "Magritte’s Le Somnambule sold for £170,000",
+        "text": "The top lot of our December sale, alongside Ayad, Van Cleef & Arpels and Picasso.",
+        "showNextSale": false,
+        "buttonLabel": "See the results",
+        "buttonLink": "/auctions#highlights",
+        "linkLabel": "",
+        "linkHref": "",
+        "picture": {
+          "image": "/images/pages/home/features/1/picture/image.jpg",
+          "alt": "Le Somnambule, a 1946 pencil drawing of an owl smoking a pipe by René Magritte",
+          "onWhite": false
+        }
+      },
+      {
+        "label": "Consign",
+        "eyebrow": "Selling with us",
+        "title": "Consign for February by 14 January",
+        "text": "Free valuations, Monday to Friday, in our saleroom or at home. No seller’s commission.",
+        "showNextSale": false,
+        "buttonLabel": "Request a valuation",
+        "buttonLink": "/valuation",
+        "linkLabel": "How selling works",
+        "linkHref": "/sell",
+        "picture": {
+          "image": "/images/pages/home/features/2/picture/image.jpg",
+          "alt": "A Van Cleef & Arpels gold and horn ram’s head bangle and ring, sold in the Christmas Auction",
+          "onWhite": true
+        }
+      },
+      {
+        "label": "Press",
+        "eyebrow": "News",
+        "title": "The Telegraph on Marco Pierre White’s Hirst parody",
+        "text": "Our sales in the papers, from the Thatcher collection to Magritte’s owl.",
+        "showNextSale": false,
+        "buttonLabel": "Read the news",
+        "buttonLink": "/about/news",
+        "linkLabel": "",
+        "linkHref": "",
+        "picture": {
+          "image": "/images/pages/home/features/3/picture/image.jpg",
+          "alt": "Sketches of newspapers reporting on Sloane Street Auctions",
+          "onWhite": true
+        }
+      }
+    ]
   },
   "upcoming": {
     "show": true,

@@ -588,11 +588,34 @@ export default config({
             description:
               "“Illustration” shows the illustration below whole, on white, with the headline and buttons underneath (also on phones). “Photograph” fills the top of the page with the background photograph, with the words over it.",
             options: [
+              { label: "Feature slideshow", value: "features" },
               { label: "Illustration", value: "illustration" },
               { label: "Photograph", value: "photo" },
             ],
             defaultValue: "photo",
           }),
+          features: fields.array(
+            fields.object({
+              label: requiredLine("Name on its tab", "One or two words, e.g. Next auction, Results, Consign, In the press."),
+              eyebrow: line("Small heading", "e.g. The Christmas Auction"),
+              title: requiredLine("Headline"),
+              text: paragraph("Text"),
+              showNextSale: fields.checkbox({
+                label: "Show the next auction and its countdown",
+                description: "Adds a line with the next sale in the Auction calendar, its date and how many days to go.",
+              }),
+              buttonLabel: line("Button", "e.g. Explore our auctions"),
+              buttonLink: line("Where the button goes", "A page on this site, e.g. /auctions or /about/news, or a full web address."),
+              linkLabel: line("Second link (optional)", "e.g. Request a valuation"),
+              linkHref: line("Where the second link goes", "e.g. /valuation"),
+              picture: objectPhoto("home", "Picture", "Shown large beside the words. Tick “on a white background” for studio photographs, drawings and illustrations; they are shown whole."),
+            }),
+            {
+              label: "Feature slideshow: the slides",
+              description: "Used when “Feature slideshow” is chosen above. Slides play in this order, one at a time; visitors can also click the tabs.",
+              itemLabel: (p) => p.fields.label.value || "New slide",
+            },
+          ),
           illustration: photo("home", "Illustration", "Shown whole, never cropped. Best on a plain white background."),
           showWords: fields.checkbox({
             label: "Show the headline and text (headline on/off)",

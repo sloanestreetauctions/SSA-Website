@@ -77,7 +77,7 @@ export function HighlightsReel({ page }: { page: "home" | "auctions" }) {
       </div>
     ));
     return (
-      <section className="shell py-14 md:py-[4.5rem]">
+      <section id="highlights" className="shell scroll-mt-8 py-14 md:py-[4.5rem]">
         <div className="mb-10 md:mb-12">{heading}</div>
         <Slideshow label={h.title || h.eyebrow || "Sale highlights"} slides={slides} />
       </section>
