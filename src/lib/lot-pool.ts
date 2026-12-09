@@ -15,6 +15,8 @@ export type PoolLot = {
   cutout: boolean;
   /** photographed on black, so best kept out of light, open layouts */
   dark?: boolean;
+  /** photographed in a setting rather than on its own */
+  inSitu?: boolean;
 };
 
 export function lotPool(): PoolLot[] {
@@ -72,6 +74,7 @@ export function lotPool(): PoolLot[] {
         link: lot.link ?? null,
         cutout: Boolean(lot.photo.onWhite),
         dark: Boolean(lot.darkBackdrop),
+        inSitu: Boolean(lot.inSitu),
       });
     }
   }

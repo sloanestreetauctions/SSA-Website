@@ -139,7 +139,12 @@
           "alt": "A portrait of a gentleman in armour by Nicolaes Maes",
           "onWhite": true
         },
-        "label3": "Nicolaes Maes · £16,000"
+        "label3": "Nicolaes Maes · £16,000",
+        "room": {
+          "image": "/images/pages/home/departments/items/0/room/image.webp",
+          "alt": "Francesco Albotto's View of the Piazzetta, Venice, in a gilt frame on the saleroom wall"
+        },
+        "roomLabel": "Francesco Albotto · £27,000"
       },
       {
         "name": "British & Sporting Art",
@@ -161,7 +166,12 @@
           "alt": "A Hunt in Full Cry by James Seymour",
           "onWhite": true
         },
-        "label3": "James Seymour · £30,000"
+        "label3": "James Seymour · £30,000",
+        "room": {
+          "image": "/images/pages/home/departments/items/1/room/image.webp",
+          "alt": "Samuel Scott's view of the Royal Hospital, Greenwich, hanging in the saleroom"
+        },
+        "roomLabel": "Samuel Scott · £56,000"
       },
       {
         "name": "Modern & Contemporary Art",
@@ -183,7 +193,12 @@
           "alt": "Zelah, a bronze sculpture by Denis Mitchell",
           "onWhite": true
         },
-        "label3": "Denis Mitchell · £20,000"
+        "label3": "Denis Mitchell · £20,000",
+        "room": {
+          "image": "/images/pages/home/departments/items/2/room/image.webp",
+          "alt": "A still life with peppers attributed to Renoir, in a carved gilt frame on the saleroom wall"
+        },
+        "roomLabel": "Attributed to Renoir · £25,000"
       },
       {
         "name": "Modern Indian, Asian & Middle Eastern Art",
@@ -205,7 +220,12 @@
           "alt": "A lady seated in a garden with horses by Vu Cao Dam",
           "onWhite": false
         },
-        "label3": "Vu Cao Dam · £19,000"
+        "label3": "Vu Cao Dam · £19,000",
+        "room": {
+          "image": "/images/pages/home/departments/items/3/room/image.webp",
+          "alt": "Francis Newton Souza's Whitechapel, framed, on view in the saleroom"
+        },
+        "roomLabel": "Francis Newton Souza · £22,000"
       },
       {
         "name": "Jewellery, Watches & Handbags",
@@ -227,7 +247,12 @@
           "alt": "An Hermès Micro Kelly bag in tan leather",
           "onWhite": true
         },
-        "label3": "Hermès Micro Kelly · £11,500"
+        "label3": "Hermès Micro Kelly · £11,500",
+        "room": {
+          "image": "/images/pages/home/departments/items/4/room/image.webp",
+          "alt": "A diamond and cabochon emerald necklace, worn"
+        },
+        "roomLabel": "Emerald and diamond necklace · £95,000"
       },
       {
         "name": "Works of Art & Antiques",
@@ -249,7 +274,12 @@
           "alt": "A carved hardstone hippopotamus by Carl Fabergé",
           "onWhite": true
         },
-        "label3": "Fabergé hippopotamus · £13,000"
+        "label3": "Fabergé hippopotamus · £13,000",
+        "room": {
+          "image": "/images/pages/home/departments/items/5/room/image.webp",
+          "alt": "George Bullock's Regency malachite table on a Persian rug in the saleroom, an Ottoman curtain behind"
+        },
+        "roomLabel": "George Bullock malachite table · £80,000"
       }
     ]
   },
@@ -259,11 +289,24 @@
     "maker": "Sir Alfred Munnings",
     "title": "Cheltenham Paddock, with Cleeve Hill",
     "price": "Sold for £60,000",
-    "linkLabel": "Explore past auctions",
     "link": "/auctions/past",
+    "linkLabel": "Explore past auctions",
     "picture": {
       "image": "/images/pages/home/spotlight/picture/image.webp",
       "alt": "Detail of Sir Alfred Munnings, Cheltenham Paddock, with Cleeve Hill: jockeys and horses in the paddock under a wide sky"
+    }
+  },
+  "spotlight2": {
+    "show": true,
+    "eyebrow": "A record result",
+    "maker": "Gian Maria Falconetto",
+    "title": "A mythological or historical scene",
+    "price": "Sold for £170,000",
+    "linkLabel": "See our past auctions",
+    "link": "/auctions/past",
+    "picture": {
+      "image": "/images/pages/home/spotlight2/picture/image.webp",
+      "alt": "Detail of Gian Maria Falconetto's mythological scene: a white horse with a red saddle, figures in Renaissance dress and a ruined arch in a wide landscape"
     }
   },
   "privateSales": {
@@ -273,8 +316,8 @@
     "buttonLabel": "Discover Private Sales",
     "buttonLink": "/private-sales",
     "picture": {
-      "image": "/images/pages/home/privateSales/picture/image.JPG",
-      "alt": "A red lacquer and gilt cabinet on stand, its doors open",
+      "image": "/images/pages/home/private-sales/picture/image.webp",
+      "alt": "A framed portrait photograph, signed lower right, hung on a soft stone wall",
       "onWhite": false
     }
   },

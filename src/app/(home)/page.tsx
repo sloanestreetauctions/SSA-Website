@@ -209,14 +209,11 @@ export default async function HomePage() {
         </section>
       )}
 
-      {/* ================================================== SOLD RIBBON (moving) */}
-      <SoldRibbon />
-
-      {/* ====================================================== WHAT WE SELL */}
+      {/* ====================================================== WHAT WE SELL (mosaic) */}
       <Departments />
 
       {/* ========================================== SPOTLIGHT (full-width painting) */}
-      <Spotlight />
+      <Spotlight s={home.spotlight} />
 
       {/* ===================================================== PRIVATE SALES */}
       <PrivateSalesPanel />
@@ -224,11 +221,17 @@ export default async function HomePage() {
       {/* ======================================================= FEATURED LOTS */}
       <FeaturedLots sales={upcoming} page="home" />
 
-      {/* ===================================================== SALE HIGHLIGHTS */}
+      {/* ===================================================== SALE HIGHLIGHTS (navy) */}
       <HighlightsReel page="home" />
+
+      {/* ================================================== GALLERY WALL (moving, stone) */}
+      <SoldRibbon />
 
       {/* ======================================================= IN THE PRESS */}
       <PressStrip />
+
+      {/* ========================================== SECOND SPOTLIGHT (full-width painting) */}
+      <Spotlight s={home.spotlight2} align="right" />
 
       {/* ===================================== PAST CATALOGUE COVERS (navy band) */}
       <CoversReel page="home" />
@@ -406,7 +409,7 @@ function PrivateSalesPanel() {
   return (
     <section
       aria-labelledby="private-sales-title"
-      className="shell pb-16 md:pb-24"
+      className="shell pt-16 pb-16 md:pt-24 md:pb-24"
     >
       <div className="grid overflow-hidden md:grid-cols-2">
         <Link
@@ -457,11 +460,19 @@ function PrivateSalesPanel() {
  * motion, and never for visitors who prefer reduced motion), with a navy
  * caption card. Edited under Homepage → Spotlight.
  */
-function Spotlight() {
-  const s = home.spotlight;
+function Spotlight({
+  s,
+  align = "left",
+}: {
+  s: typeof home.spotlight;
+  align?: "left" | "right";
+}) {
   if (!s || !isShown(s) || !s.picture?.image) return null;
   return (
-    <section aria-label={[s.maker, s.title].filter(Boolean).join(", ") || "Spotlight"} className="relative isolate overflow-clip bg-navy-deep">
+    <section
+      aria-label={[s.maker, s.title].filter(Boolean).join(", ") || "Spotlight"}
+      className="relative isolate overflow-clip bg-navy-deep"
+    >
       <div className="relative h-[min(78vh,46rem)] min-h-[26rem] w-full">
         <Image
           src={versioned(s.picture.image)}
@@ -472,17 +483,36 @@ function Spotlight() {
           className="spotlight-picture object-cover"
         />
         {/* a soft darkening toward the corner where the caption sits, so it always reads */}
-        <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(to_top_right,rgba(5,19,39,.55)_0%,rgba(5,19,39,.15)_38%,transparent_60%)]" />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-[linear-gradient(to_top_right,rgba(5,19,39,.55)_0%,rgba(5,19,39,.15)_38%,transparent_60%)]"
+        />
       </div>
       <div className="absolute inset-x-0 bottom-0">
-        <div className="shell pb-8 md:pb-12">
+        <div
+          className={`shell flex pb-8 md:pb-12 ${align === "right" ? "justify-end" : ""}`}
+        >
           <div className="theme-dark w-fit max-w-[30rem] bg-navy-deep/95 px-7 py-6 text-ivory shadow-[0_20px_40px_-20px_rgba(0,0,0,.6)] md:px-9 md:py-8">
-            {s.eyebrow && <p className="font-sans text-[0.75rem] font-[600] tracking-[0.22em] text-gold-pale uppercase">{s.eyebrow}</p>}
-            {s.maker && <p className="mt-4 font-sans text-[0.8125rem] tracking-[0.14em] text-ivory/70 uppercase">{s.maker}</p>}
-            {s.title && (
-              <h2 className="mt-1.5 font-serif text-[1.75rem] leading-[1.15] font-[380] [font-variation-settings:'opsz'_48] md:text-[2.25rem]">{s.title}</h2>
+            {s.eyebrow && (
+              <p className="font-sans text-[0.75rem] font-[600] tracking-[0.22em] text-gold-pale uppercase">
+                {s.eyebrow}
+              </p>
             )}
-            {s.price && <p className="mt-3 font-serif text-[1.375rem] text-tan [font-variation-settings:'opsz'_36]">{s.price}</p>}
+            {s.maker && (
+              <p className="mt-4 font-sans text-[0.8125rem] tracking-[0.14em] text-ivory/70 uppercase">
+                {s.maker}
+              </p>
+            )}
+            {s.title && (
+              <h2 className="mt-1.5 font-serif text-[1.75rem] leading-[1.15] font-[380] [font-variation-settings:'opsz'_48] md:text-[2.25rem]">
+                {s.title}
+              </h2>
+            )}
+            {s.price && (
+              <p className="mt-3 font-serif text-[1.375rem] text-tan [font-variation-settings:'opsz'_36]">
+                {s.price}
+              </p>
+            )}
             {s.link && s.linkLabel && (
               <SmartLink
                 href={s.link}
@@ -498,39 +528,56 @@ function Spotlight() {
   );
 }
 
-/** A small picture of a top lot, found by its name among the site's recent lots (Sale highlights, What we sell). */
-function LotThumb({ name }: { name: string }) {
+/** The picture of a top lot, found by its name among the site's lots (Sale highlights, What we sell, Past results). */
+function findLot(name: string) {
   const words = name
     .toLowerCase()
     .split(/[\s,’']+/)
     .filter((w) => w.length > 3);
-  const pool = lotPool();
-  const lot =
-    pool.find((l) => {
+  return (
+    lotPool().find((l) => {
       const hay = `${l.maker ?? ""} ${l.title ?? ""}`.toLowerCase();
       return (
         words.filter((w) => hay.includes(w)).length >= Math.min(2, words.length)
       );
-    }) ?? null;
-  if (!lot) return null;
+    }) ?? null
+  );
+}
+
+/** A top lot, large: shown whole on a softly lit navy ground, with its name and hammer price beneath. */
+function TopLot({ name, price }: { name: string; price: string }) {
+  const lot = findLot(name);
   return (
-    <span
-      aria-hidden="true"
-      className="relative block size-14 shrink-0 overflow-hidden md:size-16"
-      style={{
-        background:
-          "radial-gradient(ellipse 85% 80% at 50% 45%, #2a3a64 0%, #15214a 70%, #0e1734 100%)",
-      }}
-    >
-      <Image
-        src={versioned(lot.image)}
-        alt=""
-        fill
-        sizes="64px"
-        className="object-contain p-1.5"
-        style={{ filter: "drop-shadow(0 4px 5px rgba(0,0,0,.45))" }}
-      />
-    </span>
+    <figure className="group">
+      <div
+        className="relative aspect-[4/5] overflow-hidden"
+        style={{
+          background:
+            "radial-gradient(ellipse 80% 75% at 50% 45%, #253663 0%, #15214a 62%, #0d1633 100%)",
+        }}
+      >
+        {lot && (
+          <div className="absolute inset-[12%] transition-transform duration-[900ms] ease-(--ease-gallery) group-hover:scale-[1.05] motion-reduce:transition-none">
+            <Image
+              src={versioned(lot.image)}
+              alt={lot.alt || name}
+              fill
+              sizes="(min-width: 1024px) 22vw, 45vw"
+              className="object-contain"
+              style={{ filter: "drop-shadow(0 12px 14px rgba(0,0,0,.45))" }}
+            />
+          </div>
+        )}
+      </div>
+      <figcaption className="mt-4">
+        <span className="block font-serif text-[1.0625rem] leading-snug text-ivory/85 [font-variation-settings:'opsz'_18]">
+          {name}
+        </span>
+        <span className="mt-1 block font-serif text-[1.375rem] text-tan tabular-nums [font-variation-settings:'opsz'_36]">
+          {price}
+        </span>
+      </figcaption>
+    </figure>
   );
 }
 
@@ -543,69 +590,65 @@ function ProofBand() {
       aria-labelledby="last-sale-title"
       className="theme-dark bg-navy-deep text-ivory"
     >
-      <div className="shell grid gap-12 py-14 md:grid-cols-12 md:items-center md:gap-x-10 md:py-16">
-        <div className="md:col-span-5">
-          {p.eyebrow && (
-            <p className="font-sans text-[0.75rem] font-[600] tracking-[0.22em] text-gold-pale uppercase">
-              {p.eyebrow}
-            </p>
-          )}
-          {p.saleName && (
-            <h2
-              id="last-sale-title"
-              className="mt-4 font-serif text-[1.75rem] leading-tight font-[380] [font-variation-settings:'opsz'_48] md:text-[2rem]"
-            >
-              {p.saleName}
-            </h2>
-          )}
-          {p.saleDate && (
-            <p className="mt-1 font-serif text-[1.0625rem] text-ivory/65 [font-variation-settings:'opsz'_18]">
-              {p.saleDate}
-            </p>
-          )}
-          <p className="mt-8 font-serif text-[3.75rem] leading-none font-[300] tracking-[-0.02em] text-tan [font-variation-settings:'opsz'_72] md:text-[4.5rem] xl:text-[5.25rem]">
-            {p.total}
-          </p>
-          {p.totalLabel && (
-            <p className="mt-3 font-serif text-[1.125rem] text-ivory/75 italic [font-variation-settings:'opsz'_18]">
-              {p.totalLabel}
-            </p>
-          )}
-        </div>
-        {lots.length > 0 && (
-          <div className="md:col-span-6 md:col-start-7">
-            {p.lotsLabel && (
+      <div className="shell py-14 md:py-[4.5rem]">
+        {/* the headline: sale on the left, its total on the right */}
+        <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6 border-b border-ivory/15 pb-9 md:pb-11">
+          <div>
+            {p.eyebrow && (
               <p className="font-sans text-[0.75rem] font-[600] tracking-[0.22em] text-gold-pale uppercase">
-                {p.lotsLabel}
+                {p.eyebrow}
               </p>
             )}
-            <ol className="mt-4 border-t border-ivory/15">
-              {lots.map((l, i) => (
-                <li
-                  key={i}
-                  className="flex items-center justify-between gap-5 border-b border-ivory/15 py-3.5"
+            {p.saleName && (
+              <h2
+                id="last-sale-title"
+                className="mt-4 font-serif text-[2rem] leading-tight font-[380] [font-variation-settings:'opsz'_48] md:text-[2.5rem]"
+              >
+                {p.saleName}
+              </h2>
+            )}
+            {p.saleDate && (
+              <p className="mt-1 font-serif text-[1.125rem] text-ivory/65 [font-variation-settings:'opsz'_18]">
+                {p.saleDate}
+              </p>
+            )}
+          </div>
+          <div className="md:text-right">
+            <p className="font-serif text-[3.5rem] leading-none font-[300] tracking-[-0.02em] text-tan [font-variation-settings:'opsz'_72] md:text-[4.5rem] xl:text-[5rem]">
+              {p.total}
+            </p>
+            {p.totalLabel && (
+              <p className="mt-3 font-serif text-[1.125rem] text-ivory/75 italic [font-variation-settings:'opsz'_18]">
+                {p.totalLabel}
+              </p>
+            )}
+          </div>
+        </div>
+        {lots.length > 0 && (
+          <>
+            <div className="mt-9 flex flex-wrap items-baseline justify-between gap-4 md:mt-11">
+              {p.lotsLabel && (
+                <p className="font-sans text-[0.75rem] font-[600] tracking-[0.22em] text-gold-pale uppercase">
+                  {p.lotsLabel}
+                </p>
+              )}
+              {p.linkLabel && p.link && (
+                <SmartLink
+                  href={p.link}
+                  className="group inline-flex min-h-11 items-center gap-3 border-b border-ivory/40 font-serif text-[1.1875rem] text-ivory [font-variation-settings:'opsz'_18] hover:border-ivory"
                 >
-                  <span className="flex min-w-0 items-center gap-4 md:gap-5">
-                    <LotThumb name={l.name} />
-                    <span className="font-serif text-[1.125rem] leading-snug text-ivory/90 [font-variation-settings:'opsz'_18] md:text-[1.25rem]">
-                      {l.name}
-                    </span>
-                  </span>
-                  <span className="shrink-0 font-serif text-[1.25rem] text-tan tabular-nums [font-variation-settings:'opsz'_36] md:text-[1.375rem]">
-                    {l.price}
-                  </span>
+                  {p.linkLabel} <Arrow />
+                </SmartLink>
+              )}
+            </div>
+            <ol className="mt-5 grid grid-cols-2 gap-x-5 gap-y-8 md:grid-cols-4 md:gap-x-6">
+              {lots.map((l, i) => (
+                <li key={i}>
+                  <TopLot name={l.name} price={l.price} />
                 </li>
               ))}
             </ol>
-            {p.linkLabel && p.link && (
-              <SmartLink
-                href={p.link}
-                className="group mt-7 inline-flex min-h-11 items-center gap-3 border-b border-ivory/40 font-serif text-[1.1875rem] text-ivory [font-variation-settings:'opsz'_18] hover:border-ivory"
-              >
-                {p.linkLabel} <Arrow />
-              </SmartLink>
-            )}
-          </div>
+          </>
         )}
       </div>
     </section>
@@ -617,6 +660,107 @@ function ProofBand() {
  * recent result, so a visitor sees the range at a glance (Homepage → What we sell).
  * Pictures sit on a soft stone ground, as if hung in the saleroom.
  */
+type DepartmentItem = NonNullable<
+  NonNullable<typeof home.departments>["items"]
+>[number];
+
+/**
+ * What we sell as a mosaic: each department shown by one large picture from
+ * the catalogue photography (a close-up detail of a painting, or an object lit
+ * on a brand-colour ground) in mixed sizes, finished with a navy tile inviting
+ * a valuation.
+ */
+function RoomMosaic({
+  items,
+  link,
+  buttonLabel,
+}: {
+  items: DepartmentItem[];
+  link: string;
+  buttonLabel?: string | null;
+}) {
+  // rows: wide + tall; three uprights; wide + the valuation tile
+  // three rows of equal height: wide + square; three squares; wide + the valuation tile.
+  // Each picture is made at exactly its tile's shape, so nothing is cut off.
+  const layout = [
+    { i: 0, cls: "aspect-[2.2/1] md:col-span-4 md:aspect-auto md:h-[23rem]" },
+    { i: 4, cls: "aspect-[1.1/1] md:col-span-2 md:aspect-auto md:h-[23rem]" },
+    { i: 3, cls: "aspect-[1.1/1] md:col-span-2 md:aspect-auto md:h-[23rem]" },
+    { i: 5, cls: "aspect-[1.1/1] md:col-span-2 md:aspect-auto md:h-[23rem]" },
+    { i: 2, cls: "aspect-[1.1/1] md:col-span-2 md:aspect-auto md:h-[23rem]" },
+    { i: 1, cls: "aspect-[2.2/1] md:col-span-4 md:aspect-auto md:h-[23rem]" },
+  ];
+  return (
+    <ul className="mt-10 grid gap-4 md:mt-12 md:grid-cols-6 md:gap-5">
+      {layout.map(({ i, cls }) => {
+        const it = items[i];
+        if (!it?.room?.image) return null;
+        return (
+          <li key={i} className={cls}>
+            <Link
+              href={link}
+              className="group relative block h-full overflow-hidden bg-navy-deep"
+              aria-label={`${it.name}: request a valuation`}
+            >
+              <Image
+                src={versioned(it.room.image)}
+                alt={it.room.alt ?? ""}
+                fill
+                sizes={
+                  cls.includes("col-span-4")
+                    ? "(min-width: 768px) 66vw, 100vw"
+                    : "(min-width: 768px) 33vw, 100vw"
+                }
+                className="object-cover transition-transform duration-[1200ms] ease-(--ease-gallery) group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+              />
+              <span
+                aria-hidden="true"
+                className="absolute inset-0 bg-[linear-gradient(to_top,rgba(5,19,39,.82)_0%,rgba(5,19,39,.35)_32%,transparent_58%)]"
+              />
+              <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 text-ivory md:p-6">
+                <span>
+                  <span className="block font-serif text-[1.3125rem] leading-tight [font-variation-settings:'opsz'_36] md:text-[1.5rem]">
+                    {it.name}
+                  </span>
+                  {it.roomLabel && (
+                    <span className="mt-1.5 block font-sans text-[0.75rem] tracking-[0.12em] text-gold-pale uppercase">
+                      {it.roomLabel}
+                    </span>
+                  )}
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="mb-1 shrink-0 transition-transform duration-300 group-hover:translate-x-1"
+                >
+                  <Arrow />
+                </span>
+              </span>
+            </Link>
+          </li>
+        );
+      })}
+      <li className="h-[16rem] md:col-span-2 md:h-[23rem]">
+        <Link
+          href={link}
+          className="theme-dark group flex h-full flex-col justify-between bg-navy-deep p-7 text-ivory hover:bg-navy-soft md:p-9"
+        >
+          <span className="font-sans text-[0.75rem] font-[600] tracking-[0.22em] text-gold-pale uppercase">
+            Selling?
+          </span>
+          <span>
+            <span className="block font-serif text-[1.75rem] leading-[1.1] font-[360] [font-variation-settings:'opsz'_60] md:text-[2rem]">
+              Have something like these?
+            </span>
+            <span className="mt-6 inline-flex items-center gap-3 border-b border-ivory/40 pb-1 font-serif text-[1.1875rem] group-hover:border-ivory">
+              {buttonLabel || "Request a valuation"} <Arrow />
+            </span>
+          </span>
+        </Link>
+      </li>
+    </ul>
+  );
+}
+
 function Departments() {
   const d = home.departments;
   const items = (d?.items ?? []).filter((it) => it.picture?.image);
@@ -648,51 +792,61 @@ function Departments() {
           )}
         </div>
       </div>
-      <ul className="mt-10 grid gap-x-5 gap-y-10 sm:grid-cols-2 md:mt-12 md:grid-cols-3 md:gap-x-8 md:gap-y-12">
-        {items.map((it, i) => (
-          <li key={i}>
-            <Link
-              href={d.buttonLink || "/valuation"}
-              className="group block"
-              aria-label={`${it.name}: request a valuation`}
-            >
-              <Collage
-                pictures={[
-                  { photo: it.picture, label: it.label },
-                  { photo: it.picture2, label: it.label2 },
-                  { photo: it.picture3, label: it.label3 },
-                ]}
-              />
-              <div className="mt-4 flex items-baseline justify-between gap-4">
-                <h3 className="font-serif text-[1.25rem] leading-snug transition-colors [font-variation-settings:'opsz'_36] group-hover:text-navy md:text-[1.5rem]">
-                  {it.name}
-                </h3>
-                <span
-                  aria-hidden="true"
-                  className="shrink-0 text-ink-soft transition-[translate,color] duration-300 group-hover:translate-x-1 group-hover:text-navy"
-                >
-                  <Arrow />
-                </span>
-              </div>
-              {it.caption && (
-                <p className="mt-1 font-sans text-[0.75rem] tracking-[0.14em] text-ink-soft uppercase">
-                  {it.caption}
-                </p>
-              )}
-            </Link>
-          </li>
-        ))}
-      </ul>
-      {d.buttonLabel && d.buttonLink && (
-        <div className="mt-12 flex justify-center">
-          <SmartLink
-            href={d.buttonLink}
-            className="group inline-flex min-h-14 items-center gap-4 bg-navy-deep px-9 font-serif text-[1.125rem] text-ivory transition-colors [font-variation-settings:'opsz'_18] hover:bg-navy-soft"
-          >
-            {d.buttonLabel} <Arrow />
-          </SmartLink>
-        </div>
+      {items.every((it) => it.room?.image) && items.length === 6 ? (
+        <RoomMosaic
+          items={items}
+          link={d.buttonLink || "/valuation"}
+          buttonLabel={d.buttonLabel}
+        />
+      ) : (
+        <ul className="mt-10 grid gap-x-5 gap-y-10 sm:grid-cols-2 md:mt-12 md:grid-cols-3 md:gap-x-8 md:gap-y-12">
+          {items.map((it, i) => (
+            <li key={i}>
+              <Link
+                href={d.buttonLink || "/valuation"}
+                className="group block"
+                aria-label={`${it.name}: request a valuation`}
+              >
+                <Collage
+                  pictures={[
+                    { photo: it.picture, label: it.label },
+                    { photo: it.picture2, label: it.label2 },
+                    { photo: it.picture3, label: it.label3 },
+                  ]}
+                />
+                <div className="mt-4 flex items-baseline justify-between gap-4">
+                  <h3 className="font-serif text-[1.25rem] leading-snug transition-colors [font-variation-settings:'opsz'_36] group-hover:text-navy md:text-[1.5rem]">
+                    {it.name}
+                  </h3>
+                  <span
+                    aria-hidden="true"
+                    className="shrink-0 text-ink-soft transition-[translate,color] duration-300 group-hover:translate-x-1 group-hover:text-navy"
+                  >
+                    <Arrow />
+                  </span>
+                </div>
+                {it.caption && (
+                  <p className="mt-1 font-sans text-[0.75rem] tracking-[0.14em] text-ink-soft uppercase">
+                    {it.caption}
+                  </p>
+                )}
+              </Link>
+            </li>
+          ))}
+        </ul>
       )}
+      {d.buttonLabel &&
+        d.buttonLink &&
+        !(items.every((it) => it.room?.image) && items.length === 6) && (
+          <div className="mt-12 flex justify-center">
+            <SmartLink
+              href={d.buttonLink}
+              className="group inline-flex min-h-14 items-center gap-4 bg-navy-deep px-9 font-serif text-[1.125rem] text-ivory transition-colors [font-variation-settings:'opsz'_18] hover:bg-navy-soft"
+            >
+              {d.buttonLabel} <Arrow />
+            </SmartLink>
+          </div>
+        )}
     </section>
   );
 }
