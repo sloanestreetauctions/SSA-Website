@@ -134,6 +134,9 @@ export default async function HomePage() {
         </section>
       )}
 
+      {/* ======================================================= NUMBERS BAND */}
+      <ProofBand />
+
       {/* =================================================== UPCOMING AUCTIONS */}
       {isShown(upcomingText) && (
         <section aria-labelledby="upcoming-title" className="shell pt-14 pb-9 md:pt-[3.6rem]">
@@ -167,6 +170,9 @@ export default async function HomePage() {
           )}
         </section>
       )}
+
+      {/* ====================================================== WHAT WE SELL */}
+      <Departments />
 
       {/* ======================================================= FEATURED LOTS */}
       <FeaturedLots sales={upcoming} page="home" />
@@ -292,6 +298,104 @@ function FeatureHero({ hero, nextSale }: { hero: Hero; nextSale?: Sale }) {
         {hero.title}
       </h1>
       <FeatureCarousel slides={slides} label="Featured" />
+    </section>
+  );
+}
+
+/**
+ * NUMBERS BAND — a navy band straight after the opening: four headline figures
+ * and the notable collections the house has been entrusted with
+ * (Homepage → Numbers band).
+ */
+function ProofBand() {
+  const p = home.proof;
+  if (!p || !isShown(p) || (p.figures ?? []).length === 0) return null;
+  const collections = (p.collections ?? []).filter(Boolean);
+  return (
+    <section aria-label="Sloane Street Auctions in numbers" className="theme-dark bg-navy-deep text-ivory">
+      <div className="shell py-14 md:py-16">
+        {p.eyebrow && <p className="font-sans text-[0.75rem] font-[600] tracking-[0.22em] text-gold-pale uppercase">{p.eyebrow}</p>}
+        <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4 md:gap-x-0">
+          {p.figures.map((f, i) => (
+            <div key={i} className={`flex flex-col-reverse justify-end ${i % 2 === 1 ? "border-l border-ivory/15 pl-6" : ""} md:border-l md:border-ivory/15 md:px-8 ${i === 0 ? "md:border-l-0 md:pl-0" : ""}`}>
+              <dt className="mt-3 max-w-[16rem] font-serif text-[1.0625rem] leading-snug text-ivory/75 [font-variation-settings:'opsz'_18]">{f.label}</dt>
+              <dd className="font-serif text-[2.5rem] leading-none font-[300] tracking-[-0.01em] text-tan tabular-nums [font-variation-settings:'opsz'_72] md:text-[3rem] xl:text-[3.5rem]">
+                {f.figure}
+              </dd>
+            </div>
+          ))}
+        </dl>
+        {collections.length > 0 && (
+          <div className="mt-12 flex flex-col gap-3 border-t border-ivory/15 pt-8 md:flex-row md:items-baseline md:gap-8">
+            {p.collectionsLabel && (
+              <p className="shrink-0 font-sans text-[0.75rem] font-[600] tracking-[0.22em] text-gold-pale uppercase">{p.collectionsLabel}</p>
+            )}
+            <ul className="flex flex-col gap-y-1 font-serif text-[1.125rem] text-ivory/85 italic md:flex-row md:flex-wrap md:gap-x-3 [font-variation-settings:'opsz'_18] md:text-[1.1875rem]">
+              {collections.map((c, i) => (
+                <li key={i} className="flex items-baseline gap-3">
+                  {i > 0 && (
+                    <span aria-hidden="true" className="hidden text-gold not-italic md:inline">
+                      ·
+                    </span>
+                  )}
+                  {c}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
+
+/**
+ * WHAT WE SELL — the house's departments as a grid of pictures, each with a
+ * recent result, so a visitor sees the range at a glance (Homepage → What we sell).
+ * Pictures sit on a soft stone ground, as if hung in the saleroom.
+ */
+function Departments() {
+  const d = home.departments;
+  const items = (d?.items ?? []).filter((it) => it.picture?.image);
+  if (!d || !isShown(d) || items.length === 0) return null;
+  return (
+    <section aria-labelledby="departments-title" className="shell py-14 md:py-[4.5rem]">
+      <div className="grid gap-6 md:grid-cols-12 md:items-end">
+        <div className="md:col-span-6">
+          {d.eyebrow && <p className="type-eyebrow text-ink-soft">{d.eyebrow}</p>}
+          {d.title && (
+            <h2 id="departments-title" className="mt-3 font-serif text-[2.25rem] leading-tight font-[380] [font-variation-settings:'opsz'_60] md:text-[3.25rem]">
+              {d.title}
+            </h2>
+          )}
+        </div>
+        <div className="md:col-span-5 md:col-start-8">
+          {d.text && <p className="font-serif text-[1.1875rem] leading-[1.5] text-ink-soft [font-variation-settings:'opsz'_18]">{d.text}</p>}
+        </div>
+      </div>
+      <ul className="mt-10 grid grid-cols-2 gap-x-5 gap-y-10 md:mt-12 md:grid-cols-3 md:gap-x-8 md:gap-y-12">
+        {items.map((it, i) => (
+          <li key={i} className="group">
+            <div className="overflow-hidden">
+              <div className="bg-stone/55 transition-transform duration-[900ms] ease-(--ease-gallery) group-hover:scale-[1.03] motion-reduce:transition-none">
+                <ObjectPhoto photo={it.picture} sizes="(min-width: 768px) 30vw, 50vw" frameClassName="aspect-[5/4]" insetWhenWhole />
+              </div>
+            </div>
+            <h3 className="mt-4 font-serif text-[1.25rem] leading-snug [font-variation-settings:'opsz'_36] md:text-[1.5rem]">{it.name}</h3>
+            {it.caption && <p className="mt-1 font-sans text-[0.75rem] tracking-[0.14em] text-ink-soft uppercase">{it.caption}</p>}
+          </li>
+        ))}
+      </ul>
+      {d.buttonLabel && d.buttonLink && (
+        <div className="mt-12 flex justify-center">
+          <SmartLink
+            href={d.buttonLink}
+            className="group inline-flex min-h-14 items-center gap-4 bg-navy-deep px-9 font-serif text-[1.125rem] text-ivory transition-colors [font-variation-settings:'opsz'_18] hover:bg-navy-soft"
+          >
+            {d.buttonLabel} <Arrow />
+          </SmartLink>
+        </div>
+      )}
     </section>
   );
 }

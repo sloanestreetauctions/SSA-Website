@@ -81,11 +81,104 @@
       }
     ]
   },
+  "proof": {
+    "show": true,
+    "eyebrow": "Since 2022",
+    "figures": [
+      {
+        "figure": "35",
+        "label": "auctions held in our Chelsea saleroom"
+      },
+      {
+        "figure": "824",
+        "label": "lots offered in the Christmas Auction alone"
+      },
+      {
+        "figure": "£170,000",
+        "label": "for Magritte’s Le Somnambule, December’s top lot"
+      },
+      {
+        "figure": "£60,000",
+        "label": "for Margaret Thatcher’s desk, estimated at £1,000–2,000"
+      }
+    ],
+    "collectionsLabel": "Entrusted with",
+    "collections": [
+      "The family of Baroness Thatcher",
+      "Dr Mohamed Said Farsi, Father of Modern Jeddah",
+      "Twenty-five portraits of British prime ministers",
+      "The jewels of an Irish peer’s family"
+    ]
+  },
   "upcoming": {
     "show": true,
     "title": "Upcoming auctions",
     "viewAllLabel": "View all auctions",
     "noUpcoming": "Our next sales will be announced here shortly."
+  },
+  "departments": {
+    "show": true,
+    "eyebrow": "Our specialists",
+    "title": "What we sell",
+    "text": "From Old Masters to jewellery, every sale brings together the best of what is consigned to us, catalogued by specialists and offered to buyers around the world.",
+    "buttonLabel": "Request a valuation",
+    "buttonLink": "/valuation",
+    "items": [
+      {
+        "name": "Old Master Paintings",
+        "caption": "Attrib. Domenico Zampieri · £32,000",
+        "picture": {
+          "image": "/images/pages/home/departments/0/picture/image.jpg",
+          "alt": "Courtly figures in a capriccio landscape, attributed to Domenico Zampieri",
+          "onWhite": false
+        }
+      },
+      {
+        "name": "British & Sporting Art",
+        "caption": "John Ferneley Senior · £32,000",
+        "picture": {
+          "image": "/images/pages/home/departments/1/picture/image.jpg",
+          "alt": "The Finish of Run with the Quorn Hunt by John Ferneley Senior",
+          "onWhite": false
+        }
+      },
+      {
+        "name": "Impressionist & Modern Art",
+        "caption": "Pablo Picasso · £38,000",
+        "picture": {
+          "image": "/images/pages/home/departments/2/picture/image.jpg",
+          "alt": "Faunes et chèvre, a 1959 colour linocut by Pablo Picasso",
+          "onWhite": false
+        }
+      },
+      {
+        "name": "Modern Middle Eastern Art",
+        "caption": "Ragheb Ayad · £72,000",
+        "picture": {
+          "image": "/images/pages/home/departments/3/picture/image.jpg",
+          "alt": "Marriage Procession, an oil on panel by Ragheb Ayad",
+          "onWhite": false
+        }
+      },
+      {
+        "name": "Jewellery & Watches",
+        "caption": "Piaget coral bracelet watch · £85,000",
+        "picture": {
+          "image": "/images/pages/home/departments/4/picture/image.jpg",
+          "alt": "A Piaget coral and gold bracelet wristwatch",
+          "onWhite": true
+        }
+      },
+      {
+        "name": "Islamic & Indian Art",
+        "caption": "Mughal crutch dagger · £25,000",
+        "picture": {
+          "image": "/images/pages/home/departments/5/picture/image.jpg",
+          "alt": "A Mughal gold-damascened steel crutch dagger",
+          "onWhite": true
+        }
+      }
+    ]
   },
   "approach": {
     "show": false,
