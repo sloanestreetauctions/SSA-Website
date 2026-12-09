@@ -142,9 +142,9 @@
         "label3": "Nicolaes Maes · £16,000",
         "room": {
           "image": "/images/pages/home/departments/items/0/room/image.webp",
-          "alt": "Detail of Philosophers measuring a planispheric projection: two philosophers and a winged youth around a golden armillary sphere"
+          "alt": "Francesco Albotto's View of the Piazzetta, Venice, in a gilt frame on the saleroom wall"
         },
-        "roomLabel": "Attributed to Jan van den Hoecke or Sir Peter Paul Rubens · £130,000"
+        "roomLabel": "Francesco Albotto · £27,000"
       },
       {
         "name": "British & Sporting Art",
@@ -169,9 +169,9 @@
         "label3": "James Seymour · £30,000",
         "room": {
           "image": "/images/pages/home/departments/items/1/room/image.webp",
-          "alt": "Detail of John Ferneley Senior's Sambo and Pilot: a bay racehorse standing in a landscape"
+          "alt": "Samuel Scott's view of the Royal Hospital, Greenwich, hanging in the saleroom"
         },
-        "roomLabel": "John Ferneley Senior · £26,000"
+        "roomLabel": "Samuel Scott · £56,000"
       },
       {
         "name": "Modern & Contemporary Art",
@@ -196,9 +196,9 @@
         "label3": "Denis Mitchell · £20,000",
         "room": {
           "image": "/images/pages/home/departments/items/2/room/image.webp",
-          "alt": "Detail of Serge Poliakoff's abstract composition in blue, green, black and grey"
+          "alt": "A still life with peppers attributed to Renoir, in a carved gilt frame on the saleroom wall"
         },
-        "roomLabel": "Serge Poliakoff · £32,000"
+        "roomLabel": "Attributed to Renoir · £25,000"
       },
       {
         "name": "Modern Indian, Asian & Middle Eastern Art",
@@ -223,9 +223,9 @@
         "label3": "Vu Cao Dam · £19,000",
         "room": {
           "image": "/images/pages/home/departments/items/3/room/image.webp",
-          "alt": "Francis Newton Souza's Head 85: a dark head against a blazing orange ground"
+          "alt": "Francis Newton Souza's Whitechapel, framed, on view in the saleroom"
         },
-        "roomLabel": "Francis Newton Souza · £56,000"
+        "roomLabel": "Francis Newton Souza · £22,000"
       },
       {
         "name": "Jewellery, Watches & Handbags",
@@ -250,9 +250,9 @@
         "label3": "Hermès Micro Kelly · £11,500",
         "room": {
           "image": "/images/pages/home/departments/items/4/room/image.webp",
-          "alt": "The Piaget coral and gold bracelet watch worn on a wrist in the saleroom"
+          "alt": "A diamond and cabochon emerald necklace, worn"
         },
-        "roomLabel": "Piaget coral bracelet watch · £85,000"
+        "roomLabel": "Emerald and diamond necklace · £95,000"
       },
       {
         "name": "Works of Art & Antiques",
@@ -277,9 +277,9 @@
         "label3": "Fabergé hippopotamus · £13,000",
         "room": {
           "image": "/images/pages/home/departments/items/5/room/image.webp",
-          "alt": "An Imperial Qianlong bronze and gilt vase on a warm gold ground"
+          "alt": "George Bullock's Regency malachite table on a Persian rug in the saleroom, an Ottoman curtain behind"
         },
-        "roomLabel": "Imperial Qianlong bronze and gilt vase · £125,000"
+        "roomLabel": "George Bullock malachite table · £80,000"
       }
     ]
   },
@@ -317,7 +317,7 @@
     "buttonLink": "/private-sales",
     "picture": {
       "image": "/images/pages/home/private-sales/picture/image.webp",
-      "alt": "A red lacquer and gilt cabinet on stand, its doors open",
+      "alt": "A framed portrait photograph, signed lower right, hung on a soft stone wall",
       "onWhite": false
     }
   },

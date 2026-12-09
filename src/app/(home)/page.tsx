@@ -409,7 +409,7 @@ function PrivateSalesPanel() {
   return (
     <section
       aria-labelledby="private-sales-title"
-      className="shell pb-16 md:pb-24"
+      className="shell pt-16 pb-16 md:pt-24 md:pb-24"
     >
       <div className="grid overflow-hidden md:grid-cols-2">
         <Link
@@ -528,39 +528,56 @@ function Spotlight({
   );
 }
 
-/** A small picture of a top lot, found by its name among the site's recent lots (Sale highlights, What we sell). */
-function LotThumb({ name }: { name: string }) {
+/** The picture of a top lot, found by its name among the site's lots (Sale highlights, What we sell, Past results). */
+function findLot(name: string) {
   const words = name
     .toLowerCase()
     .split(/[\s,’']+/)
     .filter((w) => w.length > 3);
-  const pool = lotPool();
-  const lot =
-    pool.find((l) => {
+  return (
+    lotPool().find((l) => {
       const hay = `${l.maker ?? ""} ${l.title ?? ""}`.toLowerCase();
       return (
         words.filter((w) => hay.includes(w)).length >= Math.min(2, words.length)
       );
-    }) ?? null;
-  if (!lot) return null;
+    }) ?? null
+  );
+}
+
+/** A top lot, large: shown whole on a softly lit navy ground, with its name and hammer price beneath. */
+function TopLot({ name, price }: { name: string; price: string }) {
+  const lot = findLot(name);
   return (
-    <span
-      aria-hidden="true"
-      className="relative block size-14 shrink-0 overflow-hidden md:size-16"
-      style={{
-        background:
-          "radial-gradient(ellipse 85% 80% at 50% 45%, #2a3a64 0%, #15214a 70%, #0e1734 100%)",
-      }}
-    >
-      <Image
-        src={versioned(lot.image)}
-        alt=""
-        fill
-        sizes="64px"
-        className="object-contain p-1.5"
-        style={{ filter: "drop-shadow(0 4px 5px rgba(0,0,0,.45))" }}
-      />
-    </span>
+    <figure className="group">
+      <div
+        className="relative aspect-[5/4] overflow-hidden"
+        style={{
+          background:
+            "radial-gradient(ellipse 80% 75% at 50% 45%, #253663 0%, #15214a 62%, #0d1633 100%)",
+        }}
+      >
+        {lot && (
+          <div className="absolute inset-[12%] transition-transform duration-[900ms] ease-(--ease-gallery) group-hover:scale-[1.05] motion-reduce:transition-none">
+            <Image
+              src={versioned(lot.image)}
+              alt={lot.alt || name}
+              fill
+              sizes="(min-width: 1024px) 22vw, 45vw"
+              className="object-contain"
+              style={{ filter: "drop-shadow(0 12px 14px rgba(0,0,0,.45))" }}
+            />
+          </div>
+        )}
+      </div>
+      <figcaption className="mt-3 flex items-baseline justify-between gap-3">
+        <span className="font-serif text-[1rem] leading-snug text-ivory/85 [font-variation-settings:'opsz'_18] md:text-[1.0625rem]">
+          {name}
+        </span>
+        <span className="shrink-0 font-serif text-[1.25rem] text-tan tabular-nums [font-variation-settings:'opsz'_36] md:text-[1.375rem]">
+          {price}
+        </span>
+      </figcaption>
+    </figure>
   );
 }
 
@@ -603,27 +620,16 @@ function ProofBand() {
           )}
         </div>
         {lots.length > 0 && (
-          <div className="md:col-span-6 md:col-start-7">
+          <div className="md:col-span-7 md:col-start-6">
             {p.lotsLabel && (
               <p className="font-sans text-[0.75rem] font-[600] tracking-[0.22em] text-gold-pale uppercase">
                 {p.lotsLabel}
               </p>
             )}
-            <ol className="mt-4 border-t border-ivory/15">
+            <ol className="mt-5 grid grid-cols-2 gap-x-5 gap-y-7 md:gap-x-6">
               {lots.map((l, i) => (
-                <li
-                  key={i}
-                  className="flex items-center justify-between gap-5 border-b border-ivory/15 py-3.5"
-                >
-                  <span className="flex min-w-0 items-center gap-4 md:gap-5">
-                    <LotThumb name={l.name} />
-                    <span className="font-serif text-[1.125rem] leading-snug text-ivory/90 [font-variation-settings:'opsz'_18] md:text-[1.25rem]">
-                      {l.name}
-                    </span>
-                  </span>
-                  <span className="shrink-0 font-serif text-[1.25rem] text-tan tabular-nums [font-variation-settings:'opsz'_36] md:text-[1.375rem]">
-                    {l.price}
-                  </span>
+                <li key={i}>
+                  <TopLot name={l.name} price={l.price} />
                 </li>
               ))}
             </ol>
@@ -667,13 +673,15 @@ function RoomMosaic({
   buttonLabel?: string | null;
 }) {
   // rows: wide + tall; three uprights; wide + the valuation tile
+  // three rows of equal height: wide + square; three squares; wide + the valuation tile.
+  // Each picture is made at exactly its tile's shape, so nothing is cut off.
   const layout = [
-    { i: 0, cls: "md:col-span-4 md:h-[34rem]" },
-    { i: 1, cls: "md:col-span-2 md:h-[34rem]" },
-    { i: 3, cls: "md:col-span-2 md:h-[30rem]" },
-    { i: 4, cls: "md:col-span-2 md:h-[30rem]" },
-    { i: 5, cls: "md:col-span-2 md:h-[30rem]" },
-    { i: 2, cls: "md:col-span-4 md:h-[26rem]" },
+    { i: 0, cls: "aspect-[2.2/1] md:col-span-4 md:aspect-auto md:h-[23rem]" },
+    { i: 4, cls: "aspect-[1.1/1] md:col-span-2 md:aspect-auto md:h-[23rem]" },
+    { i: 3, cls: "aspect-[1.1/1] md:col-span-2 md:aspect-auto md:h-[23rem]" },
+    { i: 5, cls: "aspect-[1.1/1] md:col-span-2 md:aspect-auto md:h-[23rem]" },
+    { i: 2, cls: "aspect-[1.1/1] md:col-span-2 md:aspect-auto md:h-[23rem]" },
+    { i: 1, cls: "aspect-[2.2/1] md:col-span-4 md:aspect-auto md:h-[23rem]" },
   ];
   return (
     <ul className="mt-10 grid gap-4 md:mt-12 md:grid-cols-6 md:gap-5">
@@ -681,7 +689,7 @@ function RoomMosaic({
         const it = items[i];
         if (!it?.room?.image) return null;
         return (
-          <li key={i} className={`h-[24rem] ${cls}`}>
+          <li key={i} className={cls}>
             <Link
               href={link}
               className="group relative block h-full overflow-hidden bg-navy-deep"
@@ -702,9 +710,9 @@ function RoomMosaic({
                 aria-hidden="true"
                 className="absolute inset-0 bg-[linear-gradient(to_top,rgba(5,19,39,.82)_0%,rgba(5,19,39,.35)_32%,transparent_58%)]"
               />
-              <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6 text-ivory md:p-7">
+              <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 text-ivory md:p-6">
                 <span>
-                  <span className="block font-serif text-[1.5rem] leading-tight [font-variation-settings:'opsz'_36] md:text-[1.75rem]">
+                  <span className="block font-serif text-[1.3125rem] leading-tight [font-variation-settings:'opsz'_36] md:text-[1.5rem]">
                     {it.name}
                   </span>
                   {it.roomLabel && (
@@ -724,7 +732,7 @@ function RoomMosaic({
           </li>
         );
       })}
-      <li className="h-[18rem] md:col-span-2 md:h-[26rem]">
+      <li className="h-[16rem] md:col-span-2 md:h-[23rem]">
         <Link
           href={link}
           className="theme-dark group flex h-full flex-col justify-between bg-navy-deep p-7 text-ivory hover:bg-navy-soft md:p-9"
@@ -733,7 +741,7 @@ function RoomMosaic({
             Selling?
           </span>
           <span>
-            <span className="block font-serif text-[2rem] leading-[1.1] font-[360] [font-variation-settings:'opsz'_60] md:text-[2.375rem]">
+            <span className="block font-serif text-[1.75rem] leading-[1.1] font-[360] [font-variation-settings:'opsz'_60] md:text-[2rem]">
               Have something like these?
             </span>
             <span className="mt-6 inline-flex items-center gap-3 border-b border-ivory/40 pb-1 font-serif text-[1.1875rem] group-hover:border-ivory">
