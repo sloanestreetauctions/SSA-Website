@@ -15,8 +15,8 @@ export function CoversReel({ page }: { page: "home" | "auctions" | "past" }) {
   if (page === "home" && c.showOnHome === false) return null;
   if (page === "auctions" && !c.showOnAuctionsPage) return null;
 
-  /** On Past auctions the catalogues sit on a full-width navy band, to break up the page. */
-  const band = page === "past";
+  /** On Past auctions and the homepage the catalogues sit on a full-width navy band, to break up the page. */
+  const band = page === "past" || page === "home";
   const intro = c.intro || (band ? "Turn the pages of our printed catalogues, online." : null);
   const heading = (
     <>

@@ -6,7 +6,6 @@ import { getSales } from "@/lib/sales";
 import { jsonLd, salesData } from "@/lib/structured-data";
 import { auctionsPage as c, easyLive, hasPhoto, isShown } from "@/content";
 import { FeaturedLots } from "@/components/sales/FeaturedLots";
-import { HighlightsReel } from "@/components/sales/HighlightsReel";
 import { SaleCard } from "@/components/sales/SaleCard";
 import { AuctionTabs } from "@/components/sales/AuctionTabs";
 import { LaterSales, NextSale } from "@/components/sales/UpcomingSales";
@@ -85,11 +84,6 @@ export default async function AuctionsPage() {
       {/* ======================================================= FEATURED LOTS */}
       <div className="mt-6">
         <FeaturedLots sales={upcoming} page="auctions" />
-      </div>
-
-      {/* ===================================================== SALE HIGHLIGHTS */}
-      <div className="mt-6">
-        <HighlightsReel page="auctions" />
       </div>
 
       {/* ===================================================== SELLING PANEL */}

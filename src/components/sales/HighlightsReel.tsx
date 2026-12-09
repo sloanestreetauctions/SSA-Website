@@ -15,17 +15,20 @@ export function HighlightsReel({ page }: { page: "home" | "auctions" | "past" })
   if (!h.show || h.items.length === 0) return null;
   if ((page === "auctions" || page === "past") && !h.showOnAuctionsPage) return null;
   if (page === "home" && h.showOnHome === false) return null;
+  /** On the homepage the slideshow sits on a full-width navy band, to break up the page. */
+  const dark = page === "home" && h.layout !== "row";
+  const soft = dark ? "text-ivory/70" : "text-ink-soft";
 
   const heading = (
     <>
-      {h.eyebrow && <p className="type-eyebrow mb-4 text-ink-soft">{h.eyebrow}</p>}
+      {h.eyebrow && <p className={`type-eyebrow mb-4 ${dark ? "text-gold-pale" : "text-ink-soft"}`}>{h.eyebrow}</p>}
       {h.title && (
         <h2 className="font-serif text-[2.25rem] leading-tight font-[380] [font-variation-settings:'opsz'_60] md:text-[3.25rem]">
           {h.title}
         </h2>
       )}
       {h.intro && (
-        <p className="mt-3 max-w-[40rem] font-serif text-[1.25rem] leading-[1.5] text-ink-soft [font-variation-settings:'opsz'_18]">
+        <p className={`mt-3 max-w-[40rem] font-serif text-[1.25rem] leading-[1.5] ${soft} [font-variation-settings:'opsz'_18]`}>
           {h.intro}
         </p>
       )}
@@ -41,33 +44,36 @@ export function HighlightsReel({ page }: { page: "home" | "auctions" | "past" })
             images={[lot.photo, lot.photo2].flatMap((p) => (hasPhoto(p) ? [{ src: versioned(p.image), alt: p.alt ?? "", onWhite: p.onWhite }] : []))}
           >
             <PhotoPair
-              first={lot.photo}
-              second={lot.photo2}
+              /* On navy, photos are never blended (that would darken them); cut-out photos already have no white. */
+              first={dark && lot.photo ? { ...lot.photo, onWhite: false } : lot.photo}
+              second={dark && lot.photo2 ? { ...lot.photo2, onWhite: false } : lot.photo2}
               sizes="(min-width: 1280px) 46rem, (min-width: 768px) 58vw, 100vw"
               frameClassName="aspect-[5/4]"
-              ground="bg-ivory"
+              ground={dark ? "bg-navy-deep" : "bg-ivory"}
               insetWhenWhole
               priority={i === 0}
             />
           </Lightbox>
         </div>
         <div className="font-serif [font-variation-settings:'opsz'_18] md:col-span-5">
-          {lot.maker && <p className="font-sans text-[0.8125rem] tracking-[0.16em] text-ink-soft uppercase">{lot.maker}</p>}
+          {lot.maker && <p className={`font-sans text-[0.8125rem] tracking-[0.16em] ${soft} uppercase`}>{lot.maker}</p>}
           <h3 className="mt-3 font-serif text-[1.75rem] leading-[1.2] font-[380] text-balance [font-variation-settings:'opsz'_48] md:text-[2.25rem]">
             {lot.title}
           </h3>
           <div className="mt-6 h-px w-12 bg-gold" aria-hidden="true" />
           {lot.price && (
-            <p className="mt-6 text-[1.0625rem] text-ink-soft">
+            <p className={`mt-6 text-[1.0625rem] ${soft}`}>
               {h.priceLabel && <span className="block font-sans text-[0.75rem] tracking-[0.18em] uppercase">{h.priceLabel}</span>}
-              <span className="mt-1 block text-[2.5rem] leading-none text-gold-ink [font-variation-settings:'opsz'_60] md:text-[3rem]">{lot.price}</span>
+              <span className={`mt-1 block text-[2.5rem] leading-none ${dark ? "text-tan" : "text-gold-ink"} [font-variation-settings:'opsz'_60] md:text-[3rem]`}>{lot.price}</span>
             </p>
           )}
-          {lot.sale && <p className="mt-4 text-[1.0625rem] text-ink-soft italic">{lot.sale}</p>}
+          {lot.sale && <p className={`mt-4 text-[1.0625rem] ${soft} italic`}>{lot.sale}</p>}
           {lot.link && (
             <a
               href={lot.link}
-              className="mt-7 inline-flex items-center gap-2 border-b border-ink/30 pb-1 font-sans text-[0.8125rem] tracking-[0.16em] text-ink uppercase transition-colors hover:border-navy hover:text-navy"
+              className={`mt-7 inline-flex items-center gap-2 border-b pb-1 font-sans text-[0.8125rem] tracking-[0.16em] uppercase transition-colors ${
+                dark ? "border-ivory/40 text-ivory hover:border-gold-pale hover:text-gold-pale" : "border-ink/30 text-ink hover:border-navy hover:text-navy"
+              }`}
             >
               View the lot<span className="sr-only">: {lot.title}</span>
               <span aria-hidden="true">→</span>
@@ -77,9 +83,11 @@ export function HighlightsReel({ page }: { page: "home" | "auctions" | "past" })
       </div>
     ));
     return (
-      <section id="highlights" className="shell scroll-mt-8 py-14 md:py-[4.5rem]">
-        <div className="mb-10 md:mb-12">{heading}</div>
-        <Slideshow label={h.title || h.eyebrow || "Sale highlights"} slides={slides} />
+      <section id="highlights" className={`scroll-mt-8 ${dark ? "theme-dark bg-navy-deep text-ivory" : ""}`}>
+        <div className={`shell ${dark ? "py-16 md:py-24" : "py-14 md:py-[4.5rem]"}`}>
+          <div className="mb-10 md:mb-12">{heading}</div>
+          <Slideshow label={h.title || h.eyebrow || "Sale highlights"} slides={slides} tone={dark ? "dark" : "light"} />
+        </div>
       </section>
     );
   }

@@ -99,7 +99,7 @@ export function Lightbox({ images, title, children }: { images: LightboxImage[];
                 style={{ transformOrigin: origin }}
                 className={`max-h-full max-w-full object-contain transition-transform duration-500 ease-(--ease-gallery) motion-reduce:transition-none ${
                   zoomed ? "scale-[2.4]" : "scale-100"
-                } ${image.onWhite ? "bg-white" : ""}`}
+                }`}
               />
             </button>
           )}
