@@ -10,10 +10,10 @@ import { Slideshow } from "./Slideshow";
  * (Sale highlights). Nothing here is invented: with no lots added, nothing
  * is shown at all.
  */
-export function HighlightsReel({ page }: { page: "home" | "auctions" }) {
+export function HighlightsReel({ page }: { page: "home" | "auctions" | "past" }) {
   const h = highlights;
   if (!h.show || h.items.length === 0) return null;
-  if (page === "auctions" && !h.showOnAuctionsPage) return null;
+  if ((page === "auctions" || page === "past") && !h.showOnAuctionsPage) return null;
   if (page === "home" && h.showOnHome === false) return null;
 
   const heading = (
