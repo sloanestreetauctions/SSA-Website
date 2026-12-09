@@ -4,9 +4,8 @@ import { getSales } from "@/lib/sales";
 import { auctionsPage as c, isShown } from "@/content";
 import { AuctionTabs } from "@/components/sales/AuctionTabs";
 import { CoversReel } from "@/components/sales/CoversReel";
-import { SaleCard } from "@/components/sales/SaleCard";
-import { PastAuctionsBrowser } from "@/components/sales/PastAuctionsBrowser";
-import type { Sale } from "@/lib/sales";
+import { PastAuctionsList } from "@/components/sales/PastAuctionsList";
+import { saleDateParts } from "@/lib/format";
 import { Breadcrumbs } from "@/components/ui/Editorial";
 import { pageTitle, serifText } from "@/components/ui/type";
 
@@ -40,16 +39,19 @@ export default async function PastAuctionsPage() {
       {c.past.text && <p className={`mt-8 max-w-[44rem] ${serifText} text-[1.25rem] text-ink-soft`}>{c.past.text}</p>}
 
       {isShown(c.past) && past.length > 0 ? (
-        /* The same cards as Upcoming auctions (no deadlines, viewing times or calendar buttons), 12 to a page, with search. */
-        <PastAuctionsBrowser
-          items={past.map((sale, i) => ({
-            key: `${sale.title}-${sale.date}-${i}`,
-            year: (sale.date ?? "").slice(0, 4),
-            text: searchText(sale),
-          }))}
-          cards={past.map((sale, i) => (
-            <SaleCard key={`${sale.title}-${sale.date}-${i}`} sale={sale} size="large" priority={i < 2} headingLevel={2} past />
-          ))}
+        <PastAuctionsList
+          rows={past.map((sale, i) => {
+            const d = saleDateParts(sale.date ?? "");
+            return {
+              key: `${sale.title}-${sale.date}-${i}`,
+              year: (sale.date ?? "").slice(0, 4),
+              day: d.day,
+              month: d.month.toUpperCase(),
+              title: sale.title ?? "",
+              link: sale.catalogueLink ?? null,
+              photo: sale.photo?.image ? { image: sale.photo.image, alt: sale.photo.alt ?? null, onWhite: sale.photo.onWhite ?? null } : null,
+            };
+          })}
         />
       ) : (
         <p className={`mt-8 max-w-[44rem] ${serifText} text-[1.25rem] text-ink-soft`}>
@@ -59,22 +61,9 @@ export default async function PastAuctionsPage() {
 
     </div>
     {/* The catalogue covers, as on the homepage (switch them off in the editor under Catalogue covers) */}
-    <div className="mt-6 pb-10">
+    <div className="mt-20 md:mt-24">
       <CoversReel page="past" />
     </div>
     </>
   );
-}
-
-/** Everything a visitor might search a sale by: its name, descriptions, month and year. */
-function searchText(sale: Sale) {
-  const when = sale.date
-    ? new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${sale.date}T12:00:00Z`))
-    : "";
-  return [sale.title, sale.description, (sale as { longDescription?: string | null }).longDescription, when]
-    .filter(Boolean)
-    .join(" ")
-    .toLowerCase()
-    .normalize("NFKD")
-    .replace(/[\u0300-\u036f]/g, "");
 }

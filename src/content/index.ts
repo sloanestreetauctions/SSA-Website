@@ -123,6 +123,7 @@ export const isShown = (section: { show?: boolean } | null | undefined): boolean
 export const easyLive = {
   site: calendar.easyLive.site ?? null,
   signIn: calendar.easyLive.signIn ?? null,
+  lotSearch: (calendar.easyLive as { lotSearch?: string | null }).lotSearch ?? null,
 };
 
 /* ------------------------------------------------------------ page switches */

@@ -10,6 +10,8 @@ import { CoversReel } from "@/components/sales/CoversReel";
 import { HighlightsReel } from "@/components/sales/HighlightsReel";
 import { SaleCard } from "@/components/sales/SaleCard";
 import { AuctionTabs } from "@/components/sales/AuctionTabs";
+import { LaterSales, NextSale } from "@/components/sales/UpcomingSales";
+import { LotSearch } from "@/components/sales/LotSearch";
 import { ObjectPhoto } from "@/components/ui/PhotoToCome";
 import { Arrow } from "@/components/ui/Button";
 import { Breadcrumbs } from "@/components/ui/Editorial";
@@ -54,15 +56,9 @@ export default async function AuctionsPage() {
         <AuctionTabs current="upcoming" />
 
         {/* ============================================= FORTHCOMING SALES */}
-        {liveSales.length > 0 && (
-          <ul className="mt-8 grid gap-6 md:grid-cols-2">
-            {liveSales.map((sale, i) => (
-              <li key={`${sale.title}-${sale.date}-${i}`}>
-                <SaleCard sale={sale} size="large" priority={i < 2} headingLevel={2} />
-              </li>
-            ))}
-          </ul>
-        )}
+        <LotSearch />
+        {liveSales.length > 0 && <NextSale sale={liveSales[0]} priority />}
+        <LaterSales sales={liveSales.slice(1)} />
         {liveSales.length === 0 && timedSales.length === 0 && c.noUpcoming && (
           <p className={`mt-8 max-w-[44rem] ${serifText} text-[1.25rem] text-ink-soft`}>{c.noUpcoming}</p>
         )}

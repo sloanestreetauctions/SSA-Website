@@ -15,21 +15,25 @@ export function CoversReel({ page }: { page: "home" | "auctions" | "past" }) {
   if (page === "home" && c.showOnHome === false) return null;
   if (page === "auctions" && !c.showOnAuctionsPage) return null;
 
+  /** On Past auctions the catalogues sit on a full-width navy band, to break up the page. */
+  const band = page === "past";
+  const intro = c.intro || (band ? "Turn the pages of our printed catalogues, online." : null);
   const heading = (
     <>
-      {c.eyebrow && <p className="type-eyebrow mb-4 text-ink-soft">{c.eyebrow}</p>}
+      {c.eyebrow && <p className={`type-eyebrow mb-4 ${band ? "text-gold-pale" : "text-ink-soft"}`}>{c.eyebrow}</p>}
       {c.title && (
         <h2 className="font-serif text-[2.25rem] leading-tight font-[380] [font-variation-settings:'opsz'_60] md:text-[3.25rem]">{c.title}</h2>
       )}
-      {c.intro && (
-        <p className="mt-3 max-w-[40rem] font-serif text-[1.25rem] leading-[1.5] text-ink-soft [font-variation-settings:'opsz'_18]">{c.intro}</p>
+      {intro && (
+        <p className={`mt-3 max-w-[40rem] font-serif text-[1.25rem] leading-[1.5] [font-variation-settings:'opsz'_18] ${band ? "text-ivory/75" : "text-ink-soft"}`}>{intro}</p>
       )}
     </>
   );
 
   return (
-    <section className="shell py-14 md:py-[4.5rem]">
-      <Reel label={c.title || c.eyebrow || "Past catalogues"} heading={heading} itemName="catalogues">
+    <section className={band ? "theme-dark bg-navy-deep text-ivory" : ""}>
+    <div className={`shell ${band ? "py-16 md:py-24" : "py-14 md:py-[4.5rem]"}`}>
+      <Reel label={c.title || c.eyebrow || "Past catalogues"} heading={heading} itemName="catalogues" tone={band ? "dark" : "light"}>
         {items.map((item, i) => {
           const body = (
             <>
@@ -38,14 +42,19 @@ export function CoversReel({ page }: { page: "home" | "auctions" | "past" }) {
               </div>
               <div className="mt-5 font-serif [font-variation-settings:'opsz'_18]">
                 <h3 className="font-serif text-[1.375rem] leading-snug [font-variation-settings:'opsz'_36]">{item.title}</h3>
-                {item.date && <p className="mt-1 text-[1.0625rem] text-ink-soft">{item.date}</p>}
+                {item.date && <p className={`mt-1 text-[1.0625rem] ${band ? "text-ivory/65" : "text-ink-soft"}`}>{item.date}</p>}
+                {band && item.link && (
+                  <p className="mt-3 font-sans text-[0.8125rem] tracking-[0.14em] text-gold-pale uppercase">
+                    Read the catalogue <span aria-hidden="true">↗</span>
+                  </p>
+                )}
               </div>
             </>
           );
           return (
             <li key={`${item.title}-${i}`} className="w-[75vw] shrink-0 snap-start sm:w-[45vw] md:w-[calc((100%-3rem)/3)] xl:w-[calc((100%-4.5rem)/4)]">
               {item.link ? (
-                <a href={item.link} className="group block hover:[&_h3]:text-navy">
+                <a href={item.link} className={`group block ${band ? "hover:[&_h3]:text-gold-pale" : "hover:[&_h3]:text-navy"}`}>
                   {body}
                 </a>
               ) : (
@@ -55,6 +64,7 @@ export function CoversReel({ page }: { page: "home" | "auctions" | "past" }) {
           );
         })}
       </Reel>
+    </div>
     </section>
   );
 }

@@ -13,12 +13,15 @@ export function Reel({
   heading,
   children,
   itemName = "lots",
+  tone = "light",
 }: {
   label: string;
   heading?: ReactNode;
   children: ReactNode;
   /** For the arrow buttons, e.g. "Next lots". */
   itemName?: string;
+  /** "dark" on a navy band. */
+  tone?: "light" | "dark";
 }) {
   const track = useRef<HTMLUListElement>(null);
   const [atStart, setAtStart] = useState(true);
@@ -54,7 +57,9 @@ export function Reel({
 
   const scrollable = !(atStart && atEnd);
   const button =
-    "inline-flex size-12 items-center justify-center border border-ink/25 text-ink transition-colors hover:border-navy hover:text-navy disabled:cursor-default disabled:opacity-30 disabled:hover:border-ink/25 disabled:hover:text-ink";
+    tone === "dark"
+      ? "inline-flex size-12 items-center justify-center border border-ivory/35 text-ivory transition-colors hover:border-ivory disabled:cursor-default disabled:opacity-30 disabled:hover:border-ivory/35"
+      : "inline-flex size-12 items-center justify-center border border-ink/25 text-ink transition-colors hover:border-navy hover:text-navy disabled:cursor-default disabled:opacity-30 disabled:hover:border-ink/25 disabled:hover:text-ink";
 
   return (
     <div role="region" aria-label={label}>
@@ -75,7 +80,7 @@ export function Reel({
         ref={track}
         tabIndex={0}
         aria-label={label}
-        className="mt-8 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-4 [scrollbar-width:thin] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-navy md:mt-10 md:gap-6"
+        className={`mt-8 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-4 [scrollbar-width:thin] focus-visible:outline-2 focus-visible:outline-offset-4 ${tone === "dark" ? "focus-visible:outline-ivory" : "focus-visible:outline-navy"} md:mt-10 md:gap-6`}
       >
         {children}
       </ul>

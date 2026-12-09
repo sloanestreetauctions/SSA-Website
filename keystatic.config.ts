@@ -191,6 +191,11 @@ export default config({
             label: "Sign in / create account page",
             description: "Where “Sign in or register to bid” goes. Leave empty until Easy Live gives you the address.",
           }),
+          lotSearch: fields.url({
+            label: "Lot search page",
+            description:
+              "The Easy Live search address with the search word left off the end, e.g. https://auctions.sloanestreetauctions.com/search?keywords= — the visitor’s words are added after it. Shows the “Search lots” box on Upcoming auctions. Leave empty until it is set up.",
+          }),
         },
         { label: "Easy Live links" },
       ),

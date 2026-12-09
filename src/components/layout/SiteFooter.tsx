@@ -41,7 +41,7 @@ export function SiteFooter() {
         </div>
 
         {/* Navigation */}
-        <div className="grid gap-10 sm:grid-cols-[1fr_1.3fr_1fr] lg:col-span-6 lg:col-start-4 lg:gap-12">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-[1fr_1.3fr_1fr] lg:col-span-6 lg:col-start-4 lg:gap-12">
           {navigation.footerColumns.map((col) => ({ ...col, links: col.links.filter((l) => isPageOn(l.href) && sectionIsShown(l.href)) })).filter((col) => col.links.length > 0).map((col) => (
             <nav key={col.heading} aria-label={col.heading}>
               <h2 className="border-b border-ivory/15 pb-2 font-serif text-[1rem] text-ivory [font-variation-settings:'opsz'_18]">
@@ -52,7 +52,7 @@ export function SiteFooter() {
                   <li key={item.href + item.label}>
                     <SmartLink
                       href={item.href}
-                      className="text-[0.8125rem] leading-[1.6] text-ivory/70 transition-colors hover:text-ivory"
+                      className="flex min-h-12 items-center text-[0.9375rem] leading-snug text-ivory/70 transition-colors hover:text-ivory sm:block sm:min-h-0 sm:text-[0.8125rem] sm:leading-[1.6]"
                     >
                       {item.label}
                     </SmartLink>
