@@ -40,8 +40,11 @@ export function NewspaperSketch({ publication, keyword, date }: { publication: s
   };
 
   const mastheadSize = publication.length <= 12 ? 15 : publication.length <= 18 ? 12.5 : 10.5;
-  const keywordSize = keyword.length <= 6 ? 34 : keyword.length <= 9 ? 28 : keyword.length <= 12 ? 23 : 19;
-  const fitKeyword = keyword.length * keywordSize * 0.52 > 170;
+  // Long keywords ("Margaret Thatcher") go on two lines rather than being squeezed.
+  const lines = splitKeyword(keyword);
+  const longest = Math.max(...lines.map((l) => l.length));
+  const keywordSize = lines.length > 1 ? (longest <= 8 ? 22 : 19) : longest <= 6 ? 34 : longest <= 9 ? 28 : longest <= 12 ? 23 : 19;
+  const fitKeyword = longest * keywordSize * 0.52 > 170;
   const fitMasthead = publication.length * mastheadSize * 0.55 > 172;
 
   return (
@@ -78,18 +81,21 @@ export function NewspaperSketch({ publication, keyword, date }: { publication: s
       <path d={line(14, 51, 182, 51)} stroke={ink} strokeWidth="0.6" fill="none" />
 
       {/* The headline: the article's keyword */}
-      <text
-        x="98"
-        y={keywordSize >= 28 ? 85 : 81}
-        textAnchor="middle"
-        className="font-serif"
-        fontSize={keywordSize}
-        fontWeight="500"
-        fill={ink}
-        {...(fitKeyword ? { textLength: 170, lengthAdjust: "spacingAndGlyphs" } : {})}
-      >
-        {keyword}
-      </text>
+      {lines.map((text, i) => (
+        <text
+          key={i}
+          x="98"
+          y={lines.length > 1 ? 69 + i * 20 : keywordSize >= 28 ? 85 : 81}
+          textAnchor="middle"
+          className="font-serif"
+          fontSize={keywordSize}
+          fontWeight="500"
+          fill={ink}
+          {...(fitKeyword && text.length === longest ? { textLength: 170, lengthAdjust: "spacingAndGlyphs" } : {})}
+        >
+          {text}
+        </text>
+      ))}
       <path d={line(14, 96, 182, 96)} stroke={ink} strokeWidth="0.5" strokeOpacity="0.7" fill="none" />
 
       {/* Picture, with its caption, and the columns of type */}
@@ -103,6 +109,20 @@ export function NewspaperSketch({ publication, keyword, date }: { publication: s
       <path d={line(107, 104, 107, 234, 0.8)} stroke={ink} strokeOpacity="0.25" strokeWidth="0.6" fill="none" />
     </svg>
   );
+}
+
+/** One line for short keywords; two balanced lines for long ones of several words. */
+function splitKeyword(keyword: string): string[] {
+  const words = keyword.trim().split(/\s+/);
+  if (keyword.length <= 13 || words.length < 2) return [keyword];
+  let best = [keyword];
+  let bestDiff = Infinity;
+  for (let i = 1; i < words.length; i++) {
+    const a = words.slice(0, i).join(" "), b = words.slice(i).join(" ");
+    const diff = Math.abs(a.length - b.length);
+    if (diff < bestDiff) [best, bestDiff] = [[a, b], diff];
+  }
+  return best;
 }
 
 /** A small repeatable random-number generator, so a sketch is drawn the same way every time. */
