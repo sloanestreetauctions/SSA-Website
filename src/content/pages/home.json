@@ -64,7 +64,7 @@
       }
     ],
     "illustration": {
-      "image": "/images/pages/home/hero/illustration/watercolour.jpg",
+      "image": "/images/pages/home/hero/illustration/image.jpg",
       "alt": "Watercolour of the Sloane Street Auctions shopfront on Fulham Road, with navy awnings, planters and passers-by"
     },
     "showWords": false,
@@ -259,8 +259,8 @@
     "maker": "Sir Alfred Munnings",
     "title": "Cheltenham Paddock, with Cleeve Hill",
     "price": "Sold for £60,000",
-    "link": "/auctions/past",
     "linkLabel": "Explore past auctions",
+    "link": "/auctions/past",
     "picture": {
       "image": "/images/pages/home/spotlight/picture/image.webp",
       "alt": "Detail of Sir Alfred Munnings, Cheltenham Paddock, with Cleeve Hill: jockeys and horses in the paddock under a wide sky"
@@ -273,7 +273,7 @@
     "buttonLabel": "Discover Private Sales",
     "buttonLink": "/private-sales",
     "picture": {
-      "image": "/images/pages/home/private-sales/picture/image.webp",
+      "image": "/images/pages/home/privateSales/picture/image.JPG",
       "alt": "A red lacquer and gilt cabinet on stand, its doors open",
       "onWhite": false
     }
