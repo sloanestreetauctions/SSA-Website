@@ -1,6 +1,9 @@
 import Image from "next/image";
 import { pickLots } from "@/lib/lot-pool";
 import { versioned } from "@/lib/photo-version";
+import photoSizes from "@/content/photo-sizes.json";
+
+const measured = photoSizes as Record<string, { width: number; height: number } | undefined>;
 
 /**
  * A GALLERY WALL of recent results: each lot on a soft studio backdrop (light
@@ -25,9 +28,14 @@ export function LotWall({
   tone?: "light" | "dark";
   className?: string;
 }) {
-  const lots = pickLots(count, start);
+  const lots = pickLots(count, start).map((lot) => {
+    const size = measured[lot.image];
+    return { ...lot, ratio: size ? size.width / size.height : 1 };
+  });
   if (lots.length < 3) return null;
   const dark = tone === "dark";
+  // With eight or more, the first lot is shown large, so the wall has a rhythm rather than identical squares.
+  const feature = lots.length >= 8;
 
   return (
     <section aria-label={title || eyebrow} className={`${dark ? "theme-dark bg-navy-deep text-ivory" : ""} ${className}`}>
@@ -43,38 +51,52 @@ export function LotWall({
             )}
           </div>
         )}
-        <ul className="-mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-4 md:gap-6 md:overflow-visible md:px-0 [&::-webkit-scrollbar]:hidden">
+        <ul className="-mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-4 md:gap-x-6 md:gap-y-10 md:overflow-visible md:px-0 [&::-webkit-scrollbar]:hidden">
           {lots.map((lot, i) => {
+            const big = feature && i === 0;
             const body = (
               <>
                 <div
-                  className="relative aspect-[4/5] overflow-hidden"
+                  className={`relative aspect-[4/5] overflow-hidden ${big ? "md:aspect-auto md:min-h-0 md:flex-1" : ""}`}
                   style={{
                     background: dark
                       ? "radial-gradient(ellipse 85% 75% at 50% 42%, #24345c 0%, #142042 60%, #0c1530 100%)"
                       : "radial-gradient(ellipse 85% 75% at 50% 42%, #efebe4 0%, #e3dccf 60%, #d6cebf 100%)",
                   }}
                 >
-                  <div className="absolute inset-[13%] transition-transform duration-[900ms] ease-(--ease-gallery) group-hover:scale-[1.05] motion-reduce:transition-none motion-reduce:group-hover:scale-100">
-                    <Image
-                      src={versioned(lot.image)}
-                      alt={lot.alt}
-                      fill
-                      sizes="(min-width: 1440px) 18rem, (min-width: 768px) 24vw, 70vw"
-                      className="object-contain"
+                  {/* The picture at its true shape, centred and as large as fits, so a plain shadow can sit under it
+                      (much lighter for the browser than a shadow traced around the image). */}
+                  <div className="absolute inset-[13%] flex items-center justify-center [container-type:size]">
+                    <div
+                      className="relative transition-transform duration-[900ms] ease-(--ease-gallery) group-hover:scale-[1.05] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                       style={{
-                        filter: lot.cutout
-                          ? `drop-shadow(0 14px 12px rgba(${dark ? "0,0,0,.45" : "60,45,30,.22"}))`
-                          : `drop-shadow(0 12px 16px rgba(${dark ? "0,0,0,.5" : "50,38,25,.28"}))`,
+                        aspectRatio: `${lot.ratio}`,
+                        width: `min(100cqw, calc(100cqh * ${lot.ratio}))`,
+                        boxShadow: lot.cutout
+                          ? undefined
+                          : dark
+                            ? "0 16px 26px -10px rgba(0,0,0,.6), 0 2px 6px rgba(0,0,0,.3)"
+                            : "0 16px 26px -12px rgba(50,38,25,.42), 0 2px 6px rgba(50,38,25,.12)",
                       }}
-                    />
+                    >
+                      <Image
+                        src={versioned(lot.image)}
+                        alt={lot.alt}
+                        fill
+                        sizes="(min-width: 1440px) 18rem, (min-width: 768px) 24vw, 70vw"
+                        className="object-contain"
+                        style={lot.cutout ? { filter: `drop-shadow(0 10px 8px rgba(${dark ? "0,0,0,.45" : "60,45,30,.2"}))` } : undefined}
+                      />
+                    </div>
                   </div>
                 </div>
                 <div className="mt-4 font-serif [font-variation-settings:'opsz'_18]">
                   {lot.maker && (
                     <p className={`line-clamp-1 font-sans text-[0.75rem] tracking-[0.14em] uppercase ${dark ? "text-ivory/60" : "text-ink-soft"}`}>{lot.maker}</p>
                   )}
-                  {lot.title && <h3 className="mt-1 line-clamp-2 text-[1.1875rem] leading-snug [font-variation-settings:'opsz'_36]">{lot.title}</h3>}
+                  {lot.title && (
+                    <h3 className={`mt-1 line-clamp-2 leading-snug [font-variation-settings:'opsz'_36] ${big ? "text-[1.1875rem] md:text-[1.625rem]" : "text-[1.1875rem]"}`}>{lot.title}</h3>
+                  )}
                   {lot.price && (
                     <p className={`mt-1.5 text-[1.25rem] ${dark ? "text-tan" : "text-gold-ink"}`}>
                       <span className="sr-only">Sold for </span>
@@ -85,13 +107,13 @@ export function LotWall({
               </>
             );
             return (
-              <li key={`${lot.image}-${i}`} className="w-[70vw] shrink-0 snap-start sm:w-[42vw] md:w-auto">
+              <li key={`${lot.image}-${i}`} className={`w-[70vw] shrink-0 snap-start sm:w-[42vw] md:flex md:w-auto md:flex-col ${big ? "md:col-span-2 md:row-span-2" : ""}`}>
                 {lot.link ? (
-                  <a href={lot.link} className="group block">
+                  <a href={lot.link} className="group block md:flex md:flex-1 md:flex-col">
                     {body}
                   </a>
                 ) : (
-                  <div className="group">{body}</div>
+                  <div className="group md:flex md:flex-1 md:flex-col">{body}</div>
                 )}
               </li>
             );

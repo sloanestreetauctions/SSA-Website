@@ -102,7 +102,7 @@ export default function ValuationPage() {
         eyebrow="What our valuations lead to"
         title="Recently sold at Sloane Street"
         start={40}
-        count={8}
+        count={9}
       />
     </>
   );

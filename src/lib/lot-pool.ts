@@ -13,6 +13,8 @@ export type PoolLot = {
   price: string | null;
   link: string | null;
   cutout: boolean;
+  /** photographed on black, so best kept out of light, open layouts */
+  dark?: boolean;
 };
 
 export function lotPool(): PoolLot[] {
@@ -69,6 +71,7 @@ export function lotPool(): PoolLot[] {
         price: lot.price ?? null,
         link: lot.link ?? null,
         cutout: Boolean(lot.photo.onWhite),
+        dark: Boolean(lot.darkBackdrop),
       });
     }
   }

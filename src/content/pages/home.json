@@ -253,6 +253,19 @@
       }
     ]
   },
+  "spotlight": {
+    "show": true,
+    "eyebrow": "From the archive",
+    "maker": "Sir Alfred Munnings",
+    "title": "Cheltenham Paddock, with Cleeve Hill",
+    "price": "Sold for £60,000",
+    "link": "/auctions/past",
+    "linkLabel": "Explore past auctions",
+    "picture": {
+      "image": "/images/pages/home/spotlight/picture/image.webp",
+      "alt": "Detail of Sir Alfred Munnings, Cheltenham Paddock, with Cleeve Hill: jockeys and horses in the paddock under a wide sky"
+    }
+  },
   "privateSales": {
     "show": true,
     "title": "Private Sales",
