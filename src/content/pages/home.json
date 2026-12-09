@@ -120,123 +120,141 @@
     "show": true,
     "eyebrow": "Our specialists",
     "title": "What we sell",
-    "text": "From Old Masters to jewellery, every sale brings together the best of what is consigned to us, catalogued by specialists and offered to buyers around the world.",
+    "text": "From Old Masters to jewellery, every sale brings together the best of what is consigned to us. A few of the lots we have sold this year and last.",
     "buttonLabel": "Request a valuation",
     "buttonLink": "/valuation",
     "items": [
       {
         "name": "Old Master Paintings",
-        "caption": "Van Somer · Cornelius Johnson · Zampieri",
+        "caption": "Gheeraerts · Rubens · Maes",
         "picture": {
           "image": "/images/pages/home/departments/0/picture/image.jpg",
-          "alt": "Portrait of a gentleman in a ruff, attributed to Paul van Somer",
+          "alt": "A portrait of a lady in an embroidered gown, circle of Marcus Gheeraerts the Younger",
           "onWhite": true
         },
+        "label": "Circle of Marcus Gheeraerts the Younger · £45,000",
         "picture2": {
           "image": "/images/pages/home/departments/0/picture2/image.jpg",
-          "alt": "Portrait of a gentleman by Cornelius Johnson",
+          "alt": "A groom with a grey horse and hound, circle of Peter Paul Rubens",
           "onWhite": true
         },
+        "label2": "Circle of Peter Paul Rubens · £28,000",
         "picture3": {
           "image": "/images/pages/home/departments/0/picture3/image.jpg",
-          "alt": "Courtly figures in a landscape, attributed to Domenico Zampieri",
-          "onWhite": true
-        }
-      },
-      {
-        "name": "Modern Art & Sculpture",
-        "caption": "Dalí · César · Picasso",
-        "picture": {
-          "image": "/images/pages/home/departments/1/picture/image.jpg",
-          "alt": "A bronze sculpture by Salvador Dalí",
+          "alt": "A portrait of a gentleman in armour by Nicolaes Maes",
           "onWhite": true
         },
-        "picture2": {
-          "image": "/images/pages/home/departments/1/picture2/image.jpg",
-          "alt": "A bronze sculpture by César Baldaccini",
-          "onWhite": true
-        },
-        "picture3": {
-          "image": "/images/pages/home/departments/1/picture3/image.jpg",
-          "alt": "Faunes et chèvre, a colour linocut by Pablo Picasso",
-          "onWhite": true
-        }
-      },
-      {
-        "name": "Jewellery & Watches",
-        "caption": "Colombian emerald · Asprey · Patek Philippe",
-        "picture": {
-          "image": "/images/pages/home/departments/2/picture/image.jpg",
-          "alt": "An Art Deco Colombian emerald and diamond ring",
-          "onWhite": true
-        },
-        "picture2": {
-          "image": "/images/pages/home/departments/2/picture2/image.jpg",
-          "alt": "An Asprey gold, emerald and diamond panther bangle",
-          "onWhite": true
-        },
-        "picture3": {
-          "image": "/images/pages/home/departments/2/picture3/image.jpg",
-          "alt": "A Patek Philippe 18ct gold watch designed by Gilbert Albert",
-          "onWhite": true
-        }
-      },
-      {
-        "name": "Modern Middle Eastern Art",
-        "caption": "Ragheb Ayad · Fahrelnissa Zeid · Seif Wanly",
-        "picture": {
-          "image": "/images/pages/home/departments/3/picture/image.jpg",
-          "alt": "Marriage Procession by Ragheb Ayad",
-          "onWhite": true
-        },
-        "picture2": {
-          "image": "/images/pages/home/departments/3/picture2/image.jpg",
-          "alt": "A harbour scene by Fahrelnissa Zeid",
-          "onWhite": true
-        },
-        "picture3": {
-          "image": "/images/pages/home/departments/3/picture3/image.jpg",
-          "alt": "Self portrait by Seif Wanly",
-          "onWhite": true
-        }
+        "label3": "Nicolaes Maes · £16,000"
       },
       {
         "name": "British & Sporting Art",
-        "caption": "Ferneley · Ken Howard · Paul Maze",
+        "caption": "Reynolds · Samuel Scott · James Seymour",
         "picture": {
-          "image": "/images/pages/home/departments/4/picture/image.jpg",
-          "alt": "The Finish of Run with the Quorn Hunt by John Ferneley Senior",
-          "onWhite": false
+          "image": "/images/pages/home/departments/1/picture/image.jpg",
+          "alt": "A portrait of a gentleman in a red coat by Sir Joshua Reynolds",
+          "onWhite": true
         },
+        "label": "Sir Joshua Reynolds · £50,000",
         "picture2": {
-          "image": "/images/pages/home/departments/4/picture2/image.jpg",
-          "alt": "Admiralty Arch by Ken Howard",
+          "image": "/images/pages/home/departments/1/picture2/image.jpg",
+          "alt": "A view of the Thames with the Royal Hospital, Chelsea, by Samuel Scott",
           "onWhite": true
         },
+        "label2": "Samuel Scott · £56,000",
         "picture3": {
-          "image": "/images/pages/home/departments/4/picture3/image.jpg",
-          "alt": "A racecourse scene by Paul Maze",
+          "image": "/images/pages/home/departments/1/picture3/image.jpg",
+          "alt": "A Hunt in Full Cry by James Seymour",
           "onWhite": true
-        }
+        },
+        "label3": "James Seymour · £30,000"
       },
       {
-        "name": "Islamic & Indian Art",
-        "caption": "Company School · F. & C. Osler · Mughal",
+        "name": "Modern & Contemporary Art",
+        "caption": "Poliakoff · Fontana · Denis Mitchell",
+        "picture": {
+          "image": "/images/pages/home/departments/2/picture/image.jpg",
+          "alt": "An abstract composition in blue, green and black by Serge Poliakoff",
+          "onWhite": true
+        },
+        "label": "Serge Poliakoff · £32,000",
+        "picture2": {
+          "image": "/images/pages/home/departments/2/picture2/image.jpg",
+          "alt": "Two works on paper by Lucio Fontana",
+          "onWhite": true
+        },
+        "label2": "Lucio Fontana · £11,000",
+        "picture3": {
+          "image": "/images/pages/home/departments/2/picture3/image.jpg",
+          "alt": "Zelah, a bronze sculpture by Denis Mitchell",
+          "onWhite": true
+        },
+        "label3": "Denis Mitchell · £20,000"
+      },
+      {
+        "name": "Modern Indian, Asian & Middle Eastern Art",
+        "caption": "Souza · Ragheb Ayad · Vu Cao Dam",
+        "picture": {
+          "image": "/images/pages/home/departments/3/picture/image.jpg",
+          "alt": "A head on a red ground by Francis Newton Souza",
+          "onWhite": true
+        },
+        "label": "Francis Newton Souza · £56,000",
+        "picture2": {
+          "image": "/images/pages/home/departments/3/picture2/image.jpg",
+          "alt": "Marriage Procession by Ragheb Ayad",
+          "onWhite": true
+        },
+        "label2": "Ragheb Ayad · £72,000",
+        "picture3": {
+          "image": "/images/pages/home/departments/3/picture3/image.jpg",
+          "alt": "A lady seated in a garden with horses by Vu Cao Dam",
+          "onWhite": true
+        },
+        "label3": "Vu Cao Dam · £19,000"
+      },
+      {
+        "name": "Jewellery, Watches & Handbags",
+        "caption": "Piaget · Cartier · Hermès",
+        "picture": {
+          "image": "/images/pages/home/departments/4/picture/image.jpg",
+          "alt": "A Piaget coral and gold bracelet wristwatch",
+          "onWhite": true
+        },
+        "label": "Piaget coral bracelet watch · £85,000",
+        "picture2": {
+          "image": "/images/pages/home/departments/4/picture2/image.jpg",
+          "alt": "A Cartier diamond, onyx and emerald Panthère ring",
+          "onWhite": true
+        },
+        "label2": "Cartier Panthère ring · £18,000",
+        "picture3": {
+          "image": "/images/pages/home/departments/4/picture3/image.jpg",
+          "alt": "An Hermès Micro Kelly bag in tan leather",
+          "onWhite": true
+        },
+        "label3": "Hermès Micro Kelly · £11,500"
+      },
+      {
+        "name": "Works of Art & Antiques",
+        "caption": "Qianlong · HMS Victory · Fabergé",
         "picture": {
           "image": "/images/pages/home/departments/5/picture/image.jpg",
-          "alt": "Four Company School botanical studies",
+          "alt": "A Chinese vase, Qianlong mark and period",
           "onWhite": true
         },
+        "label": "Qianlong vase · £125,000",
         "picture2": {
           "image": "/images/pages/home/departments/5/picture2/image.jpg",
-          "alt": "A pair of F. & C. Osler glass candelabra",
+          "alt": "A boxwood model of Nelson’s flagship HMS Victory",
           "onWhite": true
         },
+        "label2": "HMS Victory model · £92,000",
         "picture3": {
           "image": "/images/pages/home/departments/5/picture3/image.jpg",
-          "alt": "A Mughal gold-damascened steel crutch dagger",
+          "alt": "A carved hardstone hippopotamus by Carl Fabergé",
           "onWhite": true
-        }
+        },
+        "label3": "Fabergé hippopotamus · £13,000"
       }
     ]
   },

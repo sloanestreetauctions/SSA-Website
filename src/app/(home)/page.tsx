@@ -378,10 +378,25 @@ function Departments() {
       </div>
       <ul className="mt-10 grid gap-x-5 gap-y-10 sm:grid-cols-2 md:mt-12 md:grid-cols-3 md:gap-x-8 md:gap-y-12">
         {items.map((it, i) => (
-          <li key={i} className="group">
-            <Collage main={it.picture} others={[it.picture2, it.picture3]} />
-            <h3 className="mt-4 font-serif text-[1.25rem] leading-snug [font-variation-settings:'opsz'_36] md:text-[1.5rem]">{it.name}</h3>
-            {it.caption && <p className="mt-1 font-sans text-[0.75rem] tracking-[0.14em] text-ink-soft uppercase">{it.caption}</p>}
+          <li key={i}>
+            <Link href={d.buttonLink || "/valuation"} className="group block" aria-label={`${it.name}: request a valuation`}>
+              <Collage
+                pictures={[
+                  { photo: it.picture, label: it.label },
+                  { photo: it.picture2, label: it.label2 },
+                  { photo: it.picture3, label: it.label3 },
+                ]}
+              />
+              <div className="mt-4 flex items-baseline justify-between gap-4">
+                <h3 className="font-serif text-[1.25rem] leading-snug transition-colors [font-variation-settings:'opsz'_36] group-hover:text-navy md:text-[1.5rem]">
+                  {it.name}
+                </h3>
+                <span aria-hidden="true" className="shrink-0 text-ink-soft transition-[translate,color] duration-300 group-hover:translate-x-1 group-hover:text-navy">
+                  <Arrow />
+                </span>
+              </div>
+              {it.caption && <p className="mt-1 font-sans text-[0.75rem] tracking-[0.14em] text-ink-soft uppercase">{it.caption}</p>}
+            </Link>
           </li>
         ))}
       </ul>
@@ -401,33 +416,34 @@ function Departments() {
 
 /**
  * A department's pictures: the main lot large on the left and up to two more
- * stacked beside it, each on the soft stone ground. They drift apart very
- * slightly when pointed at.
+ * stacked beside it, each on the soft stone ground. Pointing at a picture
+ * zooms it gently and slides up its lot and price; on touch screens the
+ * labels stay in view.
  */
-function Collage({ main, others }: { main: Parameters<typeof ObjectPhoto>[0]["photo"]; others: Parameters<typeof ObjectPhoto>[0]["photo"][] }) {
-  const rest = others.filter((o) => o?.image);
-  const cell = "relative overflow-hidden bg-stone/55";
-  const inner = "h-full w-full transition-transform duration-[900ms] ease-(--ease-gallery) motion-reduce:transition-none";
-  if (rest.length === 0)
-    return (
-      <div className={`${cell} aspect-[4/3]`}>
-        <div className={`${inner} group-hover:scale-[1.03]`}>
-          <ObjectPhoto photo={main} sizes="(min-width: 768px) 30vw, 50vw" frameClassName="h-full w-full" insetWhenWhole />
-        </div>
+type CollagePicture = { photo: Parameters<typeof ObjectPhoto>[0]["photo"]; label?: string | null };
+function Collage({ pictures }: { pictures: CollagePicture[] }) {
+  const shown = pictures.filter((p) => p.photo?.image);
+  if (shown.length === 0) return null;
+  const [main, ...rest] = shown;
+  const cell = (p: CollagePicture, sizes: string, extra = "", small = false) => (
+    <div className={`group/cell relative overflow-hidden bg-stone/55 ${extra}`}>
+      <div className="h-full w-full transition-transform duration-[900ms] ease-(--ease-gallery) group-hover/cell:scale-[1.06] motion-reduce:transition-none">
+        <ObjectPhoto photo={p.photo} sizes={sizes} frameClassName="h-full w-full" insetWhenWhole />
       </div>
-    );
+      {p.label && (
+        <span className={`pointer-events-none absolute inset-x-0 bottom-0 translate-y-0 bg-gradient-to-t from-navy-deep/85 to-navy-deep/0 px-3 pt-6 pb-2.5 font-sans text-[0.6875rem] leading-snug tracking-[0.08em] text-ivory transition-[opacity,translate] duration-500 ease-(--ease-gallery) [@media(hover:hover)]:translate-y-2 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover/cell:translate-y-0 [@media(hover:hover)]:group-hover/cell:opacity-100 ${small ? "[@media(hover:none)]:hidden" : ""}`}>
+          {p.label}
+        </span>
+      )}
+    </div>
+  );
+  if (rest.length === 0) return <div className="aspect-[4/3]">{cell(main, "(min-width: 768px) 30vw, 100vw", "h-full")}</div>;
   return (
     <div className="grid aspect-[4/3] grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] grid-rows-2 gap-1.5">
-      <div className={`${cell} ${rest.length > 1 ? "row-span-2" : "row-span-2"}`}>
-        <div className={`${inner} group-hover:scale-[1.04]`}>
-          <ObjectPhoto photo={main} sizes="(min-width: 768px) 20vw, 32vw" frameClassName="h-full w-full" insetWhenWhole />
-        </div>
-      </div>
-      {rest.map((o, i) => (
-        <div key={i} className={`${cell} ${rest.length === 1 ? "row-span-2" : ""}`}>
-          <div className={`${inner} ${i === 0 ? "group-hover:scale-[1.06]" : "group-hover:scale-[1.06]"}`}>
-            <ObjectPhoto photo={o} sizes="(min-width: 768px) 12vw, 20vw" frameClassName="h-full w-full" insetWhenWhole />
-          </div>
+      {cell(main, "(min-width: 768px) 20vw, 60vw", "row-span-2")}
+      {rest.map((p, i) => (
+        <div key={i} className={rest.length === 1 ? "row-span-2" : ""}>
+          {cell(p, "(min-width: 768px) 12vw, 35vw", "h-full", true)}
         </div>
       ))}
     </div>
