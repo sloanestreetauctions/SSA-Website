@@ -19,6 +19,7 @@ import { FeatureCarousel } from "@/components/home/FeatureCarousel";
 import { ObjectPhoto } from "@/components/ui/PhotoToCome";
 import { PressStrip } from "@/components/news/PressStrip";
 import { lotPool } from "@/lib/lot-pool";
+import { SoldRibbon } from "@/components/sales/SoldRibbon";
 import photoSizes from "@/content/photo-sizes.json";
 
 const measured = photoSizes as Record<
@@ -207,6 +208,9 @@ export default async function HomePage() {
           )}
         </section>
       )}
+
+      {/* ================================================== SOLD RIBBON (moving) */}
+      <SoldRibbon />
 
       {/* ====================================================== WHAT WE SELL */}
       <Departments />
