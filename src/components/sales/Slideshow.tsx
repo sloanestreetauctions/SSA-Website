@@ -21,11 +21,14 @@ export function Slideshow({
   label,
   slides,
   itemName = "lot",
+  tone = "light",
 }: {
   label: string;
   slides: ReactNode[];
   /** For the buttons, e.g. "Next lot". */
   itemName?: string;
+  /** "dark" on a navy band. */
+  tone?: "light" | "dark";
 }) {
   const count = slides.length;
   const [index, setIndex] = useState(0);
@@ -46,8 +49,10 @@ export function Slideshow({
   }, [running, index, go]);
 
   const pad = (n: number) => String(n).padStart(2, "0");
-  const button =
-    "inline-flex size-12 items-center justify-center border border-ink/25 text-ink transition-colors hover:border-navy hover:text-navy";
+  const dark = tone === "dark";
+  const button = dark
+    ? "inline-flex size-12 items-center justify-center border border-ivory/35 text-ivory transition-colors hover:border-gold-pale hover:text-gold-pale"
+    : "inline-flex size-12 items-center justify-center border border-ink/25 text-ink transition-colors hover:border-navy hover:text-navy";
 
   return (
     <div
@@ -94,17 +99,17 @@ export function Slideshow({
       {count > 1 && (
         <div className="mt-8 flex items-center justify-between gap-6 md:mt-10 md:grid md:grid-cols-12 md:gap-x-12">
           <div className="flex min-w-0 flex-1 items-center gap-5 md:col-span-7">
-            <p className="shrink-0 font-sans text-[0.8125rem] tracking-[0.18em] text-ink-soft tabular-nums" aria-live={running ? "off" : "polite"}>
-              <span className="text-ink">{pad(index + 1)}</span>
+            <p className={`shrink-0 font-sans text-[0.8125rem] tracking-[0.18em] tabular-nums ${dark ? "text-ivory/60" : "text-ink-soft"}`} aria-live={running ? "off" : "polite"}>
+              <span className={dark ? "text-ivory" : "text-ink"}>{pad(index + 1)}</span>
               <span className="mx-2 text-gold" aria-hidden="true">/</span>
               <span className="sr-only"> of </span>
               {pad(count)}
             </p>
             {/* Progress: a hairline that fills while each slide shows. */}
-            <div className="relative h-px flex-1 bg-line" aria-hidden="true">
+            <div className={`relative h-px flex-1 ${dark ? "bg-ivory/20" : "bg-line"}`} aria-hidden="true">
               <div
                 key={`${index}-${running}`}
-                className="absolute inset-y-0 left-0 bg-gold-ink"
+                className={`absolute inset-y-0 left-0 ${dark ? "bg-tan" : "bg-gold-ink"}`}
                 style={
                   running
                     ? { animation: `slideshow-progress ${INTERVAL}ms linear forwards` }

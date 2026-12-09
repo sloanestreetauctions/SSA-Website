@@ -130,7 +130,7 @@
       "photo": {
         "image": "/images/pages/calendar/sales/3/photo/image.JPG",
         "alt": "Huggins, Jaguar",
-        "onWhite": true
+        "onWhite": false
       },
       "featuredLots": []
     },
@@ -243,7 +243,7 @@
       "longDescription": "To include Noble Estates, Old and Modern Masters, Sculpture, Jewellery and Fine Wines",
       "catalogueLink": "https://www.sloanestreetauctions.com/catalogue/a273c97948f1c5bf9b07726176169085/f696df3e52c0cf46109d4cecaabb248f/the-christmas-fine-art-auction-to-include-noble-estates-ol/",
       "photo": {
-        "image": "/images/pages/calendar/sales/11/photo/image.jpg",
+        "image": "/images/pages/calendar/sales/11/photo/cutout.webp",
         "alt": "A highlight from The Christmas Fine Art Auction",
         "onWhite": true
       },
@@ -285,7 +285,7 @@
       "longDescription": "To include Noble Estates, Old and Modern Masters, Photography, Sculpture and Jewellery",
       "catalogueLink": "https://www.sloanestreetauctions.com/catalogue/76c754e2672fec5fd41ef9d64c3a3ff2/f696df3e52c0cf46109d4cecaabb248f/the-summer-fine-art-auction-to-include-noble-estates-old-a/",
       "photo": {
-        "image": "/images/pages/calendar/sales/14/photo/image.jpg",
+        "image": "/images/pages/calendar/sales/14/photo/cutout.webp",
         "alt": "A highlight from The Summer Fine Art Auction",
         "onWhite": true
       },
@@ -369,7 +369,7 @@
       "longDescription": "To include 20th Century, Modern and Old Masters, Islamic and Asian Art and Jewellery",
       "catalogueLink": "https://www.sloanestreetauctions.com/catalogue/ae18e34f77daf91e2e2dc35f715886bd/f696df3e52c0cf46109d4cecaabb248f/the-23rd-october-sale-to-include-20th-century-modern-and-o/",
       "photo": {
-        "image": "/images/pages/calendar/sales/20/photo/image.jpg",
+        "image": "/images/pages/calendar/sales/20/photo/cutout.webp",
         "alt": "A highlight from The 23rd October Sale",
         "onWhite": true
       },
@@ -411,7 +411,7 @@
       "longDescription": "Old Masters, Modern British, Antique and Modern Furniture, Jewellery, Bags, Estate Contents, and Islamic and Middle Eastern Collections",
       "catalogueLink": "https://www.sloanestreetauctions.com/catalogue/581fd5fb0e9f2ddf5afa9e072dd497cb/f696df3e52c0cf46109d4cecaabb248f/the-summer-fine-art-auction-old-masters-modern-british-an/",
       "photo": {
-        "image": "/images/pages/calendar/sales/23/photo/image.jpg",
+        "image": "/images/pages/calendar/sales/23/photo/cutout.webp",
         "alt": "A highlight from The Summer Fine Art Auction",
         "onWhite": true
       },
@@ -425,7 +425,7 @@
       "longDescription": "Old Masters, Modern British, Antique and Modern Furniture, Jewellery, Bags and Estate Contents",
       "catalogueLink": "https://www.sloanestreetauctions.com/catalogue/24ae98db9c0b85f57bcf1a5ab5180c16/f696df3e52c0cf46109d4cecaabb248f/the-spring-fine-auction-18th-april-sale-old-masters-modern/",
       "photo": {
-        "image": "/images/pages/calendar/sales/24/photo/image.jpg",
+        "image": "/images/pages/calendar/sales/24/photo/cutout.webp",
         "alt": "A highlight from The Spring Fine Auction",
         "onWhite": true
       },
@@ -439,7 +439,7 @@
       "longDescription": "Old Masters, Modern British, Antique and Modern Furniture, Jewellery, Bags and Estate Contents.",
       "catalogueLink": "https://www.sloanestreetauctions.com/catalogue/febb8836865f024da63fd22b8af78cb5/f696df3e52c0cf46109d4cecaabb248f/valentines-day-auction-14th-february-2024-old-masters-mo/",
       "photo": {
-        "image": "/images/pages/calendar/sales/25/photo/image.jpg",
+        "image": "/images/pages/calendar/sales/25/photo/cutout.webp",
         "alt": "A highlight from Valentine's Day Auction",
         "onWhite": true
       },
@@ -453,7 +453,7 @@
       "longDescription": "Including Old Masters, Furniture, Jewellery, Islamic Art and Antiques, Including The Primary Collection of 15th and 16th Century Italian Gold Ground Paintings.",
       "catalogueLink": "https://www.sloanestreetauctions.com/catalogue/a80048fff16f3c013b349e3143226c4b/f696df3e52c0cf46109d4cecaabb248f/the-winter-fine-sale-including-old-masters-furniture-jewe/",
       "photo": {
-        "image": "/images/pages/calendar/sales/26/photo/image.jpg",
+        "image": "/images/pages/calendar/sales/26/photo/cutout.webp",
         "alt": "Lot 320, a painting by Gian Maria Falconetto: the top result of The Winter Fine Sale",
         "onWhite": true
       },
@@ -481,7 +481,7 @@
       "longDescription": "Including Old Masters, Furniture, and The Primary Contents of Belgravia Residences.",
       "catalogueLink": "https://www.sloanestreetauctions.com/catalogue/9c94802b3f45975e1c795ec205ea8fab/f696df3e52c0cf46109d4cecaabb248f/the-september-fine-sale-including-old-masters-furniture-a/",
       "photo": {
-        "image": "/images/pages/calendar/sales/28/photo/image.jpg",
+        "image": "/images/pages/calendar/sales/28/photo/cutout.webp",
         "alt": "Lot 124, a portrait by Sir Henry Raeburn: the top result of The September Fine Sale",
         "onWhite": true
       },
@@ -495,7 +495,7 @@
       "longDescription": "Including Old Master Drawings, Paintings, Silver and Ceramics",
       "catalogueLink": "https://www.sloanestreetauctions.com/catalogue/fb5154d2b69812e923f6c4819aa0d975/f696df3e52c0cf46109d4cecaabb248f/the-important-summer-sale-including-old-master-drawings-p/",
       "photo": {
-        "image": "/images/pages/calendar/sales/29/photo/image.jpg",
+        "image": "/images/pages/calendar/sales/29/photo/cutout.webp",
         "alt": "Lot 105A, a mountain landscape by Nikolai Roerich: the top result of The Important Summer Sale",
         "onWhite": true
       },
@@ -509,7 +509,7 @@
       "longDescription": "Old Masters, Modern British, as well as Private Collections of Indian, Islamic, and Oriental Art and Antiquities.",
       "catalogueLink": "https://www.sloanestreetauctions.com/catalogue/d88ed3cceae0c297c976bb87970e9969/f696df3e52c0cf46109d4cecaabb248f/the-spring-fine-art-and-antiques-sale-old-masters-modern-b/",
       "photo": {
-        "image": "/images/pages/calendar/sales/30/photo/image.jpg",
+        "image": "/images/pages/calendar/sales/30/photo/cutout.webp",
         "alt": "Lot 129, a landscape by James Fairman: the top result of The Spring Fine Art and Antiques Sale",
         "onWhite": true
       },
@@ -523,7 +523,7 @@
       "longDescription": "Including Old Masters and Russian Avant-Garde",
       "catalogueLink": "https://www.sloanestreetauctions.com/catalogue/d57b12165a3628e58a7e6365f344c621/f696df3e52c0cf46109d4cecaabb248f/the-spring-fine-art-and-antiques-sale-1st-march-2023-i/",
       "photo": {
-        "image": "/images/pages/calendar/sales/31/photo/image.jpg",
+        "image": "/images/pages/calendar/sales/31/photo/cutout.webp",
         "alt": "Lot 55, a 16th-century portrait: the top result of The Spring Fine Art and Antiques Sale",
         "onWhite": true
       },

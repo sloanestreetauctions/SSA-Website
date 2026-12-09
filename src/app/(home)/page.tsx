@@ -180,11 +180,11 @@ export default async function HomePage() {
       {/* ===================================================== SALE HIGHLIGHTS */}
       <HighlightsReel page="home" />
 
-      {/* =============================================== PAST CATALOGUE COVERS */}
-      <CoversReel page="home" />
-
       {/* ======================================================= IN THE PRESS */}
       <PressStrip />
+
+      {/* ===================================== PAST CATALOGUE COVERS (navy band) */}
+      <CoversReel page="home" />
 
       {/* ======================================================= NAVY BAND */}
       {isShown(approach) && (
