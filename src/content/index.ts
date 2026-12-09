@@ -14,6 +14,7 @@ import type { Entry } from "@keystatic/core/reader";
 import type keystaticConfig from "../../keystatic.config";
 import aboutJson from "./pages/about.json";
 import barCafeJson from "./pages/bar-cafe.json";
+import newsJson from "./pages/news.json";
 import calendarJson from "./pages/auction-calendar.json";
 import highlightsJson from "./pages/sale-highlights.json";
 import coversJson from "./pages/catalogue-covers.json";
@@ -60,6 +61,7 @@ export const sellPage = read<"sell">(sellJson);
 export const howToBuyPage = read<"howToBuy">(howToBuyJson);
 export const aboutPage = read<"about">(aboutJson);
 export const barCafePage = read<"barCafe">(barCafeJson);
+export const newsPage = read<"news">(newsJson);
 export const teamPage = read<"team">(teamJson);
 export const contactPage = read<"contact">(contactJson);
 export const valuationPage = read<"valuation">(valuationJson);
@@ -125,7 +127,7 @@ export const easyLive = {
 
 /* ------------------------------------------------------------ page switches */
 
-const PAGE_SWITCH: [prefix: string, key: "sell" | "privateSales" | "jewellery" | "howToBuy" | "faq" | "about" | "team" | "barCafe" | "stories", exact?: boolean][] = [
+const PAGE_SWITCH: [prefix: string, key: "sell" | "privateSales" | "jewellery" | "howToBuy" | "faq" | "about" | "team" | "barCafe" | "news" | "stories", exact?: boolean][] = [
   ["/faqs", "faq"],
   ["/sell", "sell"],
   ["/private-sales", "privateSales"],
@@ -134,6 +136,7 @@ const PAGE_SWITCH: [prefix: string, key: "sell" | "privateSales" | "jewellery" |
   ["/how-to-buy", "howToBuy"],
   ["/about/team", "team"],
   ["/about/bar-cafe", "barCafe"],
+  ["/about/news", "news"],
   ["/about", "about", true],
   ["/stories", "stories"],
 ];
@@ -159,7 +162,9 @@ export function isPageOn(href: string): boolean {
         pages?.[key] !== false &&
         (key !== "faq" || (faqPage.questions ?? []).length > 0) &&
         // The Bar & Cafe page waits until there is something to show.
-        (key !== "barCafe" || (barCafePage.hours.days ?? []).length > 0 || (barCafePage.menu.sections ?? []).length > 0 || Boolean(barCafePage.menu.file))
+        (key !== "barCafe" || (barCafePage.hours.days ?? []).length > 0 || (barCafePage.menu.sections ?? []).length > 0 || Boolean(barCafePage.menu.file)) &&
+        // News waits until at least one article has been added.
+        (key !== "news" || (newsPage.articles ?? []).length > 0)
       );
   }
   return true;

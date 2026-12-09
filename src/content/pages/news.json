@@ -1,0 +1,66 @@
+{
+  "eyebrow": "In the press",
+  "title": "News",
+  "intro": "Sales, discoveries and stories from the saleroom, as reported in the press.",
+  "articles": [
+    {
+      "keyword": "Magritte",
+      "publication": "Antiques Trade Gazette",
+      "headline": "René Magritte owl sketch flies above estimate",
+      "date": "December 2026",
+      "link": "https://www.antiquestradegazette.com/news/2026/rene-magritte-owl-sketch-flies-above-estimate"
+    },
+    {
+      "keyword": "HMS Victory",
+      "publication": "Talker News",
+      "headline": "Margaret Thatcher’s model ship sells for over $150,000 at auction",
+      "date": "May 2026",
+      "link": "https://www.tpimediagroup.org/news/national/margaret-thatcher-s-model-ship-sells-over-150-00-at-auction/article_d4819935-3978-5fd2-af78-153a261cf853.html"
+    },
+    {
+      "keyword": "Jewellery",
+      "publication": "Tatler",
+      "headline": "Jewellery lovers rejoice: pieces from London’s notable collectors to go under the hammer",
+      "date": "February 2026",
+      "link": "https://www.tatler.com/article/jewellery-lovers-rejoice-pieces-from-londons-notable-collectors-to-go-under-the-hammer-as-part-of-an-unmissable-auction"
+    },
+    {
+      "keyword": "Prime Ministers",
+      "publication": "Antiques Trade Gazette",
+      "headline": "Ruskin Spear’s portrait of Margaret Thatcher bags attention as part of prime ministers picture line-up",
+      "date": "August 2025",
+      "link": "https://www.antiquestradegazette.com/print-edition/2025/august/2704/auction-reports/art-market-ruskin-spears-portrait-of-margaret-thatcher-bags-attention-as-part-of-prime-ministers-picture-line-up/"
+    },
+    {
+      "keyword": "Vũ Cao Đàm",
+      "publication": "Viet Nam News",
+      "headline": "Vietnamese artist’s painting sold at $60,000 in London auction",
+      "date": "May 2025",
+      "link": "https://vietnamnews.vn/life-style/1716980/vietnamese-artist-s-painting-sold-at-60-000-in-london-auction.html"
+    },
+    {
+      "keyword": "Thatcher",
+      "publication": "The Telegraph",
+      "headline": "Why auction houses can’t get enough of Margaret Thatcher",
+      "date": "February 2025",
+      "link": "https://www.telegraph.co.uk/art/artists/sloane-street-auctions-thatcher-art-sales/"
+    },
+    {
+      "keyword": "The Desk",
+      "publication": "Antique Collecting",
+      "headline": "Margaret Thatcher’s desk gets the vote",
+      "date": "December 2024",
+      "link": "https://antique-collecting.co.uk/2024/12/06/margaret-thatchers-desk-gets-the-vote"
+    },
+    {
+      "keyword": "Stubbs",
+      "publication": "Antique Collecting",
+      "headline": "George Stubbs spaniel is ‘best in show’",
+      "date": "November 2024",
+      "link": "https://antique-collecting.co.uk/2024/11/15/george-stubbs-spaniel-is-best-in-show/"
+    }
+  ],
+  "seo": {
+    "title": "News"
+  }
+}

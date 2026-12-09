@@ -172,7 +172,7 @@ export default config({
     brand: { name: "Sloane Street Auctions" },
     navigation: {
       "Sales and results": ["calendar", "covers", "highlights"],
-      "Pages (in menu order)": ["home", "auctions", "howToBuy", "faq", "sell", "privateSales", "jewellery", "appointments", "about", "team", "contact", "valuation", "barCafe", "stories", "notFound"],
+      "Pages (in menu order)": ["home", "auctions", "howToBuy", "faq", "sell", "privateSales", "jewellery", "appointments", "about", "team", "contact", "valuation", "barCafe", "news", "stories", "notFound"],
       "Contact details and menus": ["settings", "navigation", "mailingList", "instagram"],
       "Legal pages": ["terms", "privacy"],
     },
@@ -529,6 +529,7 @@ export default config({
             about: pageSwitch("About"),
             team: pageSwitch("Meet the Team"),
             barCafe: pageSwitch("Bar & Cafe (shown once opening hours or a menu are added)"),
+            news: pageSwitch("News (shown once at least one article is added)"),
             stories: pageSwitch("Stories & Insights"),
           },
           {
@@ -557,7 +558,7 @@ export default config({
           {
             label: "Main menu wording",
             description:
-              "The menu: Auctions (Upcoming, Past) · Buying (How to Buy, Conditions of Sale) · Selling (Sell With Us, Request a Valuation, Book a Jewellery Valuation) · Private Sales · About (About Us, Meet the Team) · Contact. The pages stay the same; only the wording changes. Pages switched off are left out of the menu automatically.",
+              "The menu: Auctions (Upcoming, Past) · Buying (How to Buy, Conditions of Sale) · Selling (Sell With Us, Request a Valuation, Book a Jewellery Valuation) · Private Sales · About (About Us, Meet the Team, Bar & Cafe, News) · Contact. The pages stay the same; only the wording changes. Pages switched off are left out of the menu automatically.",
           },
         ),
         footerColumns: fields.array(
@@ -929,6 +930,31 @@ export default config({
       daySheetEmail: line(
         "Next day's appointments are emailed to",
         "At 6pm every Tuesday, a printable PDF of Wednesday's appointments goes to this address (e.g. Stephen's email). Several addresses can be separated by commas. Leave empty to send none.",
+      ),
+    }),
+
+    /* ============================================================ NEWS (About) */
+    news: singlePage("News", "news", {
+      seo: seo({ title: "News" }),
+      eyebrow: line("Small heading", "e.g. In the press"),
+      title: requiredLine("Page heading"),
+      intro: fields.text({ label: "Introduction (optional)", multiline: true }),
+      articles: fields.array(
+        fields.object({
+          keyword: requiredLine(
+            "Word on the newspaper",
+            "One or two words, printed large on the little newspaper sketch, e.g. Thatcher, Magritte, Jewellery.",
+          ),
+          publication: requiredLine("Publication", "e.g. The Telegraph, Antiques Trade Gazette, Tatler."),
+          headline: requiredLine("Headline", "The article's headline, shown under the sketch."),
+          date: line("Date", "e.g. February 2025."),
+          link: fields.url({ label: "Link to the article", validation: { isRequired: true } }),
+        }),
+        {
+          label: "Articles",
+          description: "Newest first: the page shows them in this order. Each one is drawn as a small newspaper; clicking it opens the article.",
+          itemLabel: (p) => [p.fields.keyword.value, p.fields.publication.value].filter(Boolean).join(" · ") || "New article",
+        },
       ),
     }),
 
