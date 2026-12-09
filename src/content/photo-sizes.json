@@ -395,6 +395,10 @@
     "width": 671,
     "height": 846
   },
+  "/images/pages/home/departments/items/0/room/image.webp": {
+    "width": 1800,
+    "height": 1350
+  },
   "/images/pages/home/departments/items/1/picture/image.jpg": {
     "height": 1400,
     "width": 1189
@@ -406,6 +410,10 @@
   "/images/pages/home/departments/items/1/picture3/image.webp": {
     "width": 857,
     "height": 597
+  },
+  "/images/pages/home/departments/items/1/room/image.webp": {
+    "width": 1350,
+    "height": 1800
   },
   "/images/pages/home/departments/items/2/picture/image.jpg": {
     "height": 1400,
@@ -419,6 +427,10 @@
     "width": 311,
     "height": 854
   },
+  "/images/pages/home/departments/items/2/room/image.webp": {
+    "width": 1800,
+    "height": 1350
+  },
   "/images/pages/home/departments/items/3/picture/image.jpg": {
     "height": 1400,
     "width": 1125
@@ -430,6 +442,10 @@
   "/images/pages/home/departments/items/3/picture3/image.jpg": {
     "height": 753,
     "width": 900
+  },
+  "/images/pages/home/departments/items/3/room/image.webp": {
+    "width": 1350,
+    "height": 1800
   },
   "/images/pages/home/departments/items/4/picture/image.webp": {
     "width": 1224,
@@ -443,6 +459,10 @@
     "width": 848,
     "height": 695
   },
+  "/images/pages/home/departments/items/4/room/image.webp": {
+    "width": 1350,
+    "height": 1800
+  },
   "/images/pages/home/departments/items/5/picture/image.webp": {
     "width": 759,
     "height": 1274
@@ -454,6 +474,10 @@
   "/images/pages/home/departments/items/5/picture3/image.webp": {
     "width": 710,
     "height": 475
+  },
+  "/images/pages/home/departments/items/5/room/image.webp": {
+    "width": 1350,
+    "height": 1800
   },
   "/images/pages/home/features/2/picture/image.jpg": {
     "height": 1066,
@@ -494,6 +518,10 @@
   "/images/pages/home/spotlight/picture/image.webp": {
     "width": 2343,
     "height": 1076
+  },
+  "/images/pages/home/spotlight2/picture/image.webp": {
+    "width": 2400,
+    "height": 1586
   },
   "/images/pages/how-to-buy/hero/photo/image.PNG": {
     "width": 1216,
@@ -855,9 +883,9 @@
     "width": 1261,
     "height": 583
   },
-  "/images/pages/private-sales/hero/illustration/image.PNG": {
-    "width": 1672,
-    "height": 941
+  "/images/pages/private-sales/hero/illustration/image.png": {
+    "width": 2172,
+    "height": 724
   },
   "/images/pages/sell/fees/photo/cutout.webp": {
     "width": 1574,

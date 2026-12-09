@@ -209,14 +209,11 @@ export default async function HomePage() {
         </section>
       )}
 
-      {/* ================================================== SOLD RIBBON (moving) */}
-      <SoldRibbon />
-
-      {/* ====================================================== WHAT WE SELL */}
+      {/* ====================================================== WHAT WE SELL (in situ) */}
       <Departments />
 
       {/* ========================================== SPOTLIGHT (full-width painting) */}
-      <Spotlight />
+      <Spotlight s={home.spotlight} />
 
       {/* ===================================================== PRIVATE SALES */}
       <PrivateSalesPanel />
@@ -224,11 +221,17 @@ export default async function HomePage() {
       {/* ======================================================= FEATURED LOTS */}
       <FeaturedLots sales={upcoming} page="home" />
 
-      {/* ===================================================== SALE HIGHLIGHTS */}
+      {/* ===================================================== SALE HIGHLIGHTS (navy) */}
       <HighlightsReel page="home" />
+
+      {/* ================================================== GALLERY WALL (moving, stone) */}
+      <SoldRibbon />
 
       {/* ======================================================= IN THE PRESS */}
       <PressStrip />
+
+      {/* ========================================== SECOND SPOTLIGHT (full-width painting) */}
+      <Spotlight s={home.spotlight2} align="right" />
 
       {/* ===================================== PAST CATALOGUE COVERS (navy band) */}
       <CoversReel page="home" />
@@ -457,11 +460,19 @@ function PrivateSalesPanel() {
  * motion, and never for visitors who prefer reduced motion), with a navy
  * caption card. Edited under Homepage → Spotlight.
  */
-function Spotlight() {
-  const s = home.spotlight;
+function Spotlight({
+  s,
+  align = "left",
+}: {
+  s: typeof home.spotlight;
+  align?: "left" | "right";
+}) {
   if (!s || !isShown(s) || !s.picture?.image) return null;
   return (
-    <section aria-label={[s.maker, s.title].filter(Boolean).join(", ") || "Spotlight"} className="relative isolate overflow-clip bg-navy-deep">
+    <section
+      aria-label={[s.maker, s.title].filter(Boolean).join(", ") || "Spotlight"}
+      className="relative isolate overflow-clip bg-navy-deep"
+    >
       <div className="relative h-[min(78vh,46rem)] min-h-[26rem] w-full">
         <Image
           src={versioned(s.picture.image)}
@@ -472,17 +483,36 @@ function Spotlight() {
           className="spotlight-picture object-cover"
         />
         {/* a soft darkening toward the corner where the caption sits, so it always reads */}
-        <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(to_top_right,rgba(5,19,39,.55)_0%,rgba(5,19,39,.15)_38%,transparent_60%)]" />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-[linear-gradient(to_top_right,rgba(5,19,39,.55)_0%,rgba(5,19,39,.15)_38%,transparent_60%)]"
+        />
       </div>
       <div className="absolute inset-x-0 bottom-0">
-        <div className="shell pb-8 md:pb-12">
+        <div
+          className={`shell flex pb-8 md:pb-12 ${align === "right" ? "justify-end" : ""}`}
+        >
           <div className="theme-dark w-fit max-w-[30rem] bg-navy-deep/95 px-7 py-6 text-ivory shadow-[0_20px_40px_-20px_rgba(0,0,0,.6)] md:px-9 md:py-8">
-            {s.eyebrow && <p className="font-sans text-[0.75rem] font-[600] tracking-[0.22em] text-gold-pale uppercase">{s.eyebrow}</p>}
-            {s.maker && <p className="mt-4 font-sans text-[0.8125rem] tracking-[0.14em] text-ivory/70 uppercase">{s.maker}</p>}
-            {s.title && (
-              <h2 className="mt-1.5 font-serif text-[1.75rem] leading-[1.15] font-[380] [font-variation-settings:'opsz'_48] md:text-[2.25rem]">{s.title}</h2>
+            {s.eyebrow && (
+              <p className="font-sans text-[0.75rem] font-[600] tracking-[0.22em] text-gold-pale uppercase">
+                {s.eyebrow}
+              </p>
             )}
-            {s.price && <p className="mt-3 font-serif text-[1.375rem] text-tan [font-variation-settings:'opsz'_36]">{s.price}</p>}
+            {s.maker && (
+              <p className="mt-4 font-sans text-[0.8125rem] tracking-[0.14em] text-ivory/70 uppercase">
+                {s.maker}
+              </p>
+            )}
+            {s.title && (
+              <h2 className="mt-1.5 font-serif text-[1.75rem] leading-[1.15] font-[380] [font-variation-settings:'opsz'_48] md:text-[2.25rem]">
+                {s.title}
+              </h2>
+            )}
+            {s.price && (
+              <p className="mt-3 font-serif text-[1.375rem] text-tan [font-variation-settings:'opsz'_36]">
+                {s.price}
+              </p>
+            )}
             {s.link && s.linkLabel && (
               <SmartLink
                 href={s.link}
@@ -617,6 +647,104 @@ function ProofBand() {
  * recent result, so a visitor sees the range at a glance (Homepage → What we sell).
  * Pictures sit on a soft stone ground, as if hung in the saleroom.
  */
+type DepartmentItem = NonNullable<
+  NonNullable<typeof home.departments>["items"]
+>[number];
+
+/**
+ * What we sell, in place: each department shown by one lot photographed where
+ * it lives (hanging in the saleroom, worn, on view), in a mosaic of mixed sizes,
+ * finished with a navy tile inviting a valuation.
+ */
+function RoomMosaic({
+  items,
+  link,
+  buttonLabel,
+}: {
+  items: DepartmentItem[];
+  link: string;
+  buttonLabel?: string | null;
+}) {
+  // rows: wide + tall; three uprights; wide + the valuation tile
+  const layout = [
+    { i: 0, cls: "md:col-span-4 md:h-[34rem]" },
+    { i: 1, cls: "md:col-span-2 md:h-[34rem]" },
+    { i: 3, cls: "md:col-span-2 md:h-[30rem]" },
+    { i: 4, cls: "md:col-span-2 md:h-[30rem]" },
+    { i: 5, cls: "md:col-span-2 md:h-[30rem]" },
+    { i: 2, cls: "md:col-span-4 md:h-[26rem]" },
+  ];
+  return (
+    <ul className="mt-10 grid gap-4 md:mt-12 md:grid-cols-6 md:gap-5">
+      {layout.map(({ i, cls }) => {
+        const it = items[i];
+        if (!it?.room?.image) return null;
+        return (
+          <li key={i} className={`h-[24rem] ${cls}`}>
+            <Link
+              href={link}
+              className="group relative block h-full overflow-hidden bg-navy-deep"
+              aria-label={`${it.name}: request a valuation`}
+            >
+              <Image
+                src={versioned(it.room.image)}
+                alt={it.room.alt ?? ""}
+                fill
+                sizes={
+                  cls.includes("col-span-4")
+                    ? "(min-width: 768px) 66vw, 100vw"
+                    : "(min-width: 768px) 33vw, 100vw"
+                }
+                className="object-cover transition-transform duration-[1200ms] ease-(--ease-gallery) group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+              />
+              <span
+                aria-hidden="true"
+                className="absolute inset-0 bg-[linear-gradient(to_top,rgba(5,19,39,.82)_0%,rgba(5,19,39,.35)_32%,transparent_58%)]"
+              />
+              <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6 text-ivory md:p-7">
+                <span>
+                  <span className="block font-serif text-[1.5rem] leading-tight [font-variation-settings:'opsz'_36] md:text-[1.75rem]">
+                    {it.name}
+                  </span>
+                  {it.roomLabel && (
+                    <span className="mt-1.5 block font-sans text-[0.75rem] tracking-[0.12em] text-gold-pale uppercase">
+                      {it.roomLabel}
+                    </span>
+                  )}
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="mb-1 shrink-0 transition-transform duration-300 group-hover:translate-x-1"
+                >
+                  <Arrow />
+                </span>
+              </span>
+            </Link>
+          </li>
+        );
+      })}
+      <li className="h-[18rem] md:col-span-2 md:h-[26rem]">
+        <Link
+          href={link}
+          className="theme-dark group flex h-full flex-col justify-between bg-navy-deep p-7 text-ivory hover:bg-navy-soft md:p-9"
+        >
+          <span className="font-sans text-[0.75rem] font-[600] tracking-[0.22em] text-gold-pale uppercase">
+            Selling?
+          </span>
+          <span>
+            <span className="block font-serif text-[2rem] leading-[1.1] font-[360] [font-variation-settings:'opsz'_60] md:text-[2.375rem]">
+              Have something like these?
+            </span>
+            <span className="mt-6 inline-flex items-center gap-3 border-b border-ivory/40 pb-1 font-serif text-[1.1875rem] group-hover:border-ivory">
+              {buttonLabel || "Request a valuation"} <Arrow />
+            </span>
+          </span>
+        </Link>
+      </li>
+    </ul>
+  );
+}
+
 function Departments() {
   const d = home.departments;
   const items = (d?.items ?? []).filter((it) => it.picture?.image);
@@ -648,51 +776,61 @@ function Departments() {
           )}
         </div>
       </div>
-      <ul className="mt-10 grid gap-x-5 gap-y-10 sm:grid-cols-2 md:mt-12 md:grid-cols-3 md:gap-x-8 md:gap-y-12">
-        {items.map((it, i) => (
-          <li key={i}>
-            <Link
-              href={d.buttonLink || "/valuation"}
-              className="group block"
-              aria-label={`${it.name}: request a valuation`}
-            >
-              <Collage
-                pictures={[
-                  { photo: it.picture, label: it.label },
-                  { photo: it.picture2, label: it.label2 },
-                  { photo: it.picture3, label: it.label3 },
-                ]}
-              />
-              <div className="mt-4 flex items-baseline justify-between gap-4">
-                <h3 className="font-serif text-[1.25rem] leading-snug transition-colors [font-variation-settings:'opsz'_36] group-hover:text-navy md:text-[1.5rem]">
-                  {it.name}
-                </h3>
-                <span
-                  aria-hidden="true"
-                  className="shrink-0 text-ink-soft transition-[translate,color] duration-300 group-hover:translate-x-1 group-hover:text-navy"
-                >
-                  <Arrow />
-                </span>
-              </div>
-              {it.caption && (
-                <p className="mt-1 font-sans text-[0.75rem] tracking-[0.14em] text-ink-soft uppercase">
-                  {it.caption}
-                </p>
-              )}
-            </Link>
-          </li>
-        ))}
-      </ul>
-      {d.buttonLabel && d.buttonLink && (
-        <div className="mt-12 flex justify-center">
-          <SmartLink
-            href={d.buttonLink}
-            className="group inline-flex min-h-14 items-center gap-4 bg-navy-deep px-9 font-serif text-[1.125rem] text-ivory transition-colors [font-variation-settings:'opsz'_18] hover:bg-navy-soft"
-          >
-            {d.buttonLabel} <Arrow />
-          </SmartLink>
-        </div>
+      {items.every((it) => it.room?.image) && items.length === 6 ? (
+        <RoomMosaic
+          items={items}
+          link={d.buttonLink || "/valuation"}
+          buttonLabel={d.buttonLabel}
+        />
+      ) : (
+        <ul className="mt-10 grid gap-x-5 gap-y-10 sm:grid-cols-2 md:mt-12 md:grid-cols-3 md:gap-x-8 md:gap-y-12">
+          {items.map((it, i) => (
+            <li key={i}>
+              <Link
+                href={d.buttonLink || "/valuation"}
+                className="group block"
+                aria-label={`${it.name}: request a valuation`}
+              >
+                <Collage
+                  pictures={[
+                    { photo: it.picture, label: it.label },
+                    { photo: it.picture2, label: it.label2 },
+                    { photo: it.picture3, label: it.label3 },
+                  ]}
+                />
+                <div className="mt-4 flex items-baseline justify-between gap-4">
+                  <h3 className="font-serif text-[1.25rem] leading-snug transition-colors [font-variation-settings:'opsz'_36] group-hover:text-navy md:text-[1.5rem]">
+                    {it.name}
+                  </h3>
+                  <span
+                    aria-hidden="true"
+                    className="shrink-0 text-ink-soft transition-[translate,color] duration-300 group-hover:translate-x-1 group-hover:text-navy"
+                  >
+                    <Arrow />
+                  </span>
+                </div>
+                {it.caption && (
+                  <p className="mt-1 font-sans text-[0.75rem] tracking-[0.14em] text-ink-soft uppercase">
+                    {it.caption}
+                  </p>
+                )}
+              </Link>
+            </li>
+          ))}
+        </ul>
       )}
+      {d.buttonLabel &&
+        d.buttonLink &&
+        !(items.every((it) => it.room?.image) && items.length === 6) && (
+          <div className="mt-12 flex justify-center">
+            <SmartLink
+              href={d.buttonLink}
+              className="group inline-flex min-h-14 items-center gap-4 bg-navy-deep px-9 font-serif text-[1.125rem] text-ivory transition-colors [font-variation-settings:'opsz'_18] hover:bg-navy-soft"
+            >
+              {d.buttonLabel} <Arrow />
+            </SmartLink>
+          </div>
+        )}
     </section>
   );
 }

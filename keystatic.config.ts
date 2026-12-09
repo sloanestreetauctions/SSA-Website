@@ -381,6 +381,11 @@ export default config({
           sale: line("Sale", "e.g. The Summer Fine Art Auction"),
           date: line("Date of the sale", "e.g. 2024-06-12"),
           link: line("Link to the lot on Easy Live"),
+          inSitu: fields.checkbox({
+            label: "Photographed in a room (in situ)",
+            description: "Tick for photos showing the lot in a setting (on a wall, on a carpet, being worn). They are kept out of the gallery wall on the homepage, which shows lots on their own.",
+            defaultValue: false,
+          }),
           darkBackdrop: fields.checkbox({
             label: "Photographed on a black background",
             description: "Tick for photos on black (e.g. bronzes). They are left out of the moving row on the homepage, where they would look like black boxes.",
@@ -729,6 +734,12 @@ export default config({
               label2: line("Second picture: lot and price"),
               picture3: objectPhoto("home", "Third picture (optional)", "Shown smaller beside the main picture."),
               label3: line("Third picture: lot and price"),
+              room: photo(
+                "home",
+                "In-situ photograph",
+                "A lot photographed in place: hanging in the saleroom, worn, or on view in a room. When every department has one, What we sell is shown as a mosaic of these instead of the small pictures.",
+              ),
+              roomLabel: line("In-situ photograph: lot and price", "e.g. Ivon Hitchens · £30,000"),
             }),
             { label: "Departments", description: "Best with six. Shown as a grid of pictures.", itemLabel: (p) => p.fields.name.value || "New department" },
           ),
@@ -738,6 +749,19 @@ export default config({
         "Spotlight (full-width painting, after What we sell)",
         {
           eyebrow: line("Small heading", "e.g. From the archive"),
+          maker: line("Artist or maker", "e.g. Sir Alfred Munnings"),
+          title: line("Title of the work"),
+          price: line("Result", "e.g. Sold for £60,000"),
+          linkLabel: line("Link", "e.g. Explore past auctions"),
+          link: line("Where the link goes", "e.g. /auctions/past"),
+          picture: photo("home", "Picture", "A wide detail of a painting, at least 2400 pixels across, cropped to the canvas (no frame). It fills the full width of the page and is trimmed a little top and bottom."),
+        },
+        "One great painting across the whole width of the page, easing gently into focus as visitors scroll past.",
+      ),
+      spotlight2: section(
+        "Second spotlight (full-width painting, after In the press)",
+        {
+          eyebrow: line("Small heading", "e.g. A record result"),
           maker: line("Artist or maker", "e.g. Sir Alfred Munnings"),
           title: line("Title of the work"),
           price: line("Result", "e.g. Sold for £60,000"),

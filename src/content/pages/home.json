@@ -139,7 +139,12 @@
           "alt": "A portrait of a gentleman in armour by Nicolaes Maes",
           "onWhite": true
         },
-        "label3": "Nicolaes Maes · £16,000"
+        "label3": "Nicolaes Maes · £16,000",
+        "room": {
+          "image": "/images/pages/home/departments/items/0/room/image.webp",
+          "alt": "Philosophers measuring a planispheric projection, hanging in the saleroom"
+        },
+        "roomLabel": "Attributed to Jan van den Hoecke or Sir Peter Paul Rubens · £130,000"
       },
       {
         "name": "British & Sporting Art",
@@ -161,7 +166,12 @@
           "alt": "A Hunt in Full Cry by James Seymour",
           "onWhite": true
         },
-        "label3": "James Seymour · £30,000"
+        "label3": "James Seymour · £30,000",
+        "room": {
+          "image": "/images/pages/home/departments/items/1/room/image.webp",
+          "alt": "Ferneley's Sambo and Pilot on the saleroom wall among other sporting pictures"
+        },
+        "roomLabel": "John Ferneley Senior · £26,000"
       },
       {
         "name": "Modern & Contemporary Art",
@@ -183,7 +193,12 @@
           "alt": "Zelah, a bronze sculpture by Denis Mitchell",
           "onWhite": true
         },
-        "label3": "Denis Mitchell · £20,000"
+        "label3": "Denis Mitchell · £20,000",
+        "room": {
+          "image": "/images/pages/home/departments/items/2/room/image.webp",
+          "alt": "Ivon Hitchens' The Game Keeper's Cottage No. 3 hanging in the saleroom"
+        },
+        "roomLabel": "Ivon Hitchens · £30,000"
       },
       {
         "name": "Modern Indian, Asian & Middle Eastern Art",
@@ -205,7 +220,12 @@
           "alt": "A lady seated in a garden with horses by Vu Cao Dam",
           "onWhite": false
         },
-        "label3": "Vu Cao Dam · £19,000"
+        "label3": "Vu Cao Dam · £19,000",
+        "room": {
+          "image": "/images/pages/home/departments/items/3/room/image.webp",
+          "alt": "Francis Newton Souza's Whitechapel on view in the saleroom"
+        },
+        "roomLabel": "Francis Newton Souza · £22,000"
       },
       {
         "name": "Jewellery, Watches & Handbags",
@@ -227,7 +247,12 @@
           "alt": "An Hermès Micro Kelly bag in tan leather",
           "onWhite": true
         },
-        "label3": "Hermès Micro Kelly · £11,500"
+        "label3": "Hermès Micro Kelly · £11,500",
+        "room": {
+          "image": "/images/pages/home/departments/items/4/room/image.webp",
+          "alt": "The Piaget coral and gold bracelet watch worn on a wrist"
+        },
+        "roomLabel": "Piaget coral bracelet watch · £85,000"
       },
       {
         "name": "Works of Art & Antiques",
@@ -249,7 +274,12 @@
           "alt": "A carved hardstone hippopotamus by Carl Fabergé",
           "onWhite": true
         },
-        "label3": "Fabergé hippopotamus · £13,000"
+        "label3": "Fabergé hippopotamus · £13,000",
+        "room": {
+          "image": "/images/pages/home/departments/items/5/room/image.webp",
+          "alt": "The Imperial Qianlong bronze and gilt vase on view in the saleroom"
+        },
+        "roomLabel": "Imperial Qianlong bronze and gilt vase · £125,000"
       }
     ]
   },
@@ -264,6 +294,19 @@
     "picture": {
       "image": "/images/pages/home/spotlight/picture/image.webp",
       "alt": "Detail of Sir Alfred Munnings, Cheltenham Paddock, with Cleeve Hill: jockeys and horses in the paddock under a wide sky"
+    }
+  },
+  "spotlight2": {
+    "show": true,
+    "eyebrow": "A record result",
+    "maker": "Gian Maria Falconetto",
+    "title": "A mythological or historical scene",
+    "price": "Sold for £170,000",
+    "linkLabel": "See our past auctions",
+    "link": "/auctions/past",
+    "picture": {
+      "image": "/images/pages/home/spotlight2/picture/image.webp",
+      "alt": "Detail of Gian Maria Falconetto's mythological scene: a white horse with a red saddle, figures in Renaissance dress and a ruined arch in a wide landscape"
     }
   },
   "privateSales": {

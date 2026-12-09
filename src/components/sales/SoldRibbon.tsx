@@ -103,7 +103,7 @@ function Lot({ p }: { p: Placed }) {
 }
 
 export function SoldRibbon({ count = 30, start = 60, title = "Sold at Sloane Street" }: { count?: number; start?: number; title?: string }) {
-  const lots = pickLots(count + 8, start).filter((l) => !l.dark).slice(0, count);
+  const lots = pickLots(count + 8, start).filter((l) => !l.dark && !l.inSitu).slice(0, count);
   if (lots.length < 6) return null;
   const cols = hang(lots);
 
