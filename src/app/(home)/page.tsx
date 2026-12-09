@@ -303,45 +303,48 @@ function FeatureHero({ hero, nextSale }: { hero: Hero; nextSale?: Sale }) {
 }
 
 /**
- * NUMBERS BAND — a navy band straight after the opening: four headline figures
- * and the notable collections the house has been entrusted with
- * (Homepage → Numbers band).
+ * LAST SALE BAND — a navy band straight after the opening: the last sale's
+ * total and its top lots, with a link to the highlights (Homepage → Last sale band).
  */
 function ProofBand() {
   const p = home.proof;
-  if (!p || !isShown(p) || (p.figures ?? []).length === 0) return null;
-  const collections = (p.collections ?? []).filter(Boolean);
+  if (!p || !isShown(p) || !p.total) return null;
+  const lots = p.lots ?? [];
   return (
-    <section aria-label="Sloane Street Auctions in numbers" className="theme-dark bg-navy-deep text-ivory">
-      <div className="shell py-14 md:py-16">
-        {p.eyebrow && <p className="font-sans text-[0.75rem] font-[600] tracking-[0.22em] text-gold-pale uppercase">{p.eyebrow}</p>}
-        <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4 md:gap-x-0">
-          {p.figures.map((f, i) => (
-            <div key={i} className={`flex flex-col-reverse justify-end ${i % 2 === 1 ? "border-l border-ivory/15 pl-6" : ""} md:border-l md:border-ivory/15 md:px-8 ${i === 0 ? "md:border-l-0 md:pl-0" : ""}`}>
-              <dt className="mt-3 max-w-[16rem] font-serif text-[1.0625rem] leading-snug text-ivory/75 [font-variation-settings:'opsz'_18]">{f.label}</dt>
-              <dd className="font-serif text-[2.5rem] leading-none font-[300] tracking-[-0.01em] text-tan tabular-nums [font-variation-settings:'opsz'_72] md:text-[3rem] xl:text-[3.5rem]">
-                {f.figure}
-              </dd>
-            </div>
-          ))}
-        </dl>
-        {collections.length > 0 && (
-          <div className="mt-12 flex flex-col gap-3 border-t border-ivory/15 pt-8 md:flex-row md:items-baseline md:gap-8">
-            {p.collectionsLabel && (
-              <p className="shrink-0 font-sans text-[0.75rem] font-[600] tracking-[0.22em] text-gold-pale uppercase">{p.collectionsLabel}</p>
-            )}
-            <ul className="flex flex-col gap-y-1 font-serif text-[1.125rem] text-ivory/85 italic md:flex-row md:flex-wrap md:gap-x-3 [font-variation-settings:'opsz'_18] md:text-[1.1875rem]">
-              {collections.map((c, i) => (
-                <li key={i} className="flex items-baseline gap-3">
-                  {i > 0 && (
-                    <span aria-hidden="true" className="hidden text-gold not-italic md:inline">
-                      ·
-                    </span>
-                  )}
-                  {c}
+    <section aria-labelledby="last-sale-title" className="theme-dark bg-navy-deep text-ivory">
+      <div className="shell grid gap-12 py-14 md:grid-cols-12 md:items-center md:gap-x-10 md:py-16">
+        <div className="md:col-span-5">
+          {p.eyebrow && <p className="font-sans text-[0.75rem] font-[600] tracking-[0.22em] text-gold-pale uppercase">{p.eyebrow}</p>}
+          {p.saleName && (
+            <h2 id="last-sale-title" className="mt-4 font-serif text-[1.75rem] leading-tight font-[380] [font-variation-settings:'opsz'_48] md:text-[2rem]">
+              {p.saleName}
+            </h2>
+          )}
+          {p.saleDate && <p className="mt-1 font-serif text-[1.0625rem] text-ivory/65 [font-variation-settings:'opsz'_18]">{p.saleDate}</p>}
+          <p className="mt-8 font-serif text-[3.75rem] leading-none font-[300] tracking-[-0.02em] text-tan [font-variation-settings:'opsz'_72] md:text-[4.5rem] xl:text-[5.25rem]">
+            {p.total}
+          </p>
+          {p.totalLabel && <p className="mt-3 font-serif text-[1.125rem] text-ivory/75 italic [font-variation-settings:'opsz'_18]">{p.totalLabel}</p>}
+        </div>
+        {lots.length > 0 && (
+          <div className="md:col-span-6 md:col-start-7">
+            {p.lotsLabel && <p className="font-sans text-[0.75rem] font-[600] tracking-[0.22em] text-gold-pale uppercase">{p.lotsLabel}</p>}
+            <ol className="mt-4 border-t border-ivory/15">
+              {lots.map((l, i) => (
+                <li key={i} className="flex items-baseline justify-between gap-6 border-b border-ivory/15 py-4">
+                  <span className="font-serif text-[1.125rem] leading-snug text-ivory/90 [font-variation-settings:'opsz'_18] md:text-[1.25rem]">{l.name}</span>
+                  <span className="shrink-0 font-serif text-[1.25rem] text-tan tabular-nums [font-variation-settings:'opsz'_36] md:text-[1.375rem]">{l.price}</span>
                 </li>
               ))}
-            </ul>
+            </ol>
+            {p.linkLabel && p.link && (
+              <SmartLink
+                href={p.link}
+                className="group mt-7 inline-flex min-h-11 items-center gap-3 border-b border-ivory/40 font-serif text-[1.1875rem] text-ivory [font-variation-settings:'opsz'_18] hover:border-ivory"
+              >
+                {p.linkLabel} <Arrow />
+              </SmartLink>
+            )}
           </div>
         )}
       </div>
@@ -373,14 +376,10 @@ function Departments() {
           {d.text && <p className="font-serif text-[1.1875rem] leading-[1.5] text-ink-soft [font-variation-settings:'opsz'_18]">{d.text}</p>}
         </div>
       </div>
-      <ul className="mt-10 grid grid-cols-2 gap-x-5 gap-y-10 md:mt-12 md:grid-cols-3 md:gap-x-8 md:gap-y-12">
+      <ul className="mt-10 grid gap-x-5 gap-y-10 sm:grid-cols-2 md:mt-12 md:grid-cols-3 md:gap-x-8 md:gap-y-12">
         {items.map((it, i) => (
           <li key={i} className="group">
-            <div className="overflow-hidden">
-              <div className="bg-stone/55 transition-transform duration-[900ms] ease-(--ease-gallery) group-hover:scale-[1.03] motion-reduce:transition-none">
-                <ObjectPhoto photo={it.picture} sizes="(min-width: 768px) 30vw, 50vw" frameClassName="aspect-[5/4]" insetWhenWhole />
-              </div>
-            </div>
+            <Collage main={it.picture} others={[it.picture2, it.picture3]} />
             <h3 className="mt-4 font-serif text-[1.25rem] leading-snug [font-variation-settings:'opsz'_36] md:text-[1.5rem]">{it.name}</h3>
             {it.caption && <p className="mt-1 font-sans text-[0.75rem] tracking-[0.14em] text-ink-soft uppercase">{it.caption}</p>}
           </li>
@@ -397,6 +396,41 @@ function Departments() {
         </div>
       )}
     </section>
+  );
+}
+
+/**
+ * A department's pictures: the main lot large on the left and up to two more
+ * stacked beside it, each on the soft stone ground. They drift apart very
+ * slightly when pointed at.
+ */
+function Collage({ main, others }: { main: Parameters<typeof ObjectPhoto>[0]["photo"]; others: Parameters<typeof ObjectPhoto>[0]["photo"][] }) {
+  const rest = others.filter((o) => o?.image);
+  const cell = "relative overflow-hidden bg-stone/55";
+  const inner = "h-full w-full transition-transform duration-[900ms] ease-(--ease-gallery) motion-reduce:transition-none";
+  if (rest.length === 0)
+    return (
+      <div className={`${cell} aspect-[4/3]`}>
+        <div className={`${inner} group-hover:scale-[1.03]`}>
+          <ObjectPhoto photo={main} sizes="(min-width: 768px) 30vw, 50vw" frameClassName="h-full w-full" insetWhenWhole />
+        </div>
+      </div>
+    );
+  return (
+    <div className="grid aspect-[4/3] grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] grid-rows-2 gap-1.5">
+      <div className={`${cell} ${rest.length > 1 ? "row-span-2" : "row-span-2"}`}>
+        <div className={`${inner} group-hover:scale-[1.04]`}>
+          <ObjectPhoto photo={main} sizes="(min-width: 768px) 20vw, 32vw" frameClassName="h-full w-full" insetWhenWhole />
+        </div>
+      </div>
+      {rest.map((o, i) => (
+        <div key={i} className={`${cell} ${rest.length === 1 ? "row-span-2" : ""}`}>
+          <div className={`${inner} ${i === 0 ? "group-hover:scale-[1.06]" : "group-hover:scale-[1.06]"}`}>
+            <ObjectPhoto photo={o} sizes="(min-width: 768px) 12vw, 20vw" frameClassName="h-full w-full" insetWhenWhole />
+          </div>
+        </div>
+      ))}
+    </div>
   );
 }
 

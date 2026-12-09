@@ -83,32 +83,32 @@
   },
   "proof": {
     "show": true,
-    "eyebrow": "Since 2022",
-    "figures": [
+    "eyebrow": "Our last sale",
+    "saleName": "The Christmas Auction",
+    "saleDate": "Thursday 3 December 2026",
+    "total": "£1.88 million",
+    "totalLabel": "including buyer’s premium",
+    "lotsLabel": "Top lots, hammer prices",
+    "lots": [
       {
-        "figure": "35",
-        "label": "auctions held in our Chelsea saleroom"
+        "name": "René Magritte, Le Somnambule",
+        "price": "£170,000"
       },
       {
-        "figure": "824",
-        "label": "lots offered in the Christmas Auction alone"
+        "name": "Ragheb Ayad, Marriage Procession",
+        "price": "£72,000"
       },
       {
-        "figure": "£170,000",
-        "label": "for Magritte’s Le Somnambule, December’s top lot"
+        "name": "Van Cleef & Arpels, ram’s head bangle and ring",
+        "price": "£40,000"
       },
       {
-        "figure": "£60,000",
-        "label": "for Margaret Thatcher’s desk, estimated at £1,000–2,000"
+        "name": "Pablo Picasso, Faunes et chèvre",
+        "price": "£38,000"
       }
     ],
-    "collectionsLabel": "Entrusted with",
-    "collections": [
-      "The family of Baroness Thatcher",
-      "Dr Mohamed Said Farsi, Father of Modern Jeddah",
-      "Twenty-five portraits of British prime ministers",
-      "The jewels of an Irish peer’s family"
-    ]
+    "linkLabel": "See the highlights",
+    "link": "/auctions#highlights"
   },
   "upcoming": {
     "show": true,
@@ -126,54 +126,114 @@
     "items": [
       {
         "name": "Old Master Paintings",
-        "caption": "Attrib. Domenico Zampieri · £32,000",
+        "caption": "Van Somer · Cornelius Johnson · Zampieri",
         "picture": {
           "image": "/images/pages/home/departments/0/picture/image.jpg",
-          "alt": "Courtly figures in a capriccio landscape, attributed to Domenico Zampieri",
-          "onWhite": false
+          "alt": "Portrait of a gentleman in a ruff, attributed to Paul van Somer",
+          "onWhite": true
+        },
+        "picture2": {
+          "image": "/images/pages/home/departments/0/picture2/image.jpg",
+          "alt": "Portrait of a gentleman by Cornelius Johnson",
+          "onWhite": true
+        },
+        "picture3": {
+          "image": "/images/pages/home/departments/0/picture3/image.jpg",
+          "alt": "Courtly figures in a landscape, attributed to Domenico Zampieri",
+          "onWhite": true
         }
       },
       {
-        "name": "British & Sporting Art",
-        "caption": "John Ferneley Senior · £32,000",
+        "name": "Modern Art & Sculpture",
+        "caption": "Dalí · César · Picasso",
         "picture": {
           "image": "/images/pages/home/departments/1/picture/image.jpg",
-          "alt": "The Finish of Run with the Quorn Hunt by John Ferneley Senior",
-          "onWhite": false
-        }
-      },
-      {
-        "name": "Impressionist & Modern Art",
-        "caption": "Pablo Picasso · £38,000",
-        "picture": {
-          "image": "/images/pages/home/departments/2/picture/image.jpg",
-          "alt": "Faunes et chèvre, a 1959 colour linocut by Pablo Picasso",
-          "onWhite": false
-        }
-      },
-      {
-        "name": "Modern Middle Eastern Art",
-        "caption": "Ragheb Ayad · £72,000",
-        "picture": {
-          "image": "/images/pages/home/departments/3/picture/image.jpg",
-          "alt": "Marriage Procession, an oil on panel by Ragheb Ayad",
-          "onWhite": false
+          "alt": "A bronze sculpture by Salvador Dalí",
+          "onWhite": true
+        },
+        "picture2": {
+          "image": "/images/pages/home/departments/1/picture2/image.jpg",
+          "alt": "A bronze sculpture by César Baldaccini",
+          "onWhite": true
+        },
+        "picture3": {
+          "image": "/images/pages/home/departments/1/picture3/image.jpg",
+          "alt": "Faunes et chèvre, a colour linocut by Pablo Picasso",
+          "onWhite": true
         }
       },
       {
         "name": "Jewellery & Watches",
-        "caption": "Piaget coral bracelet watch · £85,000",
+        "caption": "Colombian emerald · Asprey · Patek Philippe",
+        "picture": {
+          "image": "/images/pages/home/departments/2/picture/image.jpg",
+          "alt": "An Art Deco Colombian emerald and diamond ring",
+          "onWhite": true
+        },
+        "picture2": {
+          "image": "/images/pages/home/departments/2/picture2/image.jpg",
+          "alt": "An Asprey gold, emerald and diamond panther bangle",
+          "onWhite": true
+        },
+        "picture3": {
+          "image": "/images/pages/home/departments/2/picture3/image.jpg",
+          "alt": "A Patek Philippe 18ct gold watch designed by Gilbert Albert",
+          "onWhite": true
+        }
+      },
+      {
+        "name": "Modern Middle Eastern Art",
+        "caption": "Ragheb Ayad · Fahrelnissa Zeid · Seif Wanly",
+        "picture": {
+          "image": "/images/pages/home/departments/3/picture/image.jpg",
+          "alt": "Marriage Procession by Ragheb Ayad",
+          "onWhite": true
+        },
+        "picture2": {
+          "image": "/images/pages/home/departments/3/picture2/image.jpg",
+          "alt": "A harbour scene by Fahrelnissa Zeid",
+          "onWhite": true
+        },
+        "picture3": {
+          "image": "/images/pages/home/departments/3/picture3/image.jpg",
+          "alt": "Self portrait by Seif Wanly",
+          "onWhite": true
+        }
+      },
+      {
+        "name": "British & Sporting Art",
+        "caption": "Ferneley · Ken Howard · Paul Maze",
         "picture": {
           "image": "/images/pages/home/departments/4/picture/image.jpg",
-          "alt": "A Piaget coral and gold bracelet wristwatch",
+          "alt": "The Finish of Run with the Quorn Hunt by John Ferneley Senior",
+          "onWhite": false
+        },
+        "picture2": {
+          "image": "/images/pages/home/departments/4/picture2/image.jpg",
+          "alt": "Admiralty Arch by Ken Howard",
+          "onWhite": true
+        },
+        "picture3": {
+          "image": "/images/pages/home/departments/4/picture3/image.jpg",
+          "alt": "A racecourse scene by Paul Maze",
           "onWhite": true
         }
       },
       {
         "name": "Islamic & Indian Art",
-        "caption": "Mughal crutch dagger · £25,000",
+        "caption": "Company School · F. & C. Osler · Mughal",
         "picture": {
           "image": "/images/pages/home/departments/5/picture/image.jpg",
+          "alt": "Four Company School botanical studies",
+          "onWhite": true
+        },
+        "picture2": {
+          "image": "/images/pages/home/departments/5/picture2/image.jpg",
+          "alt": "A pair of F. & C. Osler glass candelabra",
+          "onWhite": true
+        },
+        "picture3": {
+          "image": "/images/pages/home/departments/5/picture3/image.jpg",
           "alt": "A Mughal gold-damascened steel crutch dagger",
           "onWhite": true
         }

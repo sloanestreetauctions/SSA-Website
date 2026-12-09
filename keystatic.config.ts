@@ -659,24 +659,22 @@ export default config({
         "The sales themselves are added in the Auction calendar. Featured lots, catalogue covers and sale highlights appear after this; they are edited under “Sales and results”.",
       ),
       proof: section(
-        "Numbers band (under the opening)",
+        "Last sale band (under the opening)",
         {
-          eyebrow: line("Small heading", "e.g. Since 2022"),
-          figures: fields.array(
-            fields.object({
-              figure: requiredLine("Figure", "Short, e.g. 35 or £170,000."),
-              label: requiredLine("What it means", "e.g. auctions held in Chelsea since 2022."),
-            }),
-            { label: "Figures", description: "Best with four. Only use figures you are happy to stand behind.", itemLabel: (p) => p.fields.figure.value || "New figure" },
+          eyebrow: line("Small heading", "e.g. Our last sale"),
+          saleName: line("Sale", "e.g. The Christmas Auction"),
+          saleDate: line("Date", "e.g. Thursday 3 December 2026"),
+          total: line("Total", "Rounded, e.g. £1.88 million"),
+          totalLabel: line("Under the total", "e.g. including buyer’s premium"),
+          lotsLabel: line("Heading for the top lots", "e.g. Top lots"),
+          lots: fields.array(
+            fields.object({ name: requiredLine("Lot", "e.g. René Magritte, Le Somnambule"), price: requiredLine("Price", "e.g. £170,000") }),
+            { label: "Top lots", description: "Three or four.", itemLabel: (p) => p.fields.name.value || "New lot" },
           ),
-          collectionsLabel: line("Heading for the collections line", "e.g. Entrusted with"),
-          collections: fields.array(line("Collection"), {
-            label: "Notable collections",
-            description: "Shown as one line under the figures, e.g. The family of Baroness Thatcher.",
-            itemLabel: (p) => p.value || "New collection",
-          }),
+          linkLabel: line("Link", "e.g. See all the highlights"),
+          link: line("Where the link goes", "e.g. /auctions#highlights"),
         },
-        "A navy band of headline figures and notable collections, straight after the opening.",
+        "A navy band with the last sale’s total and top lots, straight after the opening. Update it after each sale.",
       ),
       departments: section(
         "What we sell (after Upcoming auctions)",
@@ -690,7 +688,9 @@ export default config({
             fields.object({
               name: requiredLine("Department", "e.g. Old Master Paintings"),
               caption: line("Caption", "A recent result, e.g. Zampieri, £32,000."),
-              picture: objectPhoto("home", "Picture", "A strong recent lot from this department."),
+              picture: objectPhoto("home", "Main picture", "A strong recent lot from this department, shown large."),
+              picture2: objectPhoto("home", "Second picture (optional)", "Shown smaller beside the main picture."),
+              picture3: objectPhoto("home", "Third picture (optional)", "Shown smaller beside the main picture."),
             }),
             { label: "Departments", description: "Best with six. Shown as a grid of pictures.", itemLabel: (p) => p.fields.name.value || "New department" },
           ),
