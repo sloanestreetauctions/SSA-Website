@@ -11,9 +11,9 @@
     "width": 1448,
     "height": 1086
   },
-  "/images/pages/bar-cafe/hero/illustration/image.png": {
-    "width": 1023,
-    "height": 1019
+  "/images/pages/bar-cafe/hero/illustration/image.PNG": {
+    "width": 1536,
+    "height": 1024
   },
   "/images/pages/calendar/sales/1/photo/image.jpg": {
     "height": 1291,
@@ -343,141 +343,149 @@
     "width": 2048,
     "height": 1407
   },
-  "/images/pages/home/departments/0/picture/image.jpg": {
-    "height": 1400,
-    "width": 1227
-  },
-  "/images/pages/home/departments/0/picture2/image.jpg": {
-    "height": 755,
-    "width": 900
-  },
-  "/images/pages/home/departments/0/picture3/cutout.webp": {
-    "width": 671,
-    "height": 846
-  },
   "/images/pages/home/departments/0/picture3/image.jpg": {
     "height": 900,
     "width": 721
-  },
-  "/images/pages/home/departments/1/picture/image.jpg": {
-    "height": 1400,
-    "width": 1189
-  },
-  "/images/pages/home/departments/1/picture2/image.jpg": {
-    "height": 491,
-    "width": 900
-  },
-  "/images/pages/home/departments/1/picture3/cutout.webp": {
-    "width": 857,
-    "height": 597
   },
   "/images/pages/home/departments/1/picture3/image.jpg": {
     "height": 643,
     "width": 900
   },
-  "/images/pages/home/departments/2/picture/image.jpg": {
-    "height": 1400,
-    "width": 1124
-  },
-  "/images/pages/home/departments/2/picture2/cutout.webp": {
-    "width": 866,
-    "height": 518
-  },
   "/images/pages/home/departments/2/picture2/image.jpg": {
     "height": 535,
     "width": 900
-  },
-  "/images/pages/home/departments/2/picture3/cutout.webp": {
-    "width": 311,
-    "height": 854
   },
   "/images/pages/home/departments/2/picture3/image.jpg": {
     "height": 900,
     "width": 841
   },
-  "/images/pages/home/departments/3/picture/image.jpg": {
-    "height": 1400,
-    "width": 1125
-  },
-  "/images/pages/home/departments/3/picture2/image.jpg": {
-    "height": 517,
-    "width": 900
-  },
-  "/images/pages/home/departments/3/picture3/image.jpg": {
-    "height": 753,
-    "width": 900
-  },
-  "/images/pages/home/departments/4/picture/cutout.webp": {
-    "width": 1224,
-    "height": 1400
-  },
   "/images/pages/home/departments/4/picture/image.jpg": {
     "height": 1400,
     "width": 1300
-  },
-  "/images/pages/home/departments/4/picture2/cutout.webp": {
-    "width": 847,
-    "height": 554
   },
   "/images/pages/home/departments/4/picture2/image.jpg": {
     "height": 701,
     "width": 900
   },
-  "/images/pages/home/departments/4/picture3/cutout.webp": {
-    "width": 848,
-    "height": 695
-  },
   "/images/pages/home/departments/4/picture3/image.jpg": {
     "height": 727,
     "width": 900
-  },
-  "/images/pages/home/departments/5/picture/cutout.webp": {
-    "width": 759,
-    "height": 1274
   },
   "/images/pages/home/departments/5/picture/image.jpg": {
     "height": 1400,
     "width": 979
   },
-  "/images/pages/home/departments/5/picture2/cutout.webp": {
-    "width": 875,
-    "height": 605
-  },
   "/images/pages/home/departments/5/picture2/image.jpg": {
     "height": 623,
     "width": 900
-  },
-  "/images/pages/home/departments/5/picture3/cutout.webp": {
-    "width": 710,
-    "height": 475
   },
   "/images/pages/home/departments/5/picture3/image.jpg": {
     "height": 674,
     "width": 900
   },
-  "/images/pages/home/features/1/picture/image.jpg": {
-    "height": 1291,
-    "width": 958
+  "/images/pages/home/departments/items/0/picture/image.jpg": {
+    "height": 1400,
+    "width": 1227
   },
-  "/images/pages/home/features/2/picture/cutout.webp": {
-    "width": 1419,
-    "height": 973
+  "/images/pages/home/departments/items/0/picture2/image.jpg": {
+    "height": 755,
+    "width": 900
+  },
+  "/images/pages/home/departments/items/0/picture3/image.webp": {
+    "width": 671,
+    "height": 846
+  },
+  "/images/pages/home/departments/items/1/picture/image.jpg": {
+    "height": 1400,
+    "width": 1189
+  },
+  "/images/pages/home/departments/items/1/picture2/image.jpg": {
+    "height": 491,
+    "width": 900
+  },
+  "/images/pages/home/departments/items/1/picture3/image.webp": {
+    "width": 857,
+    "height": 597
+  },
+  "/images/pages/home/departments/items/2/picture/image.jpg": {
+    "height": 1400,
+    "width": 1124
+  },
+  "/images/pages/home/departments/items/2/picture2/image.webp": {
+    "width": 866,
+    "height": 518
+  },
+  "/images/pages/home/departments/items/2/picture3/image.webp": {
+    "width": 311,
+    "height": 854
+  },
+  "/images/pages/home/departments/items/3/picture/image.jpg": {
+    "height": 1400,
+    "width": 1125
+  },
+  "/images/pages/home/departments/items/3/picture2/image.jpg": {
+    "height": 517,
+    "width": 900
+  },
+  "/images/pages/home/departments/items/3/picture3/image.jpg": {
+    "height": 753,
+    "width": 900
+  },
+  "/images/pages/home/departments/items/4/picture/image.webp": {
+    "width": 1224,
+    "height": 1400
+  },
+  "/images/pages/home/departments/items/4/picture2/image.webp": {
+    "width": 847,
+    "height": 554
+  },
+  "/images/pages/home/departments/items/4/picture3/image.webp": {
+    "width": 848,
+    "height": 695
+  },
+  "/images/pages/home/departments/items/5/picture/image.webp": {
+    "width": 759,
+    "height": 1274
+  },
+  "/images/pages/home/departments/items/5/picture2/image.webp": {
+    "width": 875,
+    "height": 605
+  },
+  "/images/pages/home/departments/items/5/picture3/image.webp": {
+    "width": 710,
+    "height": 475
   },
   "/images/pages/home/features/2/picture/image.jpg": {
     "height": 1066,
     "width": 1500
   },
-  "/images/pages/home/features/3/picture/cutout.webp": {
-    "width": 1800,
-    "height": 1440
-  },
   "/images/pages/home/features/3/picture/image.jpg": {
     "height": 1440,
     "width": 1800
   },
-  "/images/pages/home/hero/illustration/image.PNG": {
+  "/images/pages/home/hero/features/0/picture/image.PNG": {
     "width": 2121,
     "height": 610
+  },
+  "/images/pages/home/hero/features/1/picture/image.jpg": {
+    "height": 1291,
+    "width": 958
+  },
+  "/images/pages/home/hero/features/2/picture/image.webp": {
+    "width": 1419,
+    "height": 973
+  },
+  "/images/pages/home/hero/features/3/picture/image.webp": {
+    "width": 1800,
+    "height": 1440
+  },
+  "/images/pages/home/hero/illustration/image.PNG": {
+    "width": 2172,
+    "height": 724
+  },
+  "/images/pages/home/private-sales/picture/image.webp": {
+    "width": 1409,
+    "height": 1160
   },
   "/images/pages/how-to-buy/hero/photo/image.PNG": {
     "width": 1216,
@@ -488,11 +496,11 @@
     "height": 1407
   },
   "/images/pages/jewellery/specialist/photo/image.jpg": {
-    "height": 4000,
-    "width": 3200
+    "height": 4578,
+    "width": 3662
   },
   "/images/pages/private-sales/hero/illustration/image.PNG": {
-    "width": 1671,
+    "width": 1672,
     "height": 941
   },
   "/images/pages/sell/fees/photo/cutout.webp": {

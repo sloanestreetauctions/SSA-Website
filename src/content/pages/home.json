@@ -253,6 +253,18 @@
       }
     ]
   },
+  "privateSales": {
+    "show": true,
+    "title": "Private Sales",
+    "text": "Buy or sell privately, away from the auction calendar. Our specialists arrange sales of fine art, furniture, jewellery and watches by private agreement, discreetly and on your timetable.",
+    "buttonLabel": "Discover Private Sales",
+    "buttonLink": "/private-sales",
+    "picture": {
+      "image": "/images/pages/home/private-sales/picture/image.webp",
+      "alt": "A red lacquer and gilt cabinet on stand, its doors open",
+      "onWhite": true
+    }
+  },
   "approach": {
     "show": false,
     "eyebrow": "Our approach",

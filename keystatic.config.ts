@@ -704,6 +704,17 @@ export default config({
           ),
         },
       ),
+      privateSales: section(
+        "Private Sales panel (after What we sell)",
+        {
+          title: line("Heading", "e.g. Private Sales"),
+          text: paragraph("Text"),
+          buttonLabel: line("Button", "e.g. Discover Private Sales"),
+          buttonLink: line("Where the button goes", "e.g. /private-sales"),
+          picture: objectPhoto("home", "Picture", "One striking object, ideally with its background cut out, shown whole on a stone panel."),
+        },
+        "A picture of one object beside a short introduction to Private Sales.",
+      ),
       approach: section("3. Navy band", {
         eyebrow: line("Small heading"),
         title: paragraph("Headline", "Start a new line where you want the headline to break on larger screens."),

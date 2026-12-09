@@ -174,6 +174,9 @@ export default async function HomePage() {
       {/* ====================================================== WHAT WE SELL */}
       <Departments />
 
+      {/* ===================================================== PRIVATE SALES */}
+      <PrivateSalesPanel />
+
       {/* ======================================================= FEATURED LOTS */}
       <FeaturedLots sales={upcoming} page="home" />
 
@@ -306,6 +309,47 @@ function FeatureHero({ hero, nextSale }: { hero: Hero; nextSale?: Sale }) {
  * LAST SALE BAND — a navy band straight after the opening: the last sale's
  * total and its top lots, with a link to the highlights (Homepage → Last sale band).
  */
+/**
+ * PRIVATE SALES — one object shown whole on a stone panel, beside a short
+ * introduction and a single button. Edited under Homepage → Private Sales panel.
+ */
+function PrivateSalesPanel() {
+  const p = home.privateSales;
+  if (!p || !isShown(p) || !p.title) return null;
+  const link = p.buttonLink || "/private-sales";
+  return (
+    <section aria-labelledby="private-sales-title" className="shell pb-16 md:pb-24">
+      <div className="grid overflow-hidden md:grid-cols-2">
+        <Link href={link} tabIndex={-1} aria-hidden="true" className="group block bg-stone">
+          {p.picture?.image ? (
+            <div className="px-[12%] py-[9%] transition-transform duration-700 ease-(--ease-gallery) group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100">
+              <ObjectPhoto photo={{ ...p.picture, onWhite: false }} sizes="(min-width: 768px) 40vw, 90vw" frameClassName="aspect-[4/3.4]" insetWhenWhole />
+            </div>
+          ) : (
+            <div className="aspect-[4/3.4]" />
+          )}
+        </Link>
+        <div className="flex flex-col justify-center bg-paper px-7 py-12 md:px-[clamp(2.5rem,6vw,6rem)] md:py-16">
+          <h2 id="private-sales-title" className="font-serif text-[2.5rem] leading-[1.08] font-[360] [font-variation-settings:'opsz'_72] md:text-[3.5rem]">
+            {p.title}
+          </h2>
+          {p.text && (
+            <p className="mt-5 max-w-[34rem] font-serif text-[1.25rem] leading-[1.55] text-ink-soft [font-variation-settings:'opsz'_18]">{p.text}</p>
+          )}
+          {p.buttonLabel && (
+            <Link
+              href={link}
+              className="group mt-9 inline-flex min-h-14 w-fit items-center gap-3.5 border border-ink/40 px-9 font-serif text-[1.125rem] text-ink transition-colors hover:border-navy hover:bg-navy-deep hover:text-ivory"
+            >
+              {p.buttonLabel} <Arrow />
+            </Link>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function ProofBand() {
   const p = home.proof;
   if (!p || !isShown(p) || !p.total) return null;
