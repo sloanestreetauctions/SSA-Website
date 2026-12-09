@@ -262,7 +262,7 @@
     "picture": {
       "image": "/images/pages/home/private-sales/picture/image.webp",
       "alt": "A red lacquer and gilt cabinet on stand, its doors open",
-      "onWhite": true
+      "onWhite": false
     }
   },
   "approach": {

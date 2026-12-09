@@ -711,7 +711,7 @@ export default config({
           text: paragraph("Text"),
           buttonLabel: line("Button", "e.g. Discover Private Sales"),
           buttonLink: line("Where the button goes", "e.g. /private-sales"),
-          picture: objectPhoto("home", "Picture", "One striking object, ideally with its background cut out, shown whole on a stone panel."),
+          picture: objectPhoto("home", "Picture", "One striking object on a soft, plain studio background, about 4 wide by 3.4 tall, with space around it. It fills the left half and may be trimmed a little at the edges."),
         },
         "A picture of one object beside a short introduction to Private Sales.",
       ),

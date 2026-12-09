@@ -310,7 +310,8 @@ function FeatureHero({ hero, nextSale }: { hero: Hero; nextSale?: Sale }) {
  * total and its top lots, with a link to the highlights (Homepage → Last sale band).
  */
 /**
- * PRIVATE SALES — one object shown whole on a stone panel, beside a short
+ * PRIVATE SALES — one object photographed on a soft studio backdrop, filling
+ * the left half, beside a short
  * introduction and a single button. Edited under Homepage → Private Sales panel.
  */
 function PrivateSalesPanel() {
@@ -320,13 +321,15 @@ function PrivateSalesPanel() {
   return (
     <section aria-labelledby="private-sales-title" className="shell pb-16 md:pb-24">
       <div className="grid overflow-hidden md:grid-cols-2">
-        <Link href={link} tabIndex={-1} aria-hidden="true" className="group block bg-stone">
-          {p.picture?.image ? (
-            <div className="px-[12%] py-[9%] transition-transform duration-700 ease-(--ease-gallery) group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100">
-              <ObjectPhoto photo={{ ...p.picture, onWhite: false }} sizes="(min-width: 768px) 40vw, 90vw" frameClassName="aspect-[4/3.4]" insetWhenWhole />
-            </div>
-          ) : (
-            <div className="aspect-[4/3.4]" />
+        <Link href={link} tabIndex={-1} aria-hidden="true" className="group relative block aspect-[4/3.4] overflow-hidden bg-stone md:aspect-auto md:min-h-[34rem]">
+          {p.picture?.image && (
+            <Image
+              src={versioned(p.picture.image)}
+              alt={p.picture.alt ?? ""}
+              fill
+              sizes="(min-width: 1440px) 42rem, (min-width: 768px) 50vw, 100vw"
+              className="object-cover transition-transform duration-[900ms] ease-(--ease-gallery) group-hover:scale-[1.025] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+            />
           )}
         </Link>
         <div className="flex flex-col justify-center bg-paper px-7 py-12 md:px-[clamp(2.5rem,6vw,6rem)] md:py-16">
