@@ -10,6 +10,7 @@ import { Arrow } from "@/components/ui/Button";
 import { Breadcrumbs } from "@/components/ui/Editorial";
 import { PhotoToCome } from "@/components/ui/PhotoToCome";
 import { RichText } from "@/components/ui/RichText";
+import { LotWall } from "@/components/sales/LotWall";
 import { SplitHeader, splitMedia } from "@/components/ui/SplitHeader";
 
 const c = howToBuyPage;
@@ -127,6 +128,9 @@ export default function HowToBuyPage() {
           )}
         </section>
       )}
+
+      {/* ==================================================== RECENT RESULTS */}
+      <LotWall eyebrow="Recently sold" title="The kind of thing you could be bidding on" start={4} tone="dark" />
 
       {/* ===================================================== AFTER THE SALE */}
       {(showPayment || showCollection) && (

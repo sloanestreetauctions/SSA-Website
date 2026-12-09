@@ -64,8 +64,8 @@
       }
     ],
     "illustration": {
-      "image": "/images/pages/home/hero/illustration/image.PNG",
-      "alt": "Watercolour illustration of the Sloane Street Auctions shopfront, with navy awnings and planters along the pavement"
+      "image": "/images/pages/home/hero/illustration/watercolour.jpg",
+      "alt": "Watercolour of the Sloane Street Auctions shopfront on Fulham Road, with navy awnings, planters and passers-by"
     },
     "showWords": false,
     "title": "Sloane Street Auctions",
@@ -252,6 +252,18 @@
         "label3": "Fabergé hippopotamus · £13,000"
       }
     ]
+  },
+  "privateSales": {
+    "show": true,
+    "title": "Private Sales",
+    "text": "Buy or sell privately, away from the auction calendar. Our specialists arrange sales of fine art, furniture, jewellery and watches by private agreement, discreetly and on your timetable.",
+    "buttonLabel": "Discover Private Sales",
+    "buttonLink": "/private-sales",
+    "picture": {
+      "image": "/images/pages/home/private-sales/picture/image.webp",
+      "alt": "A red lacquer and gilt cabinet on stand, its doors open",
+      "onWhite": false
+    }
   },
   "approach": {
     "show": false,

@@ -17,6 +17,7 @@ import barCafeJson from "./pages/bar-cafe.json";
 import newsJson from "./pages/news.json";
 import calendarJson from "./pages/auction-calendar.json";
 import highlightsJson from "./pages/sale-highlights.json";
+import pastResultsJson from "./pages/past-results.json";
 import coversJson from "./pages/catalogue-covers.json";
 import mailingListJson from "./pages/mailing-list.json";
 import privateSalesJson from "./pages/private-sales.json";
@@ -46,6 +47,7 @@ const read = <K extends keyof Singletons>(json: unknown) => json as Content<K>;
 
 export const calendar = read<"calendar">(calendarJson);
 export const highlights = read<"highlights">(highlightsJson);
+export const pastResults = read<"pastResults">(pastResultsJson);
 export const covers = read<"covers">(coversJson);
 export const mailingList = read<"mailingList">(mailingListJson);
 export const privateSalesPage = read<"privateSales">(privateSalesJson);

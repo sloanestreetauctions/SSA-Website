@@ -12,6 +12,7 @@ import { FaqPrompt } from "@/components/ui/FaqPrompt";
 import { Breadcrumbs } from "@/components/ui/Editorial";
 import { ObjectPhoto, PhotoToCome } from "@/components/ui/PhotoToCome";
 import { RichText } from "@/components/ui/RichText";
+import { LotWall } from "@/components/sales/LotWall";
 import { SplitHeader, splitMedia } from "@/components/ui/SplitHeader";
 
 const c = sellPage;
@@ -104,6 +105,9 @@ export default async function SellPage() {
           </ol>
         </section>
       )}
+
+      {/* ==================================================== RECENT RESULTS */}
+      <LotWall eyebrow="Recently sold for our clients" title="Results that speak for themselves" start={0} count={8} />
 
       {/* ========================================================== SHOWROOM */}
       {isShown(showroom) && (

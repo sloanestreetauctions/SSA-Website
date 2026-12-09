@@ -171,7 +171,7 @@ export default config({
   ui: {
     brand: { name: "Sloane Street Auctions" },
     navigation: {
-      "Sales and results": ["calendar", "covers", "highlights"],
+      "Sales and results": ["calendar", "covers", "highlights", "pastResults"],
       "Pages (in menu order)": ["home", "auctions", "howToBuy", "faq", "sell", "privateSales", "jewellery", "appointments", "about", "team", "contact", "valuation", "barCafe", "news", "stories", "notFound"],
       "Contact details and menus": ["settings", "navigation", "mailingList", "instagram"],
       "Legal pages": ["terms", "privacy"],
@@ -361,6 +361,31 @@ export default config({
           label: "Covers",
           description: "Newest first is usual. Drag to reorder; use the ⋯ menu to remove one.",
           itemLabel: (props) => `${props.fields.title.value || "New cover"}${props.fields.date.value ? ` · ${props.fields.date.value}` : ""}`,
+        },
+      ),
+    }),
+
+    /* ======================================================= PAST RESULTS */
+    pastResults: singlePage("Past results archive", "past-results", {
+      show: fields.checkbox({
+        label: "Use these lots around the site",
+        description: "Top lots from earlier auctions. They appear in the “Recent results” rows on Sell, How to buy, Private Sales and elsewhere, mixed with the Sale highlights.",
+        defaultValue: true,
+      }),
+      items: fields.array(
+        fields.object({
+          photo: objectPhoto("past-results", "Photograph", "The lot on its own; white backgrounds are best cut out."),
+          maker: line("Artist or maker", "e.g. L S Lowry"),
+          title: requiredLine("Title of the lot"),
+          price: line("Price", "e.g. £192,000"),
+          sale: line("Sale", "e.g. The Summer Fine Art Auction"),
+          date: line("Date of the sale", "e.g. 2024-06-12"),
+          link: line("Link to the lot on Easy Live"),
+        }),
+        {
+          label: "Lots",
+          description: "Drag to reorder; use the ⋯ menu to remove one.",
+          itemLabel: (props) => `${props.fields.maker.value ? `${props.fields.maker.value}, ` : ""}${props.fields.title.value || "New lot"}${props.fields.price.value ? ` · ${props.fields.price.value}` : ""}`,
         },
       ),
     }),
@@ -703,6 +728,17 @@ export default config({
             { label: "Departments", description: "Best with six. Shown as a grid of pictures.", itemLabel: (p) => p.fields.name.value || "New department" },
           ),
         },
+      ),
+      privateSales: section(
+        "Private Sales panel (after What we sell)",
+        {
+          title: line("Heading", "e.g. Private Sales"),
+          text: paragraph("Text"),
+          buttonLabel: line("Button", "e.g. Discover Private Sales"),
+          buttonLink: line("Where the button goes", "e.g. /private-sales"),
+          picture: objectPhoto("home", "Picture", "One striking object on a soft, plain studio background, about 4 wide by 3.4 tall, with space around it. It fills the left half and may be trimmed a little at the edges."),
+        },
+        "A picture of one object beside a short introduction to Private Sales.",
       ),
       approach: section("3. Navy band", {
         eyebrow: line("Small heading"),
