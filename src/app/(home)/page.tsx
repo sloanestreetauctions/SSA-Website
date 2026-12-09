@@ -18,6 +18,7 @@ import { Arrow } from "@/components/ui/Button";
 import { FeatureCarousel } from "@/components/home/FeatureCarousel";
 import { ObjectPhoto } from "@/components/ui/PhotoToCome";
 import { PressStrip } from "@/components/news/PressStrip";
+import { lotPool } from "@/lib/lot-pool";
 import photoSizes from "@/content/photo-sizes.json";
 
 const measured = photoSizes as Record<string, { width: number; height: number }>;
@@ -353,6 +354,30 @@ function PrivateSalesPanel() {
   );
 }
 
+/** A small picture of a top lot, found by its name among the site's recent lots (Sale highlights, What we sell). */
+function LotThumb({ name }: { name: string }) {
+  const words = name
+    .toLowerCase()
+    .split(/[\s,’']+/)
+    .filter((w) => w.length > 3);
+  const pool = lotPool();
+  const lot =
+    pool.find((l) => {
+      const hay = `${l.maker ?? ""} ${l.title ?? ""}`.toLowerCase();
+      return words.filter((w) => hay.includes(w)).length >= Math.min(2, words.length);
+    }) ?? null;
+  if (!lot) return null;
+  return (
+    <span
+      aria-hidden="true"
+      className="relative block size-14 shrink-0 overflow-hidden md:size-16"
+      style={{ background: "radial-gradient(ellipse 85% 80% at 50% 45%, #2a3a64 0%, #15214a 70%, #0e1734 100%)" }}
+    >
+      <Image src={versioned(lot.image)} alt="" fill sizes="64px" className="object-contain p-1.5" style={{ filter: "drop-shadow(0 4px 5px rgba(0,0,0,.45))" }} />
+    </span>
+  );
+}
+
 function ProofBand() {
   const p = home.proof;
   if (!p || !isShown(p) || !p.total) return null;
@@ -378,8 +403,11 @@ function ProofBand() {
             {p.lotsLabel && <p className="font-sans text-[0.75rem] font-[600] tracking-[0.22em] text-gold-pale uppercase">{p.lotsLabel}</p>}
             <ol className="mt-4 border-t border-ivory/15">
               {lots.map((l, i) => (
-                <li key={i} className="flex items-baseline justify-between gap-6 border-b border-ivory/15 py-4">
-                  <span className="font-serif text-[1.125rem] leading-snug text-ivory/90 [font-variation-settings:'opsz'_18] md:text-[1.25rem]">{l.name}</span>
+                <li key={i} className="flex items-center justify-between gap-5 border-b border-ivory/15 py-3.5">
+                  <span className="flex min-w-0 items-center gap-4 md:gap-5">
+                    <LotThumb name={l.name} />
+                    <span className="font-serif text-[1.125rem] leading-snug text-ivory/90 [font-variation-settings:'opsz'_18] md:text-[1.25rem]">{l.name}</span>
+                  </span>
                   <span className="shrink-0 font-serif text-[1.25rem] text-tan tabular-nums [font-variation-settings:'opsz'_36] md:text-[1.375rem]">{l.price}</span>
                 </li>
               ))}

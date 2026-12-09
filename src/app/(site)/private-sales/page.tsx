@@ -5,6 +5,7 @@ import { Breadcrumbs } from "@/components/ui/Editorial";
 import { ObjectPhoto, PhotoToCome } from "@/components/ui/PhotoToCome";
 import { RichText } from "@/components/ui/RichText";
 import { SplitHeader, splitMedia } from "@/components/ui/SplitHeader";
+import { LotWall } from "@/components/sales/LotWall";
 import { hasPhoto, isPageOn, isShown, paragraphs, privateSalesPage, settings, telHref } from "@/content";
 
 const c = privateSalesPage;
@@ -121,6 +122,8 @@ export default function PrivateSalesPage() {
           </ol>
         </section>
       )}
+
+      <LotWall eyebrow="From our recent sales" title="Fine art, jewellery and objects of distinction" start={8} />
     </>
   );
 }
