@@ -209,7 +209,7 @@ export default async function HomePage() {
         </section>
       )}
 
-      {/* ====================================================== WHAT WE SELL (in situ) */}
+      {/* ====================================================== WHAT WE SELL (mosaic) */}
       <Departments />
 
       {/* ========================================== SPOTLIGHT (full-width painting) */}
@@ -652,9 +652,10 @@ type DepartmentItem = NonNullable<
 >[number];
 
 /**
- * What we sell, in place: each department shown by one lot photographed where
- * it lives (hanging in the saleroom, worn, on view), in a mosaic of mixed sizes,
- * finished with a navy tile inviting a valuation.
+ * What we sell as a mosaic: each department shown by one large picture from
+ * the catalogue photography (a close-up detail of a painting, or an object lit
+ * on a brand-colour ground) in mixed sizes, finished with a navy tile inviting
+ * a valuation.
  */
 function RoomMosaic({
   items,

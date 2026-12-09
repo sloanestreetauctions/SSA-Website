@@ -77,20 +77,14 @@ function Lot({ p }: { p: Placed }) {
           className="object-cover object-bottom"
           style={lot.cutout ? { filter: "drop-shadow(0 8px 7px rgba(60,45,30,.22))" } : undefined}
         />
+        {/* the maker and price, shown over the bottom of the picture when it is pointed at, so it is never cut off */}
+        {label && (
+          <span className="pointer-events-none absolute inset-x-1.5 bottom-1.5 z-10 bg-paper/95 px-2.5 py-1.5 font-serif text-[0.875rem] leading-snug text-ink opacity-0 shadow-[0_6px_18px_-8px_rgba(20,20,30,.35)] transition-opacity duration-300 group-hover/lot:opacity-100 group-focus-visible/lot:opacity-100 [font-variation-settings:'opsz'_18]">
+            <span className="line-clamp-2 block">{lot.maker || lot.title}</span>
+            {lot.price && <span className="block text-gold-ink">{lot.price}</span>}
+          </span>
+        )}
       </span>
-      {label && (
-        <span className="pointer-events-none absolute top-full left-0 z-10 mt-2 w-max max-w-[17rem] bg-paper/95 px-3 py-1.5 font-serif text-[0.9375rem] leading-snug text-ink opacity-0 shadow-[0_6px_18px_-8px_rgba(20,20,30,.35)] transition-opacity duration-300 group-hover/lot:opacity-100 group-focus-visible/lot:opacity-100 [font-variation-settings:'opsz'_18]">
-          {lot.maker && lot.title ? (
-            <>
-              <span className="block font-sans text-[0.6875rem] tracking-[0.14em] text-ink-soft uppercase">{lot.maker}</span>
-              <span className="line-clamp-1 block">{lot.title}</span>
-            </>
-          ) : (
-            <span className="line-clamp-1 block">{lot.maker || lot.title}</span>
-          )}
-          {lot.price && <span className="block text-gold-ink">{lot.price}</span>}
-        </span>
-      )}
     </>
   );
   return lot.link ? (

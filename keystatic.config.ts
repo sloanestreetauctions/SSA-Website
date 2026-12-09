@@ -736,10 +736,10 @@ export default config({
               label3: line("Third picture: lot and price"),
               room: photo(
                 "home",
-                "In-situ photograph",
-                "A lot photographed in place: hanging in the saleroom, worn, or on view in a room. When every department has one, What we sell is shown as a mosaic of these instead of the small pictures.",
+                "Large picture for the mosaic",
+                "One striking picture for this department: a close-up detail of a painting, or an object on a coloured ground. Use professional photography. When every department has one, What we sell is shown as a mosaic of these instead of the small pictures.",
               ),
-              roomLabel: line("In-situ photograph: lot and price", "e.g. Ivon Hitchens · £30,000"),
+              roomLabel: line("Large picture: lot and price", "e.g. Ivon Hitchens · £30,000"),
             }),
             { label: "Departments", description: "Best with six. Shown as a grid of pictures.", itemLabel: (p) => p.fields.name.value || "New department" },
           ),

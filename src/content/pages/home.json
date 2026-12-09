@@ -142,7 +142,7 @@
         "label3": "Nicolaes Maes · £16,000",
         "room": {
           "image": "/images/pages/home/departments/items/0/room/image.webp",
-          "alt": "Philosophers measuring a planispheric projection, hanging in the saleroom"
+          "alt": "Detail of Philosophers measuring a planispheric projection: two philosophers and a winged youth around a golden armillary sphere"
         },
         "roomLabel": "Attributed to Jan van den Hoecke or Sir Peter Paul Rubens · £130,000"
       },
@@ -169,7 +169,7 @@
         "label3": "James Seymour · £30,000",
         "room": {
           "image": "/images/pages/home/departments/items/1/room/image.webp",
-          "alt": "Ferneley's Sambo and Pilot on the saleroom wall among other sporting pictures"
+          "alt": "Detail of John Ferneley Senior's Sambo and Pilot: a bay racehorse standing in a landscape"
         },
         "roomLabel": "John Ferneley Senior · £26,000"
       },
@@ -196,9 +196,9 @@
         "label3": "Denis Mitchell · £20,000",
         "room": {
           "image": "/images/pages/home/departments/items/2/room/image.webp",
-          "alt": "Ivon Hitchens' The Game Keeper's Cottage No. 3 hanging in the saleroom"
+          "alt": "Detail of Serge Poliakoff's abstract composition in blue, green, black and grey"
         },
-        "roomLabel": "Ivon Hitchens · £30,000"
+        "roomLabel": "Serge Poliakoff · £32,000"
       },
       {
         "name": "Modern Indian, Asian & Middle Eastern Art",
@@ -223,9 +223,9 @@
         "label3": "Vu Cao Dam · £19,000",
         "room": {
           "image": "/images/pages/home/departments/items/3/room/image.webp",
-          "alt": "Francis Newton Souza's Whitechapel on view in the saleroom"
+          "alt": "Francis Newton Souza's Head 85: a dark head against a blazing orange ground"
         },
-        "roomLabel": "Francis Newton Souza · £22,000"
+        "roomLabel": "Francis Newton Souza · £56,000"
       },
       {
         "name": "Jewellery, Watches & Handbags",
@@ -250,7 +250,7 @@
         "label3": "Hermès Micro Kelly · £11,500",
         "room": {
           "image": "/images/pages/home/departments/items/4/room/image.webp",
-          "alt": "The Piaget coral and gold bracelet watch worn on a wrist"
+          "alt": "A Piaget coral and 18ct gold bracelet wristwatch on a navy ground"
         },
         "roomLabel": "Piaget coral bracelet watch · £85,000"
       },
@@ -277,7 +277,7 @@
         "label3": "Fabergé hippopotamus · £13,000",
         "room": {
           "image": "/images/pages/home/departments/items/5/room/image.webp",
-          "alt": "The Imperial Qianlong bronze and gilt vase on view in the saleroom"
+          "alt": "An Imperial Qianlong bronze and gilt vase on a warm gold ground"
         },
         "roomLabel": "Imperial Qianlong bronze and gilt vase · £125,000"
       }
