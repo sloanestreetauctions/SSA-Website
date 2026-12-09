@@ -550,7 +550,7 @@ function TopLot({ name, price }: { name: string; price: string }) {
   return (
     <figure className="group">
       <div
-        className="relative aspect-[5/4] overflow-hidden"
+        className="relative aspect-[4/5] overflow-hidden"
         style={{
           background:
             "radial-gradient(ellipse 80% 75% at 50% 45%, #253663 0%, #15214a 62%, #0d1633 100%)",
@@ -569,11 +569,11 @@ function TopLot({ name, price }: { name: string; price: string }) {
           </div>
         )}
       </div>
-      <figcaption className="mt-3 flex items-baseline justify-between gap-3">
-        <span className="font-serif text-[1rem] leading-snug text-ivory/85 [font-variation-settings:'opsz'_18] md:text-[1.0625rem]">
+      <figcaption className="mt-4">
+        <span className="block font-serif text-[1.0625rem] leading-snug text-ivory/85 [font-variation-settings:'opsz'_18]">
           {name}
         </span>
-        <span className="shrink-0 font-serif text-[1.25rem] text-tan tabular-nums [font-variation-settings:'opsz'_36] md:text-[1.375rem]">
+        <span className="mt-1 block font-serif text-[1.375rem] text-tan tabular-nums [font-variation-settings:'opsz'_36]">
           {price}
         </span>
       </figcaption>
@@ -590,58 +590,65 @@ function ProofBand() {
       aria-labelledby="last-sale-title"
       className="theme-dark bg-navy-deep text-ivory"
     >
-      <div className="shell grid gap-12 py-14 md:grid-cols-12 md:items-center md:gap-x-10 md:py-16">
-        <div className="md:col-span-5">
-          {p.eyebrow && (
-            <p className="font-sans text-[0.75rem] font-[600] tracking-[0.22em] text-gold-pale uppercase">
-              {p.eyebrow}
-            </p>
-          )}
-          {p.saleName && (
-            <h2
-              id="last-sale-title"
-              className="mt-4 font-serif text-[1.75rem] leading-tight font-[380] [font-variation-settings:'opsz'_48] md:text-[2rem]"
-            >
-              {p.saleName}
-            </h2>
-          )}
-          {p.saleDate && (
-            <p className="mt-1 font-serif text-[1.0625rem] text-ivory/65 [font-variation-settings:'opsz'_18]">
-              {p.saleDate}
-            </p>
-          )}
-          <p className="mt-8 font-serif text-[3.75rem] leading-none font-[300] tracking-[-0.02em] text-tan [font-variation-settings:'opsz'_72] md:text-[4.5rem] xl:text-[5.25rem]">
-            {p.total}
-          </p>
-          {p.totalLabel && (
-            <p className="mt-3 font-serif text-[1.125rem] text-ivory/75 italic [font-variation-settings:'opsz'_18]">
-              {p.totalLabel}
-            </p>
-          )}
-        </div>
-        {lots.length > 0 && (
-          <div className="md:col-span-7 md:col-start-6">
-            {p.lotsLabel && (
+      <div className="shell py-14 md:py-[4.5rem]">
+        {/* the headline: sale on the left, its total on the right */}
+        <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6 border-b border-ivory/15 pb-9 md:pb-11">
+          <div>
+            {p.eyebrow && (
               <p className="font-sans text-[0.75rem] font-[600] tracking-[0.22em] text-gold-pale uppercase">
-                {p.lotsLabel}
+                {p.eyebrow}
               </p>
             )}
-            <ol className="mt-5 grid grid-cols-2 gap-x-5 gap-y-7 md:gap-x-6">
+            {p.saleName && (
+              <h2
+                id="last-sale-title"
+                className="mt-4 font-serif text-[2rem] leading-tight font-[380] [font-variation-settings:'opsz'_48] md:text-[2.5rem]"
+              >
+                {p.saleName}
+              </h2>
+            )}
+            {p.saleDate && (
+              <p className="mt-1 font-serif text-[1.125rem] text-ivory/65 [font-variation-settings:'opsz'_18]">
+                {p.saleDate}
+              </p>
+            )}
+          </div>
+          <div className="md:text-right">
+            <p className="font-serif text-[3.5rem] leading-none font-[300] tracking-[-0.02em] text-tan [font-variation-settings:'opsz'_72] md:text-[4.5rem] xl:text-[5rem]">
+              {p.total}
+            </p>
+            {p.totalLabel && (
+              <p className="mt-3 font-serif text-[1.125rem] text-ivory/75 italic [font-variation-settings:'opsz'_18]">
+                {p.totalLabel}
+              </p>
+            )}
+          </div>
+        </div>
+        {lots.length > 0 && (
+          <>
+            <div className="mt-9 flex flex-wrap items-baseline justify-between gap-4 md:mt-11">
+              {p.lotsLabel && (
+                <p className="font-sans text-[0.75rem] font-[600] tracking-[0.22em] text-gold-pale uppercase">
+                  {p.lotsLabel}
+                </p>
+              )}
+              {p.linkLabel && p.link && (
+                <SmartLink
+                  href={p.link}
+                  className="group inline-flex min-h-11 items-center gap-3 border-b border-ivory/40 font-serif text-[1.1875rem] text-ivory [font-variation-settings:'opsz'_18] hover:border-ivory"
+                >
+                  {p.linkLabel} <Arrow />
+                </SmartLink>
+              )}
+            </div>
+            <ol className="mt-5 grid grid-cols-2 gap-x-5 gap-y-8 md:grid-cols-4 md:gap-x-6">
               {lots.map((l, i) => (
                 <li key={i}>
                   <TopLot name={l.name} price={l.price} />
                 </li>
               ))}
             </ol>
-            {p.linkLabel && p.link && (
-              <SmartLink
-                href={p.link}
-                className="group mt-7 inline-flex min-h-11 items-center gap-3 border-b border-ivory/40 font-serif text-[1.1875rem] text-ivory [font-variation-settings:'opsz'_18] hover:border-ivory"
-              >
-                {p.linkLabel} <Arrow />
-              </SmartLink>
-            )}
-          </div>
+          </>
         )}
       </div>
     </section>
