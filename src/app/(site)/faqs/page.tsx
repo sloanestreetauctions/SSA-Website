@@ -108,7 +108,7 @@ export default function FaqPage() {
         eyebrow="From our saleroom"
         title="A few of our recent results"
         start={20}
-        count={8}
+        count={9}
       />
     </>
   );

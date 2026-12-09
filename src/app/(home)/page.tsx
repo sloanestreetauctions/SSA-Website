@@ -215,6 +215,9 @@ export default async function HomePage() {
       {/* ====================================================== WHAT WE SELL */}
       <Departments />
 
+      {/* ========================================== SPOTLIGHT (full-width painting) */}
+      <Spotlight />
+
       {/* ===================================================== PRIVATE SALES */}
       <PrivateSalesPanel />
 
@@ -442,6 +445,53 @@ function PrivateSalesPanel() {
               {p.buttonLabel} <Arrow />
             </Link>
           )}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/**
+ * SPOTLIGHT — one great painting across the full width of the page, easing
+ * gently into focus as it passes (where the browser supports scroll-linked
+ * motion, and never for visitors who prefer reduced motion), with a navy
+ * caption card. Edited under Homepage → Spotlight.
+ */
+function Spotlight() {
+  const s = home.spotlight;
+  if (!s || !isShown(s) || !s.picture?.image) return null;
+  return (
+    <section aria-label={[s.maker, s.title].filter(Boolean).join(", ") || "Spotlight"} className="relative isolate overflow-clip bg-navy-deep">
+      <div className="relative h-[min(78vh,46rem)] min-h-[26rem] w-full">
+        <Image
+          src={versioned(s.picture.image)}
+          alt={s.picture.alt ?? ""}
+          fill
+          sizes="100vw"
+          quality={85}
+          className="spotlight-picture object-cover"
+        />
+        {/* a soft darkening toward the corner where the caption sits, so it always reads */}
+        <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(to_top_right,rgba(5,19,39,.55)_0%,rgba(5,19,39,.15)_38%,transparent_60%)]" />
+      </div>
+      <div className="absolute inset-x-0 bottom-0">
+        <div className="shell pb-8 md:pb-12">
+          <div className="theme-dark w-fit max-w-[30rem] bg-navy-deep/95 px-7 py-6 text-ivory shadow-[0_20px_40px_-20px_rgba(0,0,0,.6)] md:px-9 md:py-8">
+            {s.eyebrow && <p className="font-sans text-[0.75rem] font-[600] tracking-[0.22em] text-gold-pale uppercase">{s.eyebrow}</p>}
+            {s.maker && <p className="mt-4 font-sans text-[0.8125rem] tracking-[0.14em] text-ivory/70 uppercase">{s.maker}</p>}
+            {s.title && (
+              <h2 className="mt-1.5 font-serif text-[1.75rem] leading-[1.15] font-[380] [font-variation-settings:'opsz'_48] md:text-[2.25rem]">{s.title}</h2>
+            )}
+            {s.price && <p className="mt-3 font-serif text-[1.375rem] text-tan [font-variation-settings:'opsz'_36]">{s.price}</p>}
+            {s.link && s.linkLabel && (
+              <SmartLink
+                href={s.link}
+                className="group mt-5 inline-flex min-h-11 items-center gap-3 border-b border-ivory/40 font-serif text-[1.125rem] text-ivory [font-variation-settings:'opsz'_18] hover:border-ivory"
+              >
+                {s.linkLabel} <Arrow />
+              </SmartLink>
+            )}
+          </div>
         </div>
       </div>
     </section>

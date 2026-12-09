@@ -381,6 +381,11 @@ export default config({
           sale: line("Sale", "e.g. The Summer Fine Art Auction"),
           date: line("Date of the sale", "e.g. 2024-06-12"),
           link: line("Link to the lot on Easy Live"),
+          darkBackdrop: fields.checkbox({
+            label: "Photographed on a black background",
+            description: "Tick for photos on black (e.g. bronzes). They are left out of the moving row on the homepage, where they would look like black boxes.",
+            defaultValue: false,
+          }),
         }),
         {
           label: "Lots",
@@ -728,6 +733,19 @@ export default config({
             { label: "Departments", description: "Best with six. Shown as a grid of pictures.", itemLabel: (p) => p.fields.name.value || "New department" },
           ),
         },
+      ),
+      spotlight: section(
+        "Spotlight (full-width painting, after What we sell)",
+        {
+          eyebrow: line("Small heading", "e.g. From the archive"),
+          maker: line("Artist or maker", "e.g. Sir Alfred Munnings"),
+          title: line("Title of the work"),
+          price: line("Result", "e.g. Sold for £60,000"),
+          linkLabel: line("Link", "e.g. Explore past auctions"),
+          link: line("Where the link goes", "e.g. /auctions/past"),
+          picture: photo("home", "Picture", "A wide detail of a painting, at least 2400 pixels across, cropped to the canvas (no frame). It fills the full width of the page and is trimmed a little top and bottom."),
+        },
+        "One great painting across the whole width of the page, easing gently into focus as visitors scroll past.",
       ),
       privateSales: section(
         "Private Sales panel (after What we sell)",

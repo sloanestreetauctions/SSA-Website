@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
 /**
  * A slow, continuous glide of items, like walking past a saleroom wall.
@@ -8,20 +8,30 @@ import { useState, type ReactNode } from "react";
  * move at all for visitors who ask their device for reduced motion (they get
  * a row to scroll instead).
  */
-export function Marquee({ children, seconds, label }: { children: ReactNode; seconds: number; label: string }) {
+export function Marquee({ children, seconds, label, gap = 40 }: { children: ReactNode; seconds: number; label: string; gap?: number }) {
   const [paused, setPaused] = useState(false);
+  const [onScreen, setOnScreen] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
+  // Only glide while it can be seen, so it costs nothing elsewhere on the page.
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setOnScreen(e.isIntersecting), { rootMargin: "100px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
   return (
-    <div className="group/marquee relative">
+    <div ref={box} className="group/marquee relative">
       <div className="overflow-hidden motion-reduce:overflow-x-auto" role="region" aria-label={label}>
         <div
-          className={`flex w-max gap-10 [animation:marquee_var(--marquee-s)_linear_infinite] group-hover/marquee:[animation-play-state:paused] group-focus-within/marquee:[animation-play-state:paused] motion-reduce:animate-none md:gap-14 ${
-            paused ? "[animation-play-state:paused]" : ""
+          className={`flex w-max [animation:marquee_var(--marquee-s)_linear_infinite] [backface-visibility:hidden] will-change-transform group-hover/marquee:[animation-play-state:paused] group-focus-within/marquee:[animation-play-state:paused] motion-reduce:animate-none ${
+            paused || !onScreen ? "[animation-play-state:paused]" : ""
           }`}
-          style={{ ["--marquee-s" as string]: `${seconds}s` }}
+          style={{ ["--marquee-s" as string]: `${seconds}s`, ["--marquee-gap" as string]: `${gap}px`, gap }}
         >
           {children}
           {/* a second copy so the glide never shows a gap; hidden from screen readers and keyboards */}
-          <div aria-hidden="true" inert className="flex gap-10 motion-reduce:hidden md:gap-14">
+          <div aria-hidden="true" inert className="flex motion-reduce:hidden" style={{ gap }}>
             {children}
           </div>
         </div>
@@ -43,8 +53,7 @@ export function Marquee({ children, seconds, label }: { children: ReactNode; sec
           </svg>
         )}
       </button>
-      <style>{`@keyframes marquee { from { transform: translateX(0) } to { transform: translateX(calc(-50% - 1.25rem)) } }
-@media (min-width: 768px) { @keyframes marquee { from { transform: translateX(0) } to { transform: translateX(calc(-50% - 1.75rem)) } } }`}</style>
+      <style>{`@keyframes marquee { from { transform: translateX(0) } to { transform: translateX(calc(-50% - var(--marquee-gap) / 2)) } }`}</style>
     </div>
   );
 }

@@ -64,7 +64,8 @@
         "image": "/images/pages/past-results/items/4/photo/image.webp",
         "alt": "Francis Newton Souza, Cityscape",
         "onWhite": false
-      }
+      },
+      "darkBackdrop": true
     },
     {
       "maker": "Attributed to Pierre-Auguste Renoir",
@@ -974,7 +975,8 @@
         "image": "/images/pages/past-results/items/74/photo/image.webp",
         "alt": "Auguste Rodin, Bronze portrait bust of Victor Hugo",
         "onWhite": false
-      }
+      },
+      "darkBackdrop": true
     },
     {
       "maker": "English School",
@@ -1000,7 +1002,8 @@
         "image": "/images/pages/past-results/items/76/photo/image.webp",
         "alt": "Henry Moore, Working Model for Figure: Arms Outstretched, 1960",
         "onWhite": false
-      }
+      },
+      "darkBackdrop": true
     },
     {
       "maker": "Auguste Rodin",
@@ -1013,7 +1016,8 @@
         "image": "/images/pages/past-results/items/77/photo/image.webp",
         "alt": "Auguste Rodin, Iris, Study with Head",
         "onWhite": false
-      }
+      },
+      "darkBackdrop": true
     },
     {
       "maker": "Margaret Preston",
@@ -1103,7 +1107,7 @@
       "photo": {
         "image": "/images/pages/past-results/items/84/photo/image.webp",
         "alt": "Cretan, 16th century, A triptych icon: Scenes from the Life of Christ",
-        "onWhite": false
+        "onWhite": true
       }
     },
     {

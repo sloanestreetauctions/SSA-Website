@@ -247,16 +247,16 @@
   }
 }
 
-/* Menu drop-downs: a quick, gentle fade down as they open (skipped for reduced motion). */
+/* Menu drop-downs: appear at once, solid, with only a tiny settle down (skipped for
+   reduced motion). No fade, so a busy page can never leave a see-through, half-drawn panel. */
 @media (prefers-reduced-motion: no-preference) {
   .menu-panel {
-    animation: menu-in 160ms ease-out both;
+    animation: menu-in 140ms ease-out both;
   }
 }
 @keyframes menu-in {
   from {
-    opacity: 0;
-    transform: translateY(-4px);
+    transform: translateY(-3px);
   }
 }
 
@@ -287,5 +287,26 @@
   [data-reveal][data-revealed] {
     opacity: 1;
     transform: none;
+  }
+}
+
+/* Spotlight painting: drifts very slightly and settles into focus as the band passes through the
+   window. Only where the browser links animation to scrolling, and never for reduced motion. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .spotlight-picture {
+      animation: spotlight-settle linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+  }
+}
+@keyframes spotlight-settle {
+  /* the painting always overfills its band, so the movement never shows an edge */
+  from {
+    transform: translateY(-2.5%) scale(1.2);
+  }
+  to {
+    transform: translateY(2%) scale(1.07);
   }
 }
