@@ -15,7 +15,7 @@ const measured = photoSizes as Record<string, { width: number; height: number } 
  * results archive.
  */
 
-const WALL = 360; // height of the wall, in px, on wider screens
+const WALL = 330; // height of the wall, in px, on wider screens
 const GAP = 16;
 
 type Placed = { lot: PoolLot; w: number; h: number };
@@ -30,37 +30,32 @@ function place(lot: PoolLot, h: number, maxW = 340): Placed {
   return { lot, w: Math.round(w), h: Math.round(h) };
 }
 
-/** Columns in a repeating but irregular rhythm: big, stacked pair, object, medium hung high, stacked pair, big hung low… */
+/**
+ * A centre-line hang, as galleries do it: every column is centred on the same
+ * horizontal line, in a steady rhythm of large, stacked pair, medium, stacked
+ * pair. Sizes vary, but the wall reads as ordered and even.
+ */
+const SIZES = { large: 320, medium: 236, pair: 150 } as const;
+
 function hang(lots: PoolLot[]) {
-  const pattern = ["big", "pair", "object", "mid-high", "pair", "object", "big-low", "mid-low"] as const;
-  const cols: { kind: string; items: Placed[]; offset: number }[] = [];
-  const pics = lots.filter((l) => !l.cutout);
-  const things = lots.filter((l) => l.cutout);
-  let p = 0;
-  let t = 0;
-  for (let i = 0; p < pics.length || t < things.length; i++) {
-    const kind = pattern[i % pattern.length];
-    if (kind === "object") {
-      const lot = things[t++] ?? pics[p++];
-      if (!lot) break;
-      const h = [170, 220, 140, 200][i % 4];
-      cols.push({ kind, items: [place(lot, h, 230)], offset: WALL - h }); // stands on the floor of the wall
-      continue;
-    }
+  const rhythm = ["large", "pair", "medium", "pair"] as const;
+  const cols: { items: Placed[]; offset: number }[] = [];
+  const queue = [...lots];
+  for (let i = 0; queue.length > 0; i++) {
+    const kind = rhythm[i % rhythm.length];
+    let items: Placed[];
     if (kind === "pair") {
-      const a = pics[p++];
-      const b = pics[p++] ?? things[t++];
-      if (!a) break;
-      const items = [place(a, 150, 220)];
-      if (b) items.push(place(b, 150, 220));
-      cols.push({ kind, items, offset: i % 3 === 0 ? 0 : 22 });
-      continue;
+      if (queue.length < 2) break;
+      // the pair share one width so they stack neatly
+      const a = place(queue.shift()!, SIZES.pair, 200);
+      const b = place(queue.shift()!, SIZES.pair, 200);
+      items = [a, b];
+    } else {
+      const lot = queue.shift()!;
+      items = [place(lot, lot.cutout ? SIZES[kind] * 0.82 : SIZES[kind], kind === "large" ? 360 : 280)];
     }
-    const lot = pics[p++] ?? things[t++];
-    if (!lot) break;
-    const h = kind === "big" ? WALL - 10 : kind === "big-low" ? WALL - 40 : 230;
-    const offset = kind === "mid-high" ? 8 : kind === "mid-low" ? WALL - 230 - 6 : kind === "big-low" ? 40 : 0;
-    cols.push({ kind, items: [place(lot, h)], offset });
+    const height = items.reduce((sum, p) => sum + p.h, 0) + GAP * (items.length - 1);
+    cols.push({ items, offset: Math.round((WALL - height) / 2) });
   }
   return cols;
 }
@@ -113,7 +108,7 @@ export function SoldRibbon({ count = 30, start = 60, title = "Sold at Sloane Str
   const cols = hang(lots);
 
   const wall = cols.map((col, i) => (
-    <div key={i} className="relative flex shrink-0 flex-col justify-start" style={{ height: WALL + 70, paddingTop: col.offset, gap: GAP }}>
+    <div key={i} className="relative flex shrink-0 flex-col items-center justify-start" style={{ height: WALL + 70, paddingTop: col.offset, gap: GAP }}>
       {col.items.map((p, k) => (
         <Lot key={`${p.lot.image}-${k}`} p={p} />
       ))}
@@ -138,7 +133,7 @@ export function SoldRibbon({ count = 30, start = 60, title = "Sold at Sloane Str
         </a>
       </div>
       <div className="origin-top-left max-md:[zoom:0.68]">
-        <Marquee gap={26} seconds={lots.length * 4.5} label="Lots sold at our past auctions, moving slowly; point at one to see its maker and price">
+        <Marquee gap={44} seconds={lots.length * 4.5} label="Lots sold at our past auctions, moving slowly; point at one to see its maker and price">
           {wall}
         </Marquee>
       </div>
