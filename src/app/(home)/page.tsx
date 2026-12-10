@@ -1056,7 +1056,7 @@ function IllustrationHero({
           height={size.height}
           preload
           sizes="(min-width: 1640px) 78rem, (min-width: 768px) 78vw, 100vw"
-          className="block h-auto w-full mix-blend-multiply"
+          className="block h-auto w-full"
         />
       </div>
     </section>

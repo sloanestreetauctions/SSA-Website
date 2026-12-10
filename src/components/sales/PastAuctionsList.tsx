@@ -73,7 +73,7 @@ export function PastAuctionsList({ rows }: { rows: PastRow[] }) {
                     sizes="(min-width: 768px) 144px, 96px"
                     priority={i < 4}
                     className={`object-contain transition-transform duration-[600ms] ease-[cubic-bezier(0.22,0.61,0.36,1)] group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100 ${
-                      row.photo.onWhite ? "mix-blend-multiply" : ""
+                      ""
                     }`}
                   />
                 )}

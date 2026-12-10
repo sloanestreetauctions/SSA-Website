@@ -3,6 +3,10 @@
     "width": 1086,
     "height": 1448
   },
+  "/images/pages/about/visit/illustration/image-clear.webp": {
+    "width": 2172,
+    "height": 724
+  },
   "/images/pages/about/visit/illustration/image.PNG": {
     "width": 2172,
     "height": 724
@@ -487,6 +491,10 @@
     "height": 1440,
     "width": 1800
   },
+  "/images/pages/home/hero/features/0/picture/image-clear.webp": {
+    "width": 2121,
+    "height": 610
+  },
   "/images/pages/home/hero/features/0/picture/image.PNG": {
     "width": 2121,
     "height": 610
@@ -510,6 +518,10 @@
   "/images/pages/home/hero/illustration/image.jpg": {
     "height": 724,
     "width": 2172
+  },
+  "/images/pages/home/hero/illustration/image.webp": {
+    "width": 2172,
+    "height": 724
   },
   "/images/pages/home/private-sales/picture/image.webp": {
     "width": 1600,

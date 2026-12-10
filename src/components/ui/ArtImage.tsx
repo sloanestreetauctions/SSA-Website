@@ -74,7 +74,7 @@ export function ArtImage({
         fill
         sizes={sizes}
         preload={priority}
-        className={`${fill ? "object-cover" : "object-contain"} ${!fill && insetWhenWhole ? "p-[6%]" : ""} ${onWhite ? "mix-blend-multiply" : ""} ${imageClassName}`}
+        className={`${fill ? "object-cover" : "object-contain"} ${!fill && insetWhenWhole ? "p-[6%]" : ""} ${imageClassName}`}
       />
       {image.isPlaceholder && showPlaceholderTag && <PlaceholderTag />}
     </div>
