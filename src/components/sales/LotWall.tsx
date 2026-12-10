@@ -59,9 +59,8 @@ export function LotWall({
                 <div
                   className={`relative aspect-[4/5] overflow-hidden ${big ? "md:aspect-auto md:min-h-0 md:flex-1" : ""}`}
                   style={{
-                    background: dark
-                      ? "radial-gradient(ellipse 85% 75% at 50% 42%, #24345c 0%, #142042 60%, #0c1530 100%)"
-                      : "radial-gradient(ellipse 85% 75% at 50% 42%, #efebe4 0%, #e3dccf 60%, #d6cebf 100%)",
+                    /* Cream behind every picture, even on the navy band. */
+                    background: "radial-gradient(ellipse 85% 75% at 50% 42%, #efebe4 0%, #e3dccf 60%, #d6cebf 100%)",
                   }}
                 >
                   {/* The picture at its true shape, centred and as large as fits, so a plain shadow can sit under it
@@ -74,9 +73,7 @@ export function LotWall({
                         width: `min(100cqw, calc(100cqh * ${lot.ratio}))`,
                         boxShadow: lot.cutout
                           ? undefined
-                          : dark
-                            ? "0 16px 26px -10px rgba(0,0,0,.6), 0 2px 6px rgba(0,0,0,.3)"
-                            : "0 16px 26px -12px rgba(50,38,25,.42), 0 2px 6px rgba(50,38,25,.12)",
+                          : "0 16px 26px -12px rgba(50,38,25,.42), 0 2px 6px rgba(50,38,25,.12)",
                       }}
                     >
                       <Image
@@ -85,7 +82,7 @@ export function LotWall({
                         fill
                         sizes="(min-width: 1440px) 18rem, (min-width: 768px) 24vw, 70vw"
                         className="object-contain"
-                        style={lot.cutout ? { filter: `drop-shadow(0 10px 8px rgba(${dark ? "0,0,0,.45" : "60,45,30,.2"}))` } : undefined}
+                        style={lot.cutout ? { filter: `drop-shadow(0 10px 8px rgba(60,45,30,.2))` } : undefined}
                       />
                     </div>
                   </div>
