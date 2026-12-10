@@ -708,7 +708,7 @@ export default config({
           totalLabel: line("Under the total", "e.g. including buyer’s premium"),
           lotsLabel: line("Heading for the top lots", "e.g. Top lots"),
           lots: fields.array(
-            fields.object({ name: requiredLine("Lot", "e.g. René Magritte, Le Somnambule"), price: requiredLine("Price", "e.g. £170,000") }),
+            fields.object({ name: requiredLine("Lot", "e.g. René Magritte, Le Somnambule"), price: requiredLine("Price", "e.g. £170,000"), picture: photo("home", "Photograph", "The lot in the saleroom (hanging on the wall, in its box), square, sharp and face-on. Without one, the catalogue photograph is used.") }),
             { label: "Top lots", description: "Three or four.", itemLabel: (p) => p.fields.name.value || "New lot" },
           ),
           linkLabel: line("Link", "e.g. See all the highlights"),

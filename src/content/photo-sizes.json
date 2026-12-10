@@ -401,7 +401,7 @@
   },
   "/images/pages/home/departments/items/0/room/image.webp": {
     "width": 2000,
-    "height": 909
+    "height": 1248
   },
   "/images/pages/home/departments/items/1/picture/image.jpg": {
     "height": 1400,
@@ -416,8 +416,8 @@
     "height": 597
   },
   "/images/pages/home/departments/items/1/room/image.webp": {
-    "width": 2000,
-    "height": 909
+    "width": 1957,
+    "height": 1571
   },
   "/images/pages/home/departments/items/2/picture/image.jpg": {
     "height": 1400,
@@ -432,8 +432,8 @@
     "height": 854
   },
   "/images/pages/home/departments/items/2/room/image.webp": {
-    "width": 1920,
-    "height": 1746
+    "width": 1646,
+    "height": 1496
   },
   "/images/pages/home/departments/items/3/picture/image.jpg": {
     "height": 1400,
@@ -449,7 +449,7 @@
   },
   "/images/pages/home/departments/items/3/room/image.webp": {
     "width": 2000,
-    "height": 1818
+    "height": 1817
   },
   "/images/pages/home/departments/items/4/picture/image.webp": {
     "width": 1224,
@@ -465,7 +465,7 @@
   },
   "/images/pages/home/departments/items/4/room/image.webp": {
     "width": 2000,
-    "height": 1817
+    "height": 1632
   },
   "/images/pages/home/departments/items/5/picture/image.webp": {
     "width": 759,
@@ -480,8 +480,8 @@
     "height": 475
   },
   "/images/pages/home/departments/items/5/room/image.webp": {
-    "width": 1760,
-    "height": 1600
+    "width": 2000,
+    "height": 1380
   },
   "/images/pages/home/features/2/picture/image.jpg": {
     "height": 1066,
@@ -526,6 +526,22 @@
   "/images/pages/home/private-sales/picture/image.webp": {
     "width": 1600,
     "height": 1360
+  },
+  "/images/pages/home/proof/lots/0/picture/image.webp": {
+    "width": 2000,
+    "height": 1968
+  },
+  "/images/pages/home/proof/lots/1/picture/image.webp": {
+    "width": 1644,
+    "height": 1170
+  },
+  "/images/pages/home/proof/lots/2/picture/image.webp": {
+    "width": 1450,
+    "height": 2000
+  },
+  "/images/pages/home/proof/lots/3/picture/image.webp": {
+    "width": 2000,
+    "height": 1322
   },
   "/images/pages/home/spotlight/picture/image.webp": {
     "width": 2343,
