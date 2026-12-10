@@ -92,7 +92,7 @@ export function LotWall({
                 </div>
                 <div className="mt-4 font-serif [font-variation-settings:'opsz'_18]">
                   {lot.maker && (
-                    <p className={`line-clamp-1 font-sans text-[0.75rem] tracking-[0.14em] uppercase ${dark ? "text-ivory/60" : "text-ink-soft"}`}>{lot.maker}</p>
+                    <p className={`line-clamp-1 font-sans text-[0.75rem] tracking-[0.14em] uppercase ${dark ? "text-ivory/60" : "text-ink-soft"}`}>{lot.maker.replace(/\s*\([^)]*\d{4}[^)]*\)\s*/g, " ").trim()}</p>
                   )}
                   {lot.title && (
                     <h3 className={`mt-1 line-clamp-2 leading-snug [font-variation-settings:'opsz'_36] ${big ? "text-[1.1875rem] md:text-[1.625rem]" : "text-[1.1875rem]"}`}>{lot.title}</h3>
