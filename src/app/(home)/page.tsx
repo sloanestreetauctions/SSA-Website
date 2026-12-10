@@ -545,28 +545,47 @@ function findLot(name: string) {
 }
 
 /** A top lot, large: shown whole on a softly lit navy ground, with its name and hammer price beneath. */
-function TopLot({ name, price }: { name: string; price: string }) {
-  const lot = findLot(name);
+function TopLot({
+  name,
+  price,
+  picture,
+}: {
+  name: string;
+  price: string;
+  picture?: { image?: string | null; alt?: string | null } | null;
+}) {
+  const lot = picture?.image ? null : findLot(name);
   return (
     <figure className="group">
       <div
-        className="relative aspect-[4/5] overflow-hidden"
+        className="relative aspect-square overflow-hidden"
         style={{
           background:
             "radial-gradient(ellipse 80% 75% at 50% 45%, #253663 0%, #15214a 62%, #0d1633 100%)",
         }}
       >
-        {lot && (
-          <div className="absolute inset-[12%] transition-transform duration-[900ms] ease-(--ease-gallery) group-hover:scale-[1.05] motion-reduce:transition-none">
-            <Image
-              src={versioned(lot.image)}
-              alt={lot.alt || name}
-              fill
-              sizes="(min-width: 1024px) 22vw, 45vw"
-              className="object-contain"
-              style={{ filter: "drop-shadow(0 12px 14px rgba(0,0,0,.45))" }}
-            />
-          </div>
+        {picture?.image ? (
+          /* the lot photographed in the saleroom */
+          <Image
+            src={versioned(picture.image)}
+            alt={picture.alt || name}
+            fill
+            sizes="(min-width: 1024px) 22vw, 45vw"
+            className="object-cover transition-transform duration-[900ms] ease-(--ease-gallery) group-hover:scale-[1.04] motion-reduce:transition-none"
+          />
+        ) : (
+          lot && (
+            <div className="absolute inset-[12%] transition-transform duration-[900ms] ease-(--ease-gallery) group-hover:scale-[1.05] motion-reduce:transition-none">
+              <Image
+                src={versioned(lot.image)}
+                alt={lot.alt || name}
+                fill
+                sizes="(min-width: 1024px) 22vw, 45vw"
+                className="object-contain"
+                style={{ filter: "drop-shadow(0 12px 14px rgba(0,0,0,.45))" }}
+              />
+            </div>
+          )
         )}
       </div>
       <figcaption className="mt-4">
@@ -644,7 +663,7 @@ function ProofBand() {
             <ol className="mt-5 grid grid-cols-2 gap-x-5 gap-y-8 md:grid-cols-4 md:gap-x-6">
               {lots.map((l, i) => (
                 <li key={i}>
-                  <TopLot name={l.name} price={l.price} />
+                  <TopLot name={l.name} price={l.price} picture={l.picture} />
                 </li>
               ))}
             </ol>
