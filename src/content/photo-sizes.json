@@ -19,6 +19,10 @@
     "width": 1536,
     "height": 1024
   },
+  "/images/pages/bar-cafe/hero/illustration/shopfront.png": {
+    "width": 1536,
+    "height": 1024
+  },
   "/images/pages/calendar/sales/1/photo/image.jpg": {
     "height": 1291,
     "width": 958
@@ -1214,6 +1218,10 @@
   "/images/pages/private-sales/hero/illustration/image.png": {
     "width": 2172,
     "height": 724
+  },
+  "/images/pages/private-sales/hero/illustration/shopfront.png": {
+    "width": 1670,
+    "height": 942
   },
   "/images/pages/sell/fees/photo/clean.webp": {
     "width": 1800,
