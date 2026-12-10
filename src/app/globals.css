@@ -247,18 +247,8 @@
   }
 }
 
-/* Menu drop-downs: appear at once, solid, with only a tiny settle down (skipped for
-   reduced motion). No fade, so a busy page can never leave a see-through, half-drawn panel. */
-@media (prefers-reduced-motion: no-preference) {
-  .menu-panel {
-    animation: menu-in 140ms ease-out both;
-  }
-}
-@keyframes menu-in {
-  from {
-    transform: translateY(-3px);
-  }
-}
+/* Menu drop-downs appear and disappear instantly, with no animation: Safari can leave a
+   ghost of an animated panel on screen after it closes. */
 
 /* Mailing-list panel: rises gently into view (skipped for reduced motion). */
 @keyframes ssa-rise {

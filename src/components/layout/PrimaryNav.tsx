@@ -202,11 +202,12 @@ function Dropdown({
       {/* The list, hanging just below the header bar. The space above it is part of it (invisible), so it stays open while the pointer moves down. */}
       <div
         id={panelId}
-        hidden={!open}
-        style={{ paddingTop: drop }}
+        style={{ paddingTop: drop, visibility: open ? "visible" : "hidden" }}
+        aria-hidden={!open}
+        inert={!open}
         className={`absolute top-full z-50 ${align === "start" ? "-left-6" : "-right-6"}`}
       >
-        <ul className="menu-panel min-w-[15rem] border-t border-gold/70 bg-navy-deep py-3 text-left shadow-[0_18px_40px_-18px_rgba(0,0,0,0.6)]">
+        <ul className="min-w-[15rem] border-t border-gold/70 bg-navy-deep py-3 text-left shadow-[0_18px_40px_-18px_rgba(0,0,0,0.6)]">
           {entry.children.map((child) => {
             const here = isCurrentPage(pathname, child.href);
             return (
