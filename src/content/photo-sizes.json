@@ -19,6 +19,10 @@
     "width": 1536,
     "height": 1024
   },
+  "/images/pages/bar-cafe/hero/illustration/shopfront.webp": {
+    "width": 1506,
+    "height": 1024
+  },
   "/images/pages/calendar/sales/1/photo/image.jpg": {
     "height": 1291,
     "width": 958
@@ -659,9 +663,9 @@
     "width": 2400,
     "height": 1586
   },
-  "/images/pages/how-to-buy/hero/photo/image.PNG": {
-    "width": 1216,
-    "height": 1194
+  "/images/pages/how-to-buy/hero/photo/image.jpg": {
+    "height": 5962,
+    "width": 8646
   },
   "/images/pages/jewellery/hero/photo/clean.webp": {
     "width": 1709,
@@ -1214,6 +1218,10 @@
   "/images/pages/private-sales/hero/illustration/image.png": {
     "width": 2172,
     "height": 724
+  },
+  "/images/pages/private-sales/hero/illustration/shopfront.webp": {
+    "width": 1670,
+    "height": 942
   },
   "/images/pages/sell/fees/photo/clean.webp": {
     "width": 1800,
