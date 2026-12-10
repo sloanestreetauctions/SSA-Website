@@ -34,9 +34,8 @@
     "primaryButton": "",
     "secondaryButton": "Contact us",
     "illustration": {
-      "image": "/images/pages/about/visit/illustration/image-clear.webp",
-      "alt": "Watercolour illustration of the Sloane Street Auctions showroom on Fulham Road, with navy awnings and planted window boxes",
-      "onWhite": true
+      "image": "/images/pages/home/hero/illustration/image.webp",
+      "alt": "Watercolour of the Sloane Street Auctions shopfront on Fulham Road, with navy awnings, planters and passers-by"
     }
   },
   "seo": {
