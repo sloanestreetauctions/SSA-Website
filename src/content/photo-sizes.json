@@ -27,6 +27,10 @@
     "height": 842,
     "width": 961
   },
+  "/images/pages/calendar/sales/11/photo/clean.webp": {
+    "width": 1347,
+    "height": 1111
+  },
   "/images/pages/calendar/sales/11/photo/cutout.webp": {
     "width": 1409,
     "height": 1160
@@ -42,6 +46,10 @@
   "/images/pages/calendar/sales/13/photo/image.jpg": {
     "height": 2500,
     "width": 2275
+  },
+  "/images/pages/calendar/sales/14/photo/clean.webp": {
+    "width": 1276,
+    "height": 1610
   },
   "/images/pages/calendar/sales/14/photo/cutout.webp": {
     "width": 1249,
@@ -71,6 +79,10 @@
     "height": 2500,
     "width": 2053
   },
+  "/images/pages/calendar/sales/20/photo/clean.webp": {
+    "width": 1591,
+    "height": 1105
+  },
   "/images/pages/calendar/sales/20/photo/cutout.webp": {
     "width": 1508,
     "height": 1071
@@ -87,6 +99,10 @@
     "height": 2162,
     "width": 2500
   },
+  "/images/pages/calendar/sales/23/photo/clean.webp": {
+    "width": 1398,
+    "height": 1766
+  },
   "/images/pages/calendar/sales/23/photo/cutout.webp": {
     "width": 1332,
     "height": 1664
@@ -94,6 +110,10 @@
   "/images/pages/calendar/sales/23/photo/image.jpg": {
     "height": 2000,
     "width": 1620
+  },
+  "/images/pages/calendar/sales/24/photo/clean.webp": {
+    "width": 1355,
+    "height": 1800
   },
   "/images/pages/calendar/sales/24/photo/cutout.webp": {
     "width": 1363,
@@ -103,6 +123,10 @@
     "height": 2500,
     "width": 1893
   },
+  "/images/pages/calendar/sales/25/photo/clean.webp": {
+    "width": 1340,
+    "height": 1800
+  },
   "/images/pages/calendar/sales/25/photo/cutout.webp": {
     "width": 1359,
     "height": 1799
@@ -110,6 +134,10 @@
   "/images/pages/calendar/sales/25/photo/image.jpg": {
     "height": 3192,
     "width": 2500
+  },
+  "/images/pages/calendar/sales/26/photo/clean.webp": {
+    "width": 1800,
+    "height": 1330
   },
   "/images/pages/calendar/sales/26/photo/cutout.webp": {
     "width": 1565,
@@ -123,6 +151,10 @@
     "height": 2500,
     "width": 1782
   },
+  "/images/pages/calendar/sales/28/photo/clean.webp": {
+    "width": 1561,
+    "height": 1800
+  },
   "/images/pages/calendar/sales/28/photo/cutout.webp": {
     "width": 1493,
     "height": 1758
@@ -130,6 +162,10 @@
   "/images/pages/calendar/sales/28/photo/image.jpg": {
     "height": 2500,
     "width": 2074
+  },
+  "/images/pages/calendar/sales/29/photo/clean.webp": {
+    "width": 1800,
+    "height": 1413
   },
   "/images/pages/calendar/sales/29/photo/cutout.webp": {
     "width": 1790,
@@ -143,6 +179,10 @@
     "height": 1280,
     "width": 1158
   },
+  "/images/pages/calendar/sales/30/photo/clean.webp": {
+    "width": 1800,
+    "height": 1365
+  },
   "/images/pages/calendar/sales/30/photo/cutout.webp": {
     "width": 1633,
     "height": 1256
@@ -150,6 +190,10 @@
   "/images/pages/calendar/sales/30/photo/image.jpg": {
     "height": 1814,
     "width": 2500
+  },
+  "/images/pages/calendar/sales/31/photo/clean.webp": {
+    "width": 1274,
+    "height": 1800
   },
   "/images/pages/calendar/sales/31/photo/cutout.webp": {
     "width": 1203,
@@ -287,6 +331,10 @@
     "height": 3286,
     "width": 4000
   },
+  "/images/pages/highlights/items/2/photo/clean.webp": {
+    "width": 1346,
+    "height": 910
+  },
   "/images/pages/highlights/items/2/photo/cutout.webp": {
     "width": 1419,
     "height": 973
@@ -294,6 +342,10 @@
   "/images/pages/highlights/items/2/photo/image.jpg": {
     "height": 1066,
     "width": 1500
+  },
+  "/images/pages/highlights/items/2/photo2/clean.webp": {
+    "width": 865,
+    "height": 1437
   },
   "/images/pages/highlights/items/2/photo2/cutout.webp": {
     "width": 1024,
@@ -331,9 +383,17 @@
     "height": 3330,
     "width": 4000
   },
+  "/images/pages/highlights/items/7/photo/clean.webp": {
+    "width": 1800,
+    "height": 388
+  },
   "/images/pages/highlights/items/7/photo/image.png": {
     "width": 2048,
     "height": 548
+  },
+  "/images/pages/highlights/items/8/photo/clean.webp": {
+    "width": 1800,
+    "height": 1242
   },
   "/images/pages/highlights/items/8/photo/cutout.webp": {
     "width": 1800,
@@ -342,6 +402,10 @@
   "/images/pages/highlights/items/8/photo/image.jpg": {
     "height": 2857,
     "width": 4000
+  },
+  "/images/pages/highlights/items/9/photo/clean.webp": {
+    "width": 1709,
+    "height": 1158
   },
   "/images/pages/highlights/items/9/photo/image.png": {
     "width": 2048,
@@ -395,6 +459,10 @@
     "height": 755,
     "width": 900
   },
+  "/images/pages/home/departments/items/0/picture3/clean.webp": {
+    "width": 633,
+    "height": 808
+  },
   "/images/pages/home/departments/items/0/picture3/image.webp": {
     "width": 671,
     "height": 846
@@ -411,6 +479,10 @@
     "height": 491,
     "width": 900
   },
+  "/images/pages/home/departments/items/1/picture3/clean.webp": {
+    "width": 809,
+    "height": 559
+  },
   "/images/pages/home/departments/items/1/picture3/image.webp": {
     "width": 857,
     "height": 597
@@ -423,9 +495,17 @@
     "height": 1400,
     "width": 1124
   },
+  "/images/pages/home/departments/items/2/picture2/clean.webp": {
+    "width": 830,
+    "height": 480
+  },
   "/images/pages/home/departments/items/2/picture2/image.webp": {
     "width": 866,
     "height": 518
+  },
+  "/images/pages/home/departments/items/2/picture3/clean.webp": {
+    "width": 151,
+    "height": 805
   },
   "/images/pages/home/departments/items/2/picture3/image.webp": {
     "width": 311,
@@ -451,13 +531,25 @@
     "width": 2000,
     "height": 1817
   },
+  "/images/pages/home/departments/items/4/picture/clean.webp": {
+    "width": 1166,
+    "height": 1337
+  },
   "/images/pages/home/departments/items/4/picture/image.webp": {
     "width": 1224,
     "height": 1400
   },
+  "/images/pages/home/departments/items/4/picture2/clean.webp": {
+    "width": 808,
+    "height": 501
+  },
   "/images/pages/home/departments/items/4/picture2/image.webp": {
     "width": 847,
     "height": 554
+  },
+  "/images/pages/home/departments/items/4/picture3/clean.webp": {
+    "width": 810,
+    "height": 643
   },
   "/images/pages/home/departments/items/4/picture3/image.webp": {
     "width": 848,
@@ -467,6 +559,10 @@
     "width": 2000,
     "height": 1632
   },
+  "/images/pages/home/departments/items/5/picture/clean.webp": {
+    "width": 701,
+    "height": 1205
+  },
   "/images/pages/home/departments/items/5/picture/image.webp": {
     "width": 759,
     "height": 1274
@@ -474,6 +570,10 @@
   "/images/pages/home/departments/items/5/picture2/image.webp": {
     "width": 875,
     "height": 605
+  },
+  "/images/pages/home/departments/items/5/picture3/clean.webp": {
+    "width": 637,
+    "height": 436
   },
   "/images/pages/home/departments/items/5/picture3/image.webp": {
     "width": 710,
@@ -503,9 +603,17 @@
     "height": 1291,
     "width": 958
   },
+  "/images/pages/home/hero/features/2/picture/clean.webp": {
+    "width": 1359,
+    "height": 913
+  },
   "/images/pages/home/hero/features/2/picture/image.webp": {
     "width": 1419,
     "height": 973
+  },
+  "/images/pages/home/hero/features/3/picture/clean.webp": {
+    "width": 1800,
+    "height": 1440
   },
   "/images/pages/home/hero/features/3/picture/image.webp": {
     "width": 1800,
@@ -555,6 +663,10 @@
     "width": 1216,
     "height": 1194
   },
+  "/images/pages/jewellery/hero/photo/clean.webp": {
+    "width": 1709,
+    "height": 1158
+  },
   "/images/pages/jewellery/hero/photo/image.png": {
     "width": 2048,
     "height": 1407
@@ -567,6 +679,10 @@
     "width": 1280,
     "height": 954
   },
+  "/images/pages/past-results/items/1/photo/clean.webp": {
+    "width": 1320,
+    "height": 632
+  },
   "/images/pages/past-results/items/1/photo/image.webp": {
     "width": 1234,
     "height": 600
@@ -574,6 +690,10 @@
   "/images/pages/past-results/items/10/photo/image.webp": {
     "width": 1146,
     "height": 1400
+  },
+  "/images/pages/past-results/items/11/photo/clean.webp": {
+    "width": 1243,
+    "height": 987
   },
   "/images/pages/past-results/items/11/photo/image.webp": {
     "width": 1192,
@@ -587,9 +707,17 @@
     "width": 1400,
     "height": 1034
   },
+  "/images/pages/past-results/items/14/photo/clean.webp": {
+    "width": 1255,
+    "height": 1427
+  },
   "/images/pages/past-results/items/14/photo/image.webp": {
     "width": 1152,
     "height": 1316
+  },
+  "/images/pages/past-results/items/15/photo/clean.webp": {
+    "width": 1350,
+    "height": 530
   },
   "/images/pages/past-results/items/15/photo/image.webp": {
     "width": 1261,
@@ -599,6 +727,10 @@
     "width": 1162,
     "height": 1400
   },
+  "/images/pages/past-results/items/17/photo/clean.webp": {
+    "width": 909,
+    "height": 1584
+  },
   "/images/pages/past-results/items/17/photo/image.webp": {
     "width": 621,
     "height": 1140
@@ -607,13 +739,25 @@
     "width": 1400,
     "height": 459
   },
+  "/images/pages/past-results/items/19/photo/clean.webp": {
+    "width": 1412,
+    "height": 1133
+  },
   "/images/pages/past-results/items/19/photo/image.webp": {
     "width": 1346,
     "height": 1080
   },
+  "/images/pages/past-results/items/2/photo/clean.webp": {
+    "width": 1447,
+    "height": 1800
+  },
   "/images/pages/past-results/items/2/photo/image.webp": {
     "width": 1093,
     "height": 1358
+  },
+  "/images/pages/past-results/items/20/photo/clean.webp": {
+    "width": 1394,
+    "height": 1800
   },
   "/images/pages/past-results/items/20/photo/image.webp": {
     "width": 1019,
@@ -622,6 +766,10 @@
   "/images/pages/past-results/items/21/photo/image.webp": {
     "width": 1030,
     "height": 1400
+  },
+  "/images/pages/past-results/items/22/photo/clean.webp": {
+    "width": 1668,
+    "height": 1559
   },
   "/images/pages/past-results/items/22/photo/image.webp": {
     "width": 1169,
@@ -655,6 +803,10 @@
     "width": 1202,
     "height": 1400
   },
+  "/images/pages/past-results/items/3/photo/clean.webp": {
+    "width": 1347,
+    "height": 1096
+  },
   "/images/pages/past-results/items/3/photo/image.webp": {
     "width": 1259,
     "height": 1025
@@ -666,6 +818,10 @@
   "/images/pages/past-results/items/31/photo/image.webp": {
     "width": 1400,
     "height": 866
+  },
+  "/images/pages/past-results/items/32/photo/clean.webp": {
+    "width": 1800,
+    "height": 1446
   },
   "/images/pages/past-results/items/32/photo/image.webp": {
     "width": 1307,
@@ -691,9 +847,17 @@
     "width": 1150,
     "height": 1400
   },
+  "/images/pages/past-results/items/38/photo/clean.webp": {
+    "width": 1800,
+    "height": 1449
+  },
   "/images/pages/past-results/items/38/photo/image.webp": {
     "width": 1307,
     "height": 1052
+  },
+  "/images/pages/past-results/items/39/photo/clean.webp": {
+    "width": 1800,
+    "height": 1050
   },
   "/images/pages/past-results/items/39/photo/image.webp": {
     "width": 1333,
@@ -703,9 +867,17 @@
     "width": 1400,
     "height": 921
   },
+  "/images/pages/past-results/items/40/photo/clean.webp": {
+    "width": 1800,
+    "height": 1110
+  },
   "/images/pages/past-results/items/40/photo/image.webp": {
     "width": 1384,
     "height": 852
+  },
+  "/images/pages/past-results/items/41/photo/clean.webp": {
+    "width": 1800,
+    "height": 1282
   },
   "/images/pages/past-results/items/41/photo/image.webp": {
     "width": 1370,
@@ -714,6 +886,10 @@
   "/images/pages/past-results/items/42/photo/image.webp": {
     "width": 1191,
     "height": 1400
+  },
+  "/images/pages/past-results/items/43/photo/clean.webp": {
+    "width": 1343,
+    "height": 797
   },
   "/images/pages/past-results/items/43/photo/image.webp": {
     "width": 943,
@@ -727,9 +903,17 @@
     "width": 1400,
     "height": 1065
   },
+  "/images/pages/past-results/items/46/photo/clean.webp": {
+    "width": 1544,
+    "height": 1800
+  },
   "/images/pages/past-results/items/46/photo/image.webp": {
     "width": 1213,
     "height": 1400
+  },
+  "/images/pages/past-results/items/47/photo/clean.webp": {
+    "width": 1800,
+    "height": 1560
   },
   "/images/pages/past-results/items/47/photo/image.webp": {
     "width": 1301,
@@ -739,6 +923,10 @@
     "width": 1400,
     "height": 1160
   },
+  "/images/pages/past-results/items/49/photo/clean.webp": {
+    "width": 1569,
+    "height": 1747
+  },
   "/images/pages/past-results/items/49/photo/image.webp": {
     "width": 1183,
     "height": 1315
@@ -747,9 +935,17 @@
     "width": 1131,
     "height": 1400
   },
+  "/images/pages/past-results/items/50/photo/clean.webp": {
+    "width": 1374,
+    "height": 1782
+  },
   "/images/pages/past-results/items/50/photo/image.webp": {
     "width": 964,
     "height": 1249
+  },
+  "/images/pages/past-results/items/51/photo/clean.webp": {
+    "width": 1007,
+    "height": 811
   },
   "/images/pages/past-results/items/51/photo/image.webp": {
     "width": 1008,
@@ -759,89 +955,177 @@
     "width": 1103,
     "height": 1400
   },
+  "/images/pages/past-results/items/53/photo/clean.webp": {
+    "width": 997,
+    "height": 1041
+  },
   "/images/pages/past-results/items/53/photo/image.webp": {
     "width": 792,
     "height": 828
+  },
+  "/images/pages/past-results/items/54/photo/clean.webp": {
+    "width": 1623,
+    "height": 1800
   },
   "/images/pages/past-results/items/54/photo/image.webp": {
     "width": 1195,
     "height": 1326
   },
+  "/images/pages/past-results/items/55/photo/clean.webp": {
+    "width": 1428,
+    "height": 1800
+  },
   "/images/pages/past-results/items/55/photo/image.webp": {
     "width": 957,
     "height": 1207
+  },
+  "/images/pages/past-results/items/56/photo/clean.webp": {
+    "width": 1659,
+    "height": 1575
   },
   "/images/pages/past-results/items/56/photo/image.webp": {
     "width": 930,
     "height": 883
   },
+  "/images/pages/past-results/items/57/photo/clean.webp": {
+    "width": 914,
+    "height": 1331
+  },
   "/images/pages/past-results/items/57/photo/image.webp": {
     "width": 904,
     "height": 1316
+  },
+  "/images/pages/past-results/items/58/photo/clean.webp": {
+    "width": 1800,
+    "height": 1330
   },
   "/images/pages/past-results/items/58/photo/image.webp": {
     "width": 1162,
     "height": 859
   },
+  "/images/pages/past-results/items/59/photo/clean.webp": {
+    "width": 1800,
+    "height": 1407
+  },
   "/images/pages/past-results/items/59/photo/image.webp": {
     "width": 1362,
     "height": 1065
+  },
+  "/images/pages/past-results/items/6/photo/clean.webp": {
+    "width": 1084,
+    "height": 1145
   },
   "/images/pages/past-results/items/6/photo/image.webp": {
     "width": 972,
     "height": 1026
   },
+  "/images/pages/past-results/items/60/photo/clean.webp": {
+    "width": 1800,
+    "height": 1557
+  },
   "/images/pages/past-results/items/60/photo/image.webp": {
     "width": 1340,
     "height": 1160
+  },
+  "/images/pages/past-results/items/61/photo/clean.webp": {
+    "width": 1559,
+    "height": 1800
   },
   "/images/pages/past-results/items/61/photo/image.webp": {
     "width": 1136,
     "height": 1311
   },
+  "/images/pages/past-results/items/62/photo/clean.webp": {
+    "width": 1800,
+    "height": 1433
+  },
   "/images/pages/past-results/items/62/photo/image.webp": {
     "width": 1295,
     "height": 1031
+  },
+  "/images/pages/past-results/items/63/photo/clean.webp": {
+    "width": 1800,
+    "height": 1456
   },
   "/images/pages/past-results/items/63/photo/image.webp": {
     "width": 1318,
     "height": 1066
   },
+  "/images/pages/past-results/items/64/photo/clean.webp": {
+    "width": 1800,
+    "height": 1413
+  },
   "/images/pages/past-results/items/64/photo/image.webp": {
     "width": 1336,
     "height": 1048
+  },
+  "/images/pages/past-results/items/65/photo/clean.webp": {
+    "width": 1800,
+    "height": 1410
   },
   "/images/pages/past-results/items/65/photo/image.webp": {
     "width": 1266,
     "height": 991
   },
+  "/images/pages/past-results/items/66/photo/clean.webp": {
+    "width": 1800,
+    "height": 1049
+  },
   "/images/pages/past-results/items/66/photo/image.webp": {
     "width": 1297,
     "height": 757
+  },
+  "/images/pages/past-results/items/67/photo/clean.webp": {
+    "width": 1800,
+    "height": 1365
   },
   "/images/pages/past-results/items/67/photo/image.webp": {
     "width": 1213,
     "height": 921
   },
+  "/images/pages/past-results/items/68/photo/clean.webp": {
+    "width": 1800,
+    "height": 1161
+  },
   "/images/pages/past-results/items/68/photo/image.webp": {
     "width": 1359,
     "height": 877
+  },
+  "/images/pages/past-results/items/69/photo/clean.webp": {
+    "width": 1800,
+    "height": 1328
   },
   "/images/pages/past-results/items/69/photo/image.webp": {
     "width": 1121,
     "height": 828
   },
+  "/images/pages/past-results/items/7/photo/clean.webp": {
+    "width": 1348,
+    "height": 714
+  },
   "/images/pages/past-results/items/7/photo/image.webp": {
     "width": 1260,
     "height": 670
+  },
+  "/images/pages/past-results/items/70/photo/clean.webp": {
+    "width": 1274,
+    "height": 1800
   },
   "/images/pages/past-results/items/70/photo/image.webp": {
     "width": 879,
     "height": 1242
   },
+  "/images/pages/past-results/items/71/photo/clean.webp": {
+    "width": 1356,
+    "height": 1178
+  },
   "/images/pages/past-results/items/71/photo/image.webp": {
     "width": 1256,
     "height": 1092
+  },
+  "/images/pages/past-results/items/72/photo/clean.webp": {
+    "width": 1800,
+    "height": 994
   },
   "/images/pages/past-results/items/72/photo/image.webp": {
     "width": 849,
@@ -879,9 +1163,17 @@
     "width": 671,
     "height": 1400
   },
+  "/images/pages/past-results/items/80/photo/clean.webp": {
+    "width": 1454,
+    "height": 1800
+  },
   "/images/pages/past-results/items/80/photo/image.webp": {
     "width": 1118,
     "height": 1400
+  },
+  "/images/pages/past-results/items/81/photo/clean.webp": {
+    "width": 1364,
+    "height": 1800
   },
   "/images/pages/past-results/items/81/photo/image.webp": {
     "width": 1082,
@@ -895,6 +1187,10 @@
     "width": 1384,
     "height": 880
   },
+  "/images/pages/past-results/items/84/photo/clean.webp": {
+    "width": 1800,
+    "height": 1416
+  },
   "/images/pages/past-results/items/84/photo/image.webp": {
     "width": 1314,
     "height": 1035
@@ -907,6 +1203,10 @@
     "width": 1050,
     "height": 1400
   },
+  "/images/pages/past-results/items/9/photo/clean.webp": {
+    "width": 1350,
+    "height": 623
+  },
   "/images/pages/past-results/items/9/photo/image.webp": {
     "width": 1261,
     "height": 583
@@ -914,6 +1214,10 @@
   "/images/pages/private-sales/hero/illustration/image.png": {
     "width": 2172,
     "height": 724
+  },
+  "/images/pages/sell/fees/photo/clean.webp": {
+    "width": 1800,
+    "height": 1116
   },
   "/images/pages/sell/fees/photo/cutout.webp": {
     "width": 1574,
