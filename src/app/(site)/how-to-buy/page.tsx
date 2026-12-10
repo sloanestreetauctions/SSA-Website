@@ -130,7 +130,7 @@ export default function HowToBuyPage() {
       )}
 
       {/* ==================================================== RECENT RESULTS */}
-      <LotWall eyebrow="Recently sold" title="The kind of thing you could be bidding on" start={4} tone="dark" />
+      <LotWall eyebrow="Recently sold" title="From our recent auctions" start={4} tone="dark" />
 
       {/* ===================================================== AFTER THE SALE */}
       {(showPayment || showCollection) && (
