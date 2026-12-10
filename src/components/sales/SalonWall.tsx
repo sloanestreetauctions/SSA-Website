@@ -9,7 +9,7 @@ const measured = photoSizes as Record<
 >;
 
 /* Relative heights, largest in the middle, so the wall has a shape rather than a row of equals. */
-const HEIGHTS = [0.6, 0.82, 0.66, 1, 0.66, 0.82, 0.6];
+const HEIGHTS = [0.8, 0.92, 1, 0.92, 0.8];
 
 /**
  * A SALON HANG of recent results across the full width: framed pictures of
@@ -43,7 +43,7 @@ export function SalonWall({
 
   return (
     <section aria-label={title || eyebrow} className="bg-[#e2d8c6]">
-      <div className="relative z-[1] shell pt-16 md:pt-24">
+      <div className="relative z-[1] shell pt-14 md:pt-20">
         {eyebrow && (
           <p className="type-eyebrow mb-4 text-ink-soft">{eyebrow}</p>
         )}
@@ -54,15 +54,15 @@ export function SalonWall({
         )}
       </div>
 
-      <div className="relative pb-16 md:mt-14 md:pb-24">
-        <ul className="flex snap-x snap-mandatory pt-28 md:pt-0 scroll-px-5 items-stretch gap-6 overflow-x-auto px-5 [scrollbar-width:none] md:gap-7 md:overflow-visible md:px-8 lg:gap-10 lg:px-12 [&::-webkit-scrollbar]:hidden">
+      <div className="relative pb-14 md:mt-6 md:pb-20">
+        <ul className="flex snap-x snap-mandatory pt-16 md:pt-0 scroll-px-5 items-stretch gap-6 overflow-x-auto px-5 [scrollbar-width:none] md:gap-6 md:overflow-visible md:px-6 lg:gap-8 lg:px-10 [&::-webkit-scrollbar]:hidden">
           {lots.map((lot, i) => {
             const picture = (
               <div className="relative">
                 {/* A pool of gallery light on the wall, brightest just above the frame. */}
                 <div
                   aria-hidden
-                  className="pointer-events-none absolute -inset-x-[45%] -top-[70%] -bottom-[25%]"
+                  className="pointer-events-none absolute -inset-x-[30%] -top-[45%] -bottom-[15%]"
                   style={{
                     background:
                       "radial-gradient(ellipse 50% 55% at 50% 38%, rgba(255,250,238,.85), rgba(255,250,238,.35) 45%, transparent 72%)",
@@ -92,7 +92,7 @@ export function SalonWall({
                 className="flex w-[calc(15rem*var(--w))] shrink-0 snap-start flex-col md:w-auto md:min-w-0 md:[flex:var(--w)_1_0%]"
                 style={{ ["--w" as string]: `${lot.w}` }}
               >
-                <div aria-hidden className="min-h-[2.5rem] flex-1" />
+                <div aria-hidden className="min-h-[1.5rem] flex-1" />
                 {lot.link ? (
                   <a href={lot.link} className="group block">
                     {picture}
@@ -100,7 +100,7 @@ export function SalonWall({
                 ) : (
                   <div className="group">{picture}</div>
                 )}
-                <div className="min-h-[6.5rem] flex-1 pt-4 font-serif [font-variation-settings:'opsz'_18]">
+                <div className="min-h-[5.5rem] flex-[1_0_auto] pt-4 font-serif [font-variation-settings:'opsz'_18]">
                   {lot.maker && (
                     <p className="line-clamp-1 font-sans text-[0.6875rem] tracking-[0.14em] text-ink-soft uppercase">
                       {lot.maker
