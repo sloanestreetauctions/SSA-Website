@@ -424,7 +424,7 @@ function PrivateSalesPanel() {
               alt={p.picture.alt ?? ""}
               fill
               sizes="(min-width: 1440px) 42rem, (min-width: 768px) 50vw, 100vw"
-              className="object-cover transition-transform duration-[900ms] ease-(--ease-gallery) group-hover:scale-[1.025] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+              className="object-cover object-center transition-transform duration-[900ms] ease-(--ease-gallery) group-hover:scale-[1.025] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
             />
           )}
         </Link>
