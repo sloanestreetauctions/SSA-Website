@@ -13,7 +13,7 @@
         "linkLabel": "Request a valuation",
         "linkHref": "/valuation",
         "picture": {
-          "image": "/images/pages/home/hero/features/0/picture/image.PNG",
+          "image": "/images/pages/home/hero/features/0/picture/image-clear.webp",
           "alt": "Watercolour illustration of the Sloane Street Auctions shopfront, with navy awnings and planters along the pavement",
           "onWhite": true
         }
@@ -64,7 +64,7 @@
       }
     ],
     "illustration": {
-      "image": "/images/pages/home/hero/illustration/image.jpg",
+      "image": "/images/pages/home/hero/illustration/image.webp",
       "alt": "Watercolour of the Sloane Street Auctions shopfront on Fulham Road, with navy awnings, planters and passers-by"
     },
     "showWords": false,
