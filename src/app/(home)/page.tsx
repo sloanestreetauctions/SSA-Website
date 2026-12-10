@@ -545,6 +545,12 @@ function findLot(name: string) {
 }
 
 /** A top lot, large: shown whole on a softly lit navy ground, with its name and hammer price beneath. */
+/** Width ÷ height of a photograph, as measured when the site is built. */
+function lotRatio(image?: string | null) {
+  const s = image ? measured[image] : undefined;
+  return s ? s.width / s.height : 1;
+}
+
 function TopLot({
   name,
   price,
@@ -555,14 +561,19 @@ function TopLot({
   picture?: { image?: string | null; alt?: string | null } | null;
 }) {
   const lot = picture?.image ? null : findLot(name);
+  const ratio = lotRatio(picture?.image);
   return (
     <figure className="group">
       <div
-        className="relative aspect-square overflow-hidden"
-        style={{
-          background:
-            "radial-gradient(ellipse 80% 75% at 50% 45%, #253663 0%, #15214a 62%, #0d1633 100%)",
-        }}
+        className={`relative overflow-hidden ${picture?.image ? "" : "aspect-square"}`}
+        style={
+          picture?.image
+            ? { aspectRatio: `${ratio}` }
+            : {
+                background:
+                  "radial-gradient(ellipse 80% 75% at 50% 45%, #253663 0%, #15214a 62%, #0d1633 100%)",
+              }
+        }
       >
         {picture?.image ? (
           /* the lot photographed in the saleroom */
@@ -660,9 +671,16 @@ function ProofBand() {
                 </SmartLink>
               )}
             </div>
-            <ol className="mt-5 grid grid-cols-2 gap-x-5 gap-y-8 md:grid-cols-4 md:gap-x-6">
+            <ol className="mt-5 flex flex-col gap-8 md:flex-row md:items-start md:gap-6">
               {lots.map((l, i) => (
-                <li key={i}>
+                /* each lot gets width in proportion to its photograph's shape, so the row is one even height */
+                <li
+                  key={i}
+                  className="md:min-w-0"
+                  style={{
+                    flex: `${l.picture?.image ? lotRatio(l.picture.image) : 1} 1 0%`,
+                  }}
+                >
                   <TopLot name={l.name} price={l.price} picture={l.picture} />
                 </li>
               ))}
