@@ -166,7 +166,7 @@ export default function BarCafePage() {
                   )}
                   {visit.instagram && (
                     <li>
-                      <a href={visit.instagram} className={`inline-flex items-center gap-2 ${inkLink}`}>
+                      <a href={instagramUrl(visit.instagram)} className={`inline-flex items-center gap-2 ${inkLink}`}>
                         <InstagramIcon size={20} /> Instagram
                       </a>
                     </li>
@@ -184,4 +184,11 @@ export default function BarCafePage() {
       )}
     </>
   );
+}
+
+/** Accepts a full link, or just the handle ("@name" or "name"), as typed in the editor. */
+function instagramUrl(value: string): string {
+  const v = value.trim();
+  if (/^https?:\/\//i.test(v)) return v;
+  return `https://www.instagram.com/${v.replace(/^@/, "").replace(/^(www\.)?instagram\.com\//i, "").replace(/\/+$/, "")}/`;
 }

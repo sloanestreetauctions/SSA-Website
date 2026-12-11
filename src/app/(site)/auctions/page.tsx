@@ -4,7 +4,7 @@ import Link from "next/link";
 import { routes } from "@/lib/routes";
 import { getSales } from "@/lib/sales";
 import { jsonLd, salesData } from "@/lib/structured-data";
-import { auctionsPage as c, easyLive, hasPhoto, isShown } from "@/content";
+import { auctionsPage as c, hasPhoto, isShown } from "@/content";
 import { FeaturedLots } from "@/components/sales/FeaturedLots";
 import { SaleCard } from "@/components/sales/SaleCard";
 import { AuctionTabs } from "@/components/sales/AuctionTabs";
@@ -41,14 +41,6 @@ export default async function AuctionsPage() {
             <h1 className={pageTitle}>{c.title}</h1>
             {c.intro && <p className={`mt-4 ${serifText} text-[1.3125rem] text-ink-soft`}>{c.intro}</p>}
           </div>
-          {easyLive.site && c.catalogueLinkLabel && (
-            <a
-              href={easyLive.site}
-              className={`group inline-flex items-center gap-3 ${serifText} border-b border-ink/40 pb-0.5 text-[1.1875rem] hover:border-ink`}
-            >
-              {c.catalogueLinkLabel} <Arrow />
-            </a>
-          )}
         </div>
 
         <AuctionTabs current="upcoming" />
