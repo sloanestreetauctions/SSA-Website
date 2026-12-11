@@ -78,10 +78,10 @@ export function MobileMenu({ tone = "light", menu }: { tone?: "dark" | "light"; 
             </ul>
 
             <div className="mt-10 grid gap-3">
-              {easyLive.site && (
-                <a href={easyLive.site} className="flex min-h-12 items-center gap-3 border border-gold-pale/50 px-5 text-[0.9375rem]">
+              {easyLive.lotSearch && (
+                <a href="/auctions#lot-search" onClick={close} className="flex min-h-12 items-center gap-3 border border-gold-pale/50 px-5 text-[0.9375rem]">
                   <SearchIcon size={18} />
-                  Search lots and catalogues
+                  Search lots
                 </a>
               )}
               <Link

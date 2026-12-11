@@ -73,10 +73,11 @@ export function SiteHeader({ tone = "light" }: { tone?: HeaderTone }) {
           <Suspense fallback={<NavGroupLinks entries={menu.right} label="More" pathname={null} align="end" />}>
             <NavGroup entries={menu.right} label="More" align="end" />
           </Suspense>
-          {easyLive.site && (
+          {/* Search: only once Easy Live has a lot search, which sits on Upcoming auctions. */}
+          {easyLive.lotSearch && (
             <a
-              href={easyLive.site}
-              aria-label="Search lots and catalogues on our auction site"
+              href="/auctions#lot-search"
+              aria-label="Search lots"
               className={`inline-flex min-h-11 items-center px-1 xl:px-0 ${soft}`}
             >
               <SearchIcon size={19} className="xl:size-[21px]" />
