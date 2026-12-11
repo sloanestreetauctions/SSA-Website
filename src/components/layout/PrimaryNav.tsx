@@ -199,10 +199,10 @@ function Dropdown({
         </svg>
       </button>
 
-      {/* The list, hanging just below the header bar. The space above it is part of it (invisible), so it stays open while the pointer moves down. */}
+      {/* The list, hanging just below the header bar. Removed entirely when closed (not just hidden): Safari otherwise sometimes leaves a frozen ghost of it on the page. The space above it is part of it (invisible), so it stays open while the pointer moves down. */}
       <div
         id={panelId}
-        style={{ paddingTop: drop, visibility: open ? "visible" : "hidden" }}
+        style={{ paddingTop: drop, display: open ? "block" : "none" }}
         aria-hidden={!open}
         inert={!open}
         className={`absolute top-full z-50 ${align === "start" ? "-left-6" : "-right-6"}`}
