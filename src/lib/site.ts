@@ -3,7 +3,7 @@
  * editing screen (/keystatic) and read from src/content; this file only
  * connects them to the pages they lead to.
  */
-import { isPageOn, navigation, policyLinks, settings } from "@/content";
+import { easyLive, isPageOn, navigation, policyLinks, settings } from "@/content";
 
 export const site = {
   name: "Sloane Street Auctions",
@@ -61,8 +61,10 @@ export function siteMenu({ bookingLive }: { bookingLive: boolean }): SiteMenu {
         { label: "Meet the Team", href: "/about/team" },
         { label: "Bar & Cafe", href: "/about/bar-cafe" },
         { label: "News", href: "/about/news" },
+        { label: h.contact.label || "Contact", href: "/contact" },
       ]),
-      link(h.contact.label, "/contact", h.contact.description),
+      // Bidders' account on the Easy Live auction site (signs them in first if needed).
+      easyLive.site ? { label: "My Account", href: new URL("/my-account", easyLive.site).toString() } : null,
     ]),
   };
 }

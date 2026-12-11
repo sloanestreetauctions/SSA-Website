@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
-import { signInLabel, valuationButtonLabel, type MenuEntry, type MenuLink, type SiteMenu } from "@/lib/site";
+import { valuationButtonLabel, type MenuEntry, type MenuLink, type SiteMenu } from "@/lib/site";
 import { easyLive } from "@/content";
 import { CloseIcon, MenuIcon, SearchIcon } from "@/components/ui/Icons";
 import { LogoLockup } from "./Logo";
@@ -91,14 +91,6 @@ export function MobileMenu({ tone = "light", menu }: { tone?: "dark" | "light"; 
               >
                 {valuationButtonLabel}
               </Link>
-              {easyLive.signIn && (
-                <a
-                  href={easyLive.signIn}
-                  className="flex min-h-12 items-center px-5 text-[0.9375rem] text-ivory/80 underline decoration-gold underline-offset-[6px]"
-                >
-                  {signInLabel}
-                </a>
-              )}
             </div>
           </nav>
         </div>
