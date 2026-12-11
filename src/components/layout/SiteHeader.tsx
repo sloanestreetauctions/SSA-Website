@@ -35,9 +35,9 @@ export function SiteHeader({ tone = "light" }: { tone?: HeaderTone }) {
         Skip to content
       </a>
 
-      {/* Bidders' sign-in link (Easy Live), on a slim line above the menu once its address is set in the editor. */}
+      {/* Bidders' sign-in link (Easy Live), on a slim line above the menu at every screen size, once its address is set in the editor. */}
       {easyLive.signIn && (
-        <div className="mx-auto hidden max-w-[88rem] justify-end px-16 pt-3 xl:flex">
+        <div className="mx-auto flex max-w-[88rem] justify-end px-5 pt-2.5 md:px-10 min-[860px]:px-6 lg:px-10 xl:px-16 xl:pt-3">
           <a
             href={easyLive.signIn}
             className={`inline-flex min-h-8 items-center gap-2 font-sans text-[0.8125rem] tracking-[0.06em] whitespace-nowrap ${soft}`}
@@ -54,7 +54,7 @@ export function SiteHeader({ tone = "light" }: { tone?: HeaderTone }) {
       {/* Equal columns either side, so the logo is always exactly central; the links spread evenly across each side. */}
       <div
         className={`mx-auto grid max-w-[88rem] grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-4 px-5 py-5 md:px-10 md:py-6 min-[860px]:gap-[clamp(1.5rem,5vw,4rem)] min-[860px]:px-6 lg:px-10 xl:px-16 2xl:gap-20 ${
-          easyLive.signIn ? "xl:pt-1 xl:pb-7" : "xl:py-7"
+          easyLive.signIn ? "pt-1 md:pt-1 xl:pt-1 xl:pb-7" : "xl:py-7"
         }`}
       >
         <div className="@container flex min-h-12 min-w-0 items-center min-[860px]:justify-end xl:min-h-[4.5rem]">
