@@ -207,7 +207,7 @@ function Dropdown({
         inert={!open}
         className={`absolute top-full z-50 ${align === "start" ? "-left-6" : "-right-6"}`}
       >
-        <ul className="min-w-[15rem] border-t border-gold/70 bg-navy-deep py-3 text-left shadow-[0_18px_40px_-18px_rgba(0,0,0,0.6)]">
+        <ul className="min-w-[15rem] border-t border-gold/70 bg-navy-deep py-3 text-left">
           {entry.children.map((child) => {
             const here = isCurrentPage(pathname, child.href);
             return (
