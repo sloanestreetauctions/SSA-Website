@@ -1,9 +1,20 @@
+import Image from "next/image";
+import { versioned } from "@/lib/photo-version";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/page-metadata";
 import type { ReactNode } from "react";
 import { Suspense } from "react";
 import Link from "next/link";
-import { contactPage, hasPhoto, isPageOn, isShown, mapsDirections, privateSalesPage, settings, telHref } from "@/content";
+import {
+  contactPage,
+  hasPhoto,
+  isPageOn,
+  isShown,
+  mapsDirections,
+  privateSalesPage,
+  settings,
+  telHref,
+} from "@/content";
 import { Breadcrumbs } from "@/components/ui/Editorial";
 import { PhotoToCome } from "@/components/ui/PhotoToCome";
 import { SplitHeader, splitMedia } from "@/components/ui/SplitHeader";
@@ -17,34 +28,145 @@ const c = contactPage;
 
 export const metadata: Metadata = pageMetadata("/contact", c.seo);
 
-const underline = "underline decoration-ink/30 underline-offset-4 hover:decoration-ink";
+const underline =
+  "underline decoration-ink/30 underline-offset-4 hover:decoration-ink";
 
 /** CONTACT — built to the approved Direction C mockup. */
 export default function ContactPage() {
+  const photo = hasPhoto(c.hero.photo);
+  // Opening hours, getting here and Private Sales: under the details beside a photograph, or as a second column when there is none.
+  const more = (
+    <>
+      <div className="mt-9 max-w-[36rem] border-t border-line pt-6">
+        {c.hero.hoursTitle && (
+          <h2 className="mb-2 font-serif text-[1.75rem] [font-variation-settings:'opsz'_36]">
+            {c.hero.hoursTitle}
+          </h2>
+        )}
+        <dl className={`${serifText} text-[1.5rem]`}>
+          {settings.openingHours.map(({ days: day, times: time }) => (
+            <div key={day} className="grid grid-cols-[1fr_auto] py-0.5">
+              <dt className="text-ink-soft">{day}</dt>
+              <dd className="text-ink-soft tabular-nums">{time}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+
+      {c.hero.gettingHere && (
+        <div className="mt-8 max-w-[36rem] border-t border-line pt-6">
+          {c.hero.gettingHereTitle && (
+            <h2 className="mb-2 font-serif text-[1.75rem] [font-variation-settings:'opsz'_36]">
+              {c.hero.gettingHereTitle}
+            </h2>
+          )}
+          <ul
+            className={`${serifText} space-y-1.5 text-[1.25rem] leading-snug text-ink-soft`}
+          >
+            {c.hero.gettingHere
+              .split("\n")
+              .map((l) => l.trim())
+              .filter(Boolean)
+              .map((l, i) => (
+                <li key={`${l}-${i}`}>{l}</li>
+              ))}
+          </ul>
+        </div>
+      )}
+
+      {/* The Private Sales gallery is at a different address: shown separately so nobody goes to the wrong one. */}
+      {isPageOn("/private-sales") && privateSalesPage.contact.address && (
+        <div className="mt-8 max-w-[36rem] border-t border-line pt-6">
+          <h2 className="mb-2 font-serif text-[1.75rem] [font-variation-settings:'opsz'_36]">
+            Private Sales
+          </h2>
+          <p
+            className={`${serifText} text-[1.25rem] leading-snug text-ink-soft`}
+          >
+            Our Private Sales department has its own address, separate from the
+            saleroom:
+          </p>
+          <address
+            className={`mt-2 not-italic ${serifText} text-[1.25rem] leading-snug text-ink`}
+          >
+            {privateSalesPage.contact.address.split("\n").map((l, i) => (
+              <span key={`${l}-${i}`} className="block">
+                {l}
+              </span>
+            ))}
+          </address>
+          <p className={`mt-2 ${serifText} text-[1.25rem]`}>
+            {privateSalesPage.contact.phone && (
+              <>
+                <a
+                  href={telHref(privateSalesPage.contact.phone)}
+                  className={`whitespace-nowrap ${underline}`}
+                >
+                  {privateSalesPage.contact.phone}
+                </a>
+                {" · "}
+              </>
+            )}
+            <Link href="/private-sales" className={underline}>
+              About Private Sales
+            </Link>
+          </p>
+        </div>
+      )}
+    </>
+  );
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(organisationData())} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={jsonLd(organisationData())}
+      />
       <SplitHeader
-        breadcrumbs={<Breadcrumbs items={[{ label: c.hero.eyebrow || "Contact" }]} />}
-        media={hasPhoto(c.hero.photo) && <PhotoToCome photo={c.hero.photo} priority className={splitMedia} />}
+        breadcrumbs={
+          <Breadcrumbs items={[{ label: c.hero.eyebrow || "Contact" }]} />
+        }
+        media={
+          photo && c.hero.photo?.onWhite ? (
+            // a drawing (such as the shopfront watercolour) is shown whole, on the page itself
+            <div className="relative aspect-[3/2] lg:absolute lg:inset-0 lg:aspect-auto">
+              <Image src={versioned(c.hero.photo.image!)} alt={c.hero.photo.alt ?? ""} fill priority sizes="(min-width: 1024px) 45vw, 100vw" className="object-contain" />
+            </div>
+          ) : photo ? (
+            <PhotoToCome photo={c.hero.photo} priority className={splitMedia} />
+          ) : (
+            <div className="flex h-full flex-col justify-center [&>div:first-child]:mt-0 [&>div:first-child]:border-t-0 [&>div:first-child]:pt-0 lg:pt-[9.5rem]">
+              {more}
+            </div>
+          )
+        }
       >
-          {c.hero.eyebrow && <p className="type-eyebrow mb-5 text-ink-soft">{c.hero.eyebrow}</p>}
-          <h1 className="max-w-[17ch] font-serif text-[3rem] leading-[1.05] font-[350] tracking-[-0.02em] text-navy [font-variation-settings:'opsz'_72] md:text-[4.25rem] xl:text-[5rem]">
-            {c.hero.title}
-          </h1>
-          {c.hero.text && (
-            <p className={`mt-6 max-w-[36rem] ${serifText} text-[1.3125rem] leading-[1.5] text-ink-soft`}>{c.hero.text}</p>
-          )}
+        {c.hero.eyebrow && (
+          <p className="type-eyebrow mb-5 text-ink-soft">{c.hero.eyebrow}</p>
+        )}
+        <h1 className="max-w-[17ch] font-serif text-[3rem] leading-[1.05] font-[350] tracking-[-0.02em] text-navy [font-variation-settings:'opsz'_72] md:text-[4.25rem] xl:text-[5rem]">
+          {c.hero.title}
+        </h1>
+        {c.hero.text && (
+          <p
+            className={`mt-6 max-w-[36rem] ${serifText} text-[1.3125rem] leading-[1.5] text-ink-soft`}
+          >
+            {c.hero.text}
+          </p>
+        )}
 
-          <ul className={`mt-9 space-y-6 ${serifText} text-[1.5rem] leading-snug`}>
-            <Detail icon={<IconPin />}>
-              <span className="mb-1 block font-sans text-[0.8125rem] tracking-[0.14em] text-ink-soft uppercase">Saleroom</span>
-              {settings.addressLines.map((l) => (
-                <span key={l} className="block">
-                  {l}
-                </span>
-              ))}
-              {c.hero.mapsLinkLabel && (
+        <ul
+          className={`mt-9 space-y-6 ${serifText} text-[1.5rem] leading-snug`}
+        >
+          <Detail icon={<IconPin />}>
+            <span className="mb-1 block font-sans text-[0.8125rem] tracking-[0.14em] text-ink-soft uppercase">
+              Saleroom
+            </span>
+            {settings.addressLines.map((l) => (
+              <span key={l} className="block">
+                {l}
+              </span>
+            ))}
+            {c.hero.mapsLinkLabel && (
               <a
                 href={mapsDirections}
                 target="_blank"
@@ -54,104 +176,64 @@ export default function ContactPage() {
                 {c.hero.mapsLinkLabel} <span aria-hidden="true">→</span>
                 <span className="sr-only"> (opens in a new tab)</span>
               </a>
-              )}
-            </Detail>
-            <Detail icon={<IconPhone />}>
-              <a href={telHref(settings.mainPhone)} className={underline}>
-                {settings.mainPhone}
-              </a>
-              {settings.otherPhone && (
-                <>
-                  <br />
-                  <a href={telHref(settings.otherPhone)} className={underline}>
-                    {settings.otherPhone}
-                  </a>
-                </>
-              )}
-            </Detail>
-            <Detail icon={<IconMail />}>
-              <a href={`mailto:${settings.generalEmail}`} className={`break-all ${underline}`}>
-                {settings.generalEmail}
-              </a>
-            </Detail>
-            {settings.instagram && (
-              <Detail icon={<InstagramIcon size={22} />}>
-                <a href={settings.instagram} className={underline}>
-                  Instagram
-                </a>
-              </Detail>
             )}
-          </ul>
-
-          <div className="mt-9 max-w-[36rem] border-t border-line pt-6">
-            {c.hero.hoursTitle && <h2 className="mb-2 font-serif text-[1.75rem] [font-variation-settings:'opsz'_36]">{c.hero.hoursTitle}</h2>}
-            <dl className={`${serifText} text-[1.5rem]`}>
-              {settings.openingHours.map(({ days: day, times: time }) => (
-                <div key={day} className="grid grid-cols-[1fr_auto] py-0.5">
-                  <dt className="text-ink-soft">{day}</dt>
-                  <dd className="text-ink-soft tabular-nums">{time}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-
-          {c.hero.gettingHere && (
-            <div className="mt-8 max-w-[36rem] border-t border-line pt-6">
-              {c.hero.gettingHereTitle && (
-                <h2 className="mb-2 font-serif text-[1.75rem] [font-variation-settings:'opsz'_36]">{c.hero.gettingHereTitle}</h2>
-              )}
-              <ul className={`${serifText} space-y-1.5 text-[1.25rem] leading-snug text-ink-soft`}>
-                {c.hero.gettingHere
-                  .split("\n")
-                  .map((l) => l.trim())
-                  .filter(Boolean)
-                  .map((l, i) => (
-                    <li key={`${l}-${i}`}>{l}</li>
-                  ))}
-              </ul>
-            </div>
+          </Detail>
+          <Detail icon={<IconPhone />}>
+            <a href={telHref(settings.mainPhone)} className={underline}>
+              {settings.mainPhone}
+            </a>
+            {settings.otherPhone && (
+              <>
+                <br />
+                <a href={telHref(settings.otherPhone)} className={underline}>
+                  {settings.otherPhone}
+                </a>
+              </>
+            )}
+          </Detail>
+          <Detail icon={<IconMail />}>
+            <a
+              href={`mailto:${settings.generalEmail}`}
+              className={`break-all ${underline}`}
+            >
+              {settings.generalEmail}
+            </a>
+          </Detail>
+          {settings.instagram && (
+            <Detail icon={<InstagramIcon size={22} />}>
+              <a href={settings.instagram} className={underline}>
+                Instagram
+              </a>
+            </Detail>
           )}
+        </ul>
 
-          {/* The Private Sales gallery is at a different address: shown separately so nobody goes to the wrong one. */}
-          {isPageOn("/private-sales") && privateSalesPage.contact.address && (
-            <div className="mt-8 max-w-[36rem] border-t border-line pt-6">
-              <h2 className="mb-2 font-serif text-[1.75rem] [font-variation-settings:'opsz'_36]">Private Sales</h2>
-              <p className={`${serifText} text-[1.25rem] leading-snug text-ink-soft`}>
-                Our Private Sales department has its own address, separate from the saleroom:
-              </p>
-              <address className={`mt-2 not-italic ${serifText} text-[1.25rem] leading-snug text-ink`}>
-                {privateSalesPage.contact.address.split("\n").map((l, i) => (
-                  <span key={`${l}-${i}`} className="block">
-                    {l}
-                  </span>
-                ))}
-              </address>
-              <p className={`mt-2 ${serifText} text-[1.25rem]`}>
-                {privateSalesPage.contact.phone && (
-                  <>
-                    <a href={telHref(privateSalesPage.contact.phone)} className={`whitespace-nowrap ${underline}`}>
-                      {privateSalesPage.contact.phone}
-                    </a>
-                    {" · "}
-                  </>
-                )}
-                <Link href="/private-sales" className={underline}>
-                  About Private Sales
-                </Link>
-              </p>
-            </div>
-          )}
+        {photo ? more : null}
       </SplitHeader>
 
       {isShown(c.map) && <ShowroomMap />}
 
       {isShown(c.enquiries) && (
-        <section id="enquiries" aria-label={c.enquiries.title || "Enquiries"} className="shell scroll-mt-8 py-20 md:py-24">
-          <div className={`grid gap-10 lg:gap-16 ${c.enquiries.title || c.enquiries.text ? "lg:grid-cols-[22rem_1fr]" : ""}`}>
+        <section
+          id="enquiries"
+          aria-label={c.enquiries.title || "Enquiries"}
+          className="shell scroll-mt-8 py-20 md:py-24"
+        >
+          <div
+            className={`grid gap-10 lg:gap-16 ${c.enquiries.title || c.enquiries.text ? "lg:grid-cols-[22rem_1fr]" : ""}`}
+          >
             {(c.enquiries.title || c.enquiries.text) && (
               <div>
-                {c.enquiries.title && <h2 className={sectionTitle}>{c.enquiries.title}</h2>}
-                {c.enquiries.text && <p className={`mt-4 ${serifText} text-[1.25rem] text-ink-soft`}>{c.enquiries.text}</p>}
+                {c.enquiries.title && (
+                  <h2 className={sectionTitle}>{c.enquiries.title}</h2>
+                )}
+                {c.enquiries.text && (
+                  <p
+                    className={`mt-4 ${serifText} text-[1.25rem] text-ink-soft`}
+                  >
+                    {c.enquiries.text}
+                  </p>
+                )}
               </div>
             )}
             <Suspense fallback={null}>
