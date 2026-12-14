@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 
 export type FanCatalogue = { image: string; alt: string; title: string; date?: string | null; link?: string | null };
 
@@ -9,11 +9,12 @@ const SHOWN = 7; // catalogues in the fan at once
 const SPREAD = 36; // degrees from the back catalogue to the front one
 
 /**
- * The fanned pile of catalogues, with arrows to work through it: the catalogue
- * on top is named below with a link to turn its pages; "next" brings the next
+ * The fanned pile of catalogues, centred beside the section's words, with
+ * arrows under the words to work through the pile: "next" brings the next
  * (older) catalogue to the top and the fan shifts along, "previous" goes back.
+ * Hovering over a catalogue lifts it out with its sale and date.
  */
-export function CatalogueFan({ items }: { items: FanCatalogue[] }) {
+export function CatalogueFan({ items, children }: { items: FanCatalogue[]; children: ReactNode }) {
   const [top, setTop] = useState(0);
   const total = items.length;
   // The catalogues in the fan, back (left) to front (right): the one on top comes last.
@@ -26,10 +27,28 @@ export function CatalogueFan({ items }: { items: FanCatalogue[] }) {
     "inline-flex size-12 items-center justify-center border border-ivory/35 text-ivory transition-colors hover:border-ivory disabled:cursor-default disabled:opacity-30 disabled:hover:border-ivory/35";
 
   return (
-    <div className="md:col-span-8">
+    <div className="grid items-center gap-4 md:grid-cols-12 md:gap-8">
+      <div className="md:col-span-4">
+        {children}
+        {/* the arrows, and where you are in the pile */}
+        <div className="mt-10 flex items-center gap-4">
+          <div className="flex gap-2">
+            <button type="button" className={button} onClick={() => setTop((t) => Math.max(0, t - 1))} disabled={top === 0} aria-label="Newer catalogue">
+              <Chevron direction="left" />
+            </button>
+            <button type="button" className={button} onClick={() => setTop((t) => Math.min(total - 1, t + 1))} disabled={top >= total - 1} aria-label="Older catalogue">
+              <Chevron direction="right" />
+            </button>
+          </div>
+          <p aria-live="polite" className="font-sans text-[0.75rem] tracking-[0.16em] text-ivory/55 uppercase">
+            {top + 1} of {total}
+            <span className="sr-only">: {current.title}</span>
+          </p>
+        </div>
+      </div>
       <ul
         aria-label="Catalogues"
-        className="relative mx-auto h-[16rem] w-full max-w-[44rem] [--k:0.85] sm:h-[28rem] sm:[--k:1] md:h-[33rem]"
+        className="relative mx-auto md:col-span-8 h-[16rem] w-full max-w-[44rem] [--k:0.85] sm:h-[28rem] sm:[--k:1] md:h-[33rem]"
       >
         {shown.map(({ item, index }, p) => {
           const angle = n > 1 ? -SPREAD / 2 + p * step : 0;
@@ -68,29 +87,6 @@ export function CatalogueFan({ items }: { items: FanCatalogue[] }) {
         })}
       </ul>
 
-      {/* The catalogue on top, and the arrows. */}
-      <div className="mx-auto mt-6 flex max-w-[44rem] items-end justify-between gap-6 border-t border-ivory/15 pt-6">
-        <div aria-live="polite" className="min-w-0">
-          <p className="font-sans text-[0.6875rem] tracking-[0.16em] text-ivory/55 uppercase">
-            {top + 1} of {total}
-          </p>
-          <p className="mt-1.5 line-clamp-1 font-serif text-[1.375rem] leading-snug [font-variation-settings:'opsz'_36]">{current.title}</p>
-          {current.date && <p className="mt-0.5 font-serif text-[1.0625rem] text-ivory/70">{current.date}</p>}
-          {current.link && (
-            <a href={current.link} className="mt-3 inline-flex items-center gap-2 border-b border-ivory/40 pb-0.5 font-serif text-[1.0625rem] hover:border-ivory">
-              Turn the pages <span aria-hidden="true">↗</span>
-            </a>
-          )}
-        </div>
-        <div className="flex shrink-0 gap-2">
-          <button type="button" className={button} onClick={() => setTop((t) => Math.max(0, t - 1))} disabled={top === 0} aria-label="Newer catalogue">
-            <Chevron direction="left" />
-          </button>
-          <button type="button" className={button} onClick={() => setTop((t) => Math.min(total - 1, t + 1))} disabled={top >= total - 1} aria-label="Older catalogue">
-            <Chevron direction="right" />
-          </button>
-        </div>
-      </div>
     </div>
   );
 }

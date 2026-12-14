@@ -15,8 +15,16 @@ export function CatalogueStand() {
 
   return (
     <section aria-labelledby="catalogue-stand-title" className="theme-dark overflow-hidden bg-navy-deep text-ivory">
-      <div className="shell grid items-center gap-4 py-16 md:grid-cols-12 md:gap-8 md:py-24">
-        <div className="md:col-span-4">
+      <div className="shell py-16 md:py-24">
+        <CatalogueFan
+          items={items.map((item) => ({
+            image: versioned(item.cover!.image!),
+            alt: item.cover?.alt ?? "",
+            title: item.title ?? "",
+            date: item.date ?? null,
+            link: item.link ?? null,
+          }))}
+        >
           <p className="type-eyebrow mb-4 text-gold-pale">{covers.eyebrow || "From our archive"}</p>
           <h2
             id="catalogue-stand-title"
@@ -33,17 +41,7 @@ export function CatalogueStand() {
           >
             All past auctions <span aria-hidden="true">→</span>
           </Link>
-        </div>
-
-        <CatalogueFan
-          items={items.map((item) => ({
-            image: versioned(item.cover!.image!),
-            alt: item.cover?.alt ?? "",
-            title: item.title ?? "",
-            date: item.date ?? null,
-            link: item.link ?? null,
-          }))}
-        />
+        </CatalogueFan>
       </div>
     </section>
   );
