@@ -212,6 +212,9 @@ export default async function HomePage() {
       {/* ====================================================== WHAT WE SELL (mosaic) */}
       <Departments />
 
+      {/* ================================================== GALLERY WALL (moving, stone) */}
+      <SoldRibbon />
+
       {/* ========================================== SPOTLIGHT (full-width painting) */}
       <Spotlight s={home.spotlight} />
 
@@ -220,9 +223,6 @@ export default async function HomePage() {
 
       {/* ===================================================== SALE HIGHLIGHTS (navy) */}
       <HighlightsReel page="home" />
-
-      {/* ================================================== GALLERY WALL (moving, stone) */}
-      <SoldRibbon />
 
       {/* ======================================================= IN THE PRESS */}
       <PressStrip />
