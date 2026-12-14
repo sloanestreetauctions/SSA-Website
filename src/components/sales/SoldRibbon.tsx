@@ -112,20 +112,11 @@ export function SoldRibbon({ count = 30, start = 60, title = "Sold at Sloane Str
   return (
     <section
       aria-labelledby="sold-ribbon-title"
-      className="overflow-hidden pt-14 pb-16 md:pt-20 md:pb-20"
+      className="overflow-hidden py-8 md:py-12"
       style={{ background: "radial-gradient(ellipse 70% 90% at 50% 55%, #ece6db 0%, #e2dacb 55%, #d6ccba 100%)" }}
     >
-      <div className="shell mb-10 flex flex-wrap items-end justify-between gap-x-8 gap-y-2 md:mb-12">
-        <div>
-          <p className="type-eyebrow mb-3 text-ink-soft">From our past auctions</p>
-          <h2 id="sold-ribbon-title" className="font-serif text-[2.25rem] leading-tight font-[380] [font-variation-settings:'opsz'_60] md:text-[3rem]">
-            {title}
-          </h2>
-        </div>
-        <a href="/auctions/past" className="group inline-flex min-h-11 items-center gap-3 border-b border-ink/40 font-serif text-[1.1875rem] hover:border-ink">
-          Past auctions <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
-        </a>
-      </div>
+      {/* No heading: just the moving wall of sold pictures (named for screen readers). */}
+      <h2 id="sold-ribbon-title" className="sr-only">{title}</h2>
       <div className="origin-top-left max-md:[zoom:0.68]">
         <Marquee gap={44} seconds={lots.length * 4.5} label="Lots sold at our past auctions, moving slowly; point at one to see its maker and price">
           {wall}

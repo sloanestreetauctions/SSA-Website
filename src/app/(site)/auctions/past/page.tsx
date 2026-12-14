@@ -4,6 +4,7 @@ import { getSales } from "@/lib/sales";
 import { auctionsPage as c, isShown } from "@/content";
 import { AuctionTabs } from "@/components/sales/AuctionTabs";
 import { CoversReel } from "@/components/sales/CoversReel";
+import { HighlightsReel } from "@/components/sales/HighlightsReel";
 import { PastAuctionsList } from "@/components/sales/PastAuctionsList";
 import { saleDateParts } from "@/lib/format";
 import { Breadcrumbs } from "@/components/ui/Editorial";
@@ -64,6 +65,8 @@ export default async function PastAuctionsPage() {
     <div className="mt-20 md:mt-24">
       <CoversReel page="past" />
     </div>
+    {/* Recent results, on the light page under the navy catalogues band */}
+    <HighlightsReel page="past" />
     </>
   );
 }

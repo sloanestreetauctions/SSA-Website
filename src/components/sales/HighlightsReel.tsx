@@ -13,7 +13,7 @@ import { Slideshow } from "./Slideshow";
 export function HighlightsReel({ page }: { page: "home" | "auctions" | "past" }) {
   const h = highlights;
   if (!h.show || h.items.length === 0) return null;
-  if ((page === "auctions" || page === "past") && !h.showOnAuctionsPage) return null;
+  if (page === "auctions" && !h.showOnAuctionsPage) return null;
   if (page === "home" && h.showOnHome === false) return null;
   /** On the homepage the slideshow sits on a full-width navy band, to break up the page. */
   const dark = page === "home" && h.layout !== "row";
