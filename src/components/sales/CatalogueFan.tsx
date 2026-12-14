@@ -80,7 +80,7 @@ export function CatalogueFan({
       <div className="md:col-span-8">
         <ul
           aria-label="Catalogues"
-          className="relative mx-auto h-[22rem] w-full max-w-[54rem] [--k:0.8] sm:h-[32rem] sm:[--k:1] md:h-[37rem]"
+          className="relative mx-auto h-[19rem] w-full max-w-[54rem] [--k:0.8] sm:h-[29rem] sm:[--k:1] md:h-[33rem]"
         >
           {items.map((item, i) => {
             const d = place(i);
@@ -150,7 +150,7 @@ export function CatalogueFan({
           })}
         </ul>
         {/* the sale and date of the catalogue in the centre, below the pile */}
-        <div aria-hidden="true" className="-mt-2 text-center md:-mt-6">
+        <div aria-hidden="true" className="mt-1 text-center md:mt-2">
           <p className="font-serif text-[1.1875rem] leading-snug md:text-[1.375rem]">
             {current.title}
           </p>
