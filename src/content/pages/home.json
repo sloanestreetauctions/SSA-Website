@@ -157,10 +157,10 @@
         },
         "label3": "Nicolaes Maes · £16,000",
         "room": {
-          "image": "/images/pages/home/departments/items/0/room/image.webp",
-          "alt": "Francesco Albotto's View of the Piazzetta, Venice, in a gilt frame on the saleroom wall"
+          "image": "/images/pages/home/departments/items/0/picture/image.jpg",
+          "alt": "A portrait of a lady in an embroidered gown, circle of Marcus Gheeraerts the Younger"
         },
-        "roomLabel": "Francesco Albotto · £27,000"
+        "roomLabel": "Circle of Marcus Gheeraerts the Younger · £45,000"
       },
       {
         "name": "British & Sporting Art",
@@ -184,10 +184,10 @@
         },
         "label3": "James Seymour · £30,000",
         "room": {
-          "image": "/images/pages/home/departments/items/1/room/image.webp",
-          "alt": "Samuel Scott's view of the Royal Hospital, Greenwich, hanging in the saleroom"
+          "image": "/images/pages/home/departments/items/1/picture/image.jpg",
+          "alt": "A portrait of a gentleman in a red coat by Sir Joshua Reynolds"
         },
-        "roomLabel": "Samuel Scott · £56,000"
+        "roomLabel": "Sir Joshua Reynolds · £50,000"
       },
       {
         "name": "Modern & Contemporary Art",
@@ -211,10 +211,10 @@
         },
         "label3": "Denis Mitchell · £20,000",
         "room": {
-          "image": "/images/pages/home/departments/items/2/room/image.webp",
-          "alt": "A still life with peppers attributed to Renoir, in a carved gilt frame on the saleroom wall"
+          "image": "/images/pages/home/departments/items/2/picture3/clean.webp",
+          "alt": "Zelah, a bronze sculpture by Denis Mitchell"
         },
-        "roomLabel": "Attributed to Renoir · £25,000"
+        "roomLabel": "Denis Mitchell · £20,000"
       },
       {
         "name": "Modern Indian, Asian & Middle Eastern Art",
@@ -238,10 +238,10 @@
         },
         "label3": "Vu Cao Dam · £19,000",
         "room": {
-          "image": "/images/pages/home/departments/items/3/room/image.webp",
-          "alt": "Francis Newton Souza's Whitechapel, framed, on view in the saleroom"
+          "image": "/images/pages/home/departments/items/3/picture/image.jpg",
+          "alt": "A head on a red ground by Francis Newton Souza"
         },
-        "roomLabel": "Francis Newton Souza · £22,000"
+        "roomLabel": "Francis Newton Souza · £56,000"
       },
       {
         "name": "Jewellery, Watches & Handbags",
@@ -265,10 +265,10 @@
         },
         "label3": "Hermès Micro Kelly · £11,500",
         "room": {
-          "image": "/images/pages/home/departments/items/4/room/image.webp",
-          "alt": "A diamond and cabochon emerald necklace, worn"
+          "image": "/images/pages/home/departments/items/4/picture2/clean.webp",
+          "alt": "A Cartier diamond, onyx and emerald Panthère ring"
         },
-        "roomLabel": "Emerald and diamond necklace · £95,000"
+        "roomLabel": "Cartier Panthère ring · £18,000"
       },
       {
         "name": "Works of Art & Antiques",
@@ -292,10 +292,10 @@
         },
         "label3": "Fabergé hippopotamus · £13,000",
         "room": {
-          "image": "/images/pages/home/departments/items/5/room/image.webp",
-          "alt": "George Bullock's Regency malachite table on a Persian rug in the saleroom, an Ottoman curtain behind"
+          "image": "/images/pages/home/departments/items/5/picture/clean.webp",
+          "alt": "A Chinese vase, Qianlong mark and period"
         },
-        "roomLabel": "George Bullock malachite table · £80,000"
+        "roomLabel": "Qianlong vase · £125,000"
       }
     ]
   },
