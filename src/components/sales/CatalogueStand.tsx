@@ -15,7 +15,7 @@ export function CatalogueStand() {
 
   return (
     <section aria-labelledby="catalogue-stand-title" className="theme-dark overflow-hidden bg-navy-deep text-ivory">
-      <div className="shell pt-14 pb-10 md:pt-16 md:pb-12">
+      <div className="shell pt-10 pb-10 md:pt-12 md:pb-12">
         <CatalogueFan
           items={items.map((item) => ({
             image: versioned(item.cover!.image!),
