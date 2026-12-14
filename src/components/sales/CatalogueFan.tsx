@@ -80,7 +80,7 @@ export function CatalogueFan({
       <div className="md:col-span-8">
         <ul
           aria-label="Catalogues"
-          className="relative mx-auto h-[22rem] w-full max-w-[54rem] [--k:0.8] sm:h-[32rem] sm:[--k:1] md:h-[40rem]"
+          className="relative mx-auto h-[22rem] w-full max-w-[54rem] [--k:0.8] sm:h-[32rem] sm:[--k:1] md:h-[37rem]"
         >
           {items.map((item, i) => {
             const d = place(i);
@@ -118,7 +118,7 @@ export function CatalogueFan({
               <li
                 key={i}
                 aria-hidden={!shown}
-                className="absolute bottom-[16%] left-1/2 w-[40%] max-w-[19rem] origin-[50%_190%] transition-[transform,opacity] duration-700 ease-(--ease-gallery) motion-reduce:transition-none sm:w-[40%]"
+                className="absolute bottom-[10%] left-1/2 w-[40%] max-w-[19rem] origin-[50%_190%] transition-[transform,opacity] duration-700 ease-(--ease-gallery) motion-reduce:transition-none sm:w-[40%]"
                 style={{
                   transform: `translateX(-50%) rotate(calc(${d * STEP}deg * var(--k)))`,
                   zIndex: 20 - Math.abs(d) * 2 + (d < 0 ? 1 : 0),
