@@ -6,7 +6,7 @@ import { useState } from "react";
 export type FanCatalogue = { image: string; alt: string; title: string; date?: string | null; link?: string | null };
 
 const SHOWN = 7; // catalogues in the fan at once
-const SPREAD = 48; // degrees from the back catalogue to the front one
+const SPREAD = 36; // degrees from the back catalogue to the front one
 
 /**
  * The fanned pile of catalogues, with arrows to work through it: the catalogue
@@ -29,30 +29,38 @@ export function CatalogueFan({ items }: { items: FanCatalogue[] }) {
     <div className="md:col-span-8">
       <ul
         aria-label="Catalogues"
-        className="relative mx-auto h-[15rem] w-full max-w-[44rem] [--k:0.75] sm:h-[26rem] sm:[--k:0.9] md:h-[31rem] md:[--k:1]"
+        className="relative mx-auto h-[16rem] w-full max-w-[44rem] [--k:0.85] sm:h-[28rem] sm:[--k:1] md:h-[33rem]"
       >
         {shown.map(({ item, index }, p) => {
           const angle = n > 1 ? -SPREAD / 2 + p * step : 0;
           const label = `${item.title}${item.date ? `, ${item.date}` : ""}`;
           const card = (
-            <span className="relative block aspect-[595/742] shadow-[0_24px_40px_-18px_rgba(0,0,0,.85),0_4px_10px_-4px_rgba(0,0,0,.5)] transition-transform duration-500 ease-(--ease-gallery) group-hover:-translate-y-[14%] group-hover:scale-[1.05] group-focus-visible:-translate-y-[14%] motion-reduce:transition-none">
-              <Image src={item.image} alt={item.alt} fill sizes="(min-width: 768px) 14rem, 32vw" className="object-cover" />
+            <span className="relative block aspect-[595/742] shadow-[0_24px_40px_-18px_rgba(0,0,0,.85),0_4px_10px_-4px_rgba(0,0,0,.5)] transition-[translate,scale,rotate] duration-500 ease-(--ease-gallery) group-hover:-translate-y-[18%] group-hover:scale-[1.06] group-hover:[rotate:var(--a)] group-focus-visible:-translate-y-[18%] group-focus-visible:scale-[1.06] group-focus-visible:[rotate:var(--a)] motion-reduce:transition-none">
+              <Image src={item.image} alt={item.alt} fill sizes="(min-width: 768px) 15rem, 34vw" className="object-cover" />
               <span aria-hidden="true" className="absolute inset-y-0 left-0 w-[5%] bg-[linear-gradient(90deg,rgba(0,0,0,.3),transparent)]" />
+            </span>
+          );
+          const caption = (
+            <span className="pointer-events-none absolute inset-x-[-20%] top-full mt-2 hidden text-center opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-hover:[rotate:var(--a)] group-focus-visible:opacity-100 group-focus-visible:[rotate:var(--a)] md:block">
+              <span className="block font-serif text-[1.0625rem] leading-snug">{item.title}</span>
+              {item.date && <span className="mt-0.5 block font-sans text-[0.6875rem] tracking-[0.12em] text-ivory/60 uppercase">{item.date}</span>}
             </span>
           );
           return (
             <li
               key={index}
-              className="absolute bottom-[12%] left-1/2 z-[var(--z)] w-[32%] max-w-[14rem] origin-[50%_240%] transition-transform duration-700 ease-(--ease-gallery) hover:z-50 focus-within:z-50 motion-reduce:transition-none sm:w-[36%]"
-              style={{ transform: `translateX(-50%) rotate(calc(${angle}deg * var(--k)))`, ["--z" as string]: p + 1 }}
+              className="absolute bottom-[14%] left-1/2 z-[var(--z)] w-[34%] max-w-[15rem] origin-[50%_190%] transition-transform duration-700 ease-(--ease-gallery) hover:z-50 focus-within:z-50 motion-reduce:transition-none sm:w-[38%]"
+              style={{ transform: `translateX(-50%) rotate(calc(${angle}deg * var(--k)))`, ["--z" as string]: p + 1, ["--a" as string]: `calc(${-angle}deg * var(--k))` }}
             >
               {item.link ? (
-                <a href={item.link} className="group block outline-none" aria-label={`${label}: read the catalogue`}>
+                <a href={item.link} className="group relative block outline-none" aria-label={`${label}: read the catalogue`}>
                   {card}
+                  {caption}
                 </a>
               ) : (
-                <span className="group block" aria-label={label}>
+                <span className="group relative block" aria-label={label}>
                   {card}
+                  {caption}
                 </span>
               )}
             </li>
