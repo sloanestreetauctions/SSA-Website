@@ -6,7 +6,6 @@ import { RichText } from "@/components/ui/RichText";
 import { faqPage as c, isPageOn, paragraphs } from "@/content";
 import { pageTitle, serifText } from "@/components/ui/type";
 import { jsonLd } from "@/lib/structured-data";
-import { LotWall } from "@/components/sales/LotWall";
 
 export const metadata: Metadata = pageMetadata("/faqs", c.seo);
 
@@ -104,12 +103,6 @@ export default function FaqPage() {
           </p>
         )}
       </div>
-      <LotWall
-        eyebrow="From our saleroom"
-        title="A few of our recent results"
-        start={20}
-        count={9}
-      />
     </>
   );
 }
