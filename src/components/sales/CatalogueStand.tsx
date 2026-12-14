@@ -3,103 +3,112 @@ import Link from "next/link";
 import { covers } from "@/content";
 import { versioned } from "@/lib/photo-version";
 
-/* A slight, fixed lean for each cover, so the stand looks stocked by hand rather than set by machine. */
-const LEAN = [-1.4, 0.8, -0.6, 1.2, -1, 0.5, -1.2, 0.9, -0.4, 1.1];
-const PER_SHELF = 5;
-const SHELVES = 2;
+const EARLIER = 6;
 
 /**
- * THE CATALOGUE STAND — the newest printed catalogues displayed like
- * magazines on a news stand: covers standing on two brass ledges across a
- * navy wall, each leaning a touch, lifting and straightening on hover, with
- * its sale and date on the ledge below. Covers and links come from the editor
- * (Past catalogue covers).
+ * PAST CATALOGUES, as a printed book and a reading list — the newest catalogue
+ * shown large, like a printed catalogue with its spine and a soft shadow, with
+ * its sale, date and a link to turn its pages; beside it a short list of
+ * earlier catalogues, each with a small cover. Covers and links come from the
+ * editor (Past catalogue covers).
  */
 export function CatalogueStand() {
-  const items = (covers.items ?? []).filter((item) => item.cover?.image).slice(0, PER_SHELF * SHELVES);
-  if (covers.show === false || items.length < 3) return null;
-  const shelves = Array.from({ length: Math.ceil(items.length / PER_SHELF) }, (_, s) =>
-    items.slice(s * PER_SHELF, s * PER_SHELF + PER_SHELF),
-  );
+  const items = (covers.items ?? []).filter((item) => item.cover?.image);
+  if (covers.show === false || items.length < 2) return null;
+  const [latest, ...rest] = items;
+  const earlier = rest.slice(0, EARLIER);
 
   return (
     <section aria-labelledby="catalogue-stand-title" className="theme-dark bg-navy-deep text-ivory">
-      <div className="shell py-16 md:py-24">
-        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <div>
-            <p className="type-eyebrow mb-4 text-gold-pale">{covers.eyebrow || "From our archive"}</p>
-            <h2
-              id="catalogue-stand-title"
-              className="font-serif text-[2.25rem] leading-tight font-[380] [font-variation-settings:'opsz'_60] md:text-[3.25rem]"
-            >
-              {covers.title || "Past auction catalogues"}
-            </h2>
-            <p className="mt-3 max-w-[40rem] font-serif text-[1.25rem] leading-[1.5] text-ivory/75 [font-variation-settings:'opsz'_18]">
-              {covers.intro || "Pick one up and turn the pages, online."}
-            </p>
-          </div>
-          <Link
-            href="/auctions/past"
-            className="inline-flex shrink-0 items-center gap-3 self-start border-b border-ivory/40 pb-1 font-serif text-[1.1875rem] hover:border-ivory md:self-auto"
+      <div className="shell grid gap-12 py-16 md:grid-cols-12 md:gap-10 md:py-24 lg:gap-16">
+        {/* The latest catalogue, as a printed book. */}
+        <div className="md:col-span-5">
+          <a
+            href={latest.link || "/auctions/past"}
+            className="group relative mx-auto block max-w-[22rem] md:max-w-none"
+            aria-label={`${latest.title}${latest.date ? `, ${latest.date}` : ""}: read the catalogue`}
           >
-            All past auctions <span aria-hidden="true">→</span>
-          </Link>
+            <span className="relative block aspect-[595/742] shadow-[0_30px_50px_-20px_rgba(0,0,0,.8),0_8px_16px_-8px_rgba(0,0,0,.6)] transition-transform duration-700 ease-(--ease-gallery) group-hover:-translate-y-1.5 motion-reduce:transition-none">
+              <Image
+                src={versioned(latest.cover!.image!)}
+                alt={latest.cover?.alt ?? ""}
+                fill
+                sizes="(min-width: 1280px) 30rem, (min-width: 768px) 40vw, 88vw"
+                className="object-cover"
+              />
+              {/* the spine and the light along it */}
+              <span aria-hidden="true" className="absolute inset-y-0 left-0 w-[5%] bg-[linear-gradient(90deg,rgba(0,0,0,.35),rgba(255,255,255,.12)_55%,transparent)]" />
+              {/* the page edges, just visible at the right */}
+              <span aria-hidden="true" className="absolute inset-y-[0.6%] -right-[5px] w-[5px] bg-[repeating-linear-gradient(180deg,#f3efe6_0px,#f3efe6_1px,#d8d1c3_2px)] shadow-[2px_0_4px_rgba(0,0,0,.35)]" />
+            </span>
+          </a>
         </div>
 
-        <div className="mt-12 flex flex-col gap-14 md:mt-16 md:gap-20">
-          {shelves.map((shelf, s) => (
-            <div key={s} className="relative">
-              <ul className="-mx-5 flex snap-x snap-mandatory scroll-px-5 items-end gap-5 overflow-x-auto px-5 pt-4 [scrollbar-width:none] md:mx-0 md:gap-[3%] md:overflow-visible md:px-[3%] [&::-webkit-scrollbar]:hidden">
-                {shelf.map((item, i) => {
-                  const n = s * PER_SHELF + i;
-                  const cover = (
-                    <span
-                      className="relative block aspect-[595/742] origin-bottom shadow-[0_18px_24px_-12px_rgba(0,0,0,.7),6px_4px_14px_-6px_rgba(0,0,0,.5)] transition-transform duration-500 ease-(--ease-gallery) group-hover:!rotate-0 group-hover:-translate-y-3 group-hover:scale-[1.04] motion-reduce:transition-none"
-                      style={{ transform: `rotate(${LEAN[n % LEAN.length]}deg)` }}
-                    >
-                      <Image
-                        src={versioned(item.cover!.image!)}
-                        alt={item.cover?.alt ?? ""}
-                        fill
-                        sizes="(min-width: 1280px) 13rem, (min-width: 768px) 17vw, 42vw"
-                        className="object-cover"
-                      />
-                      {/* the sheen of a glossy cover */}
-                      <span aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(115deg,rgba(255,255,255,.14)_0%,transparent_35%,transparent_70%,rgba(0,0,0,.12)_100%)]" />
-                    </span>
+        <div className="md:col-span-7 md:pt-2">
+          <p className="type-eyebrow mb-4 text-gold-pale">{covers.eyebrow || "From our archive"}</p>
+          <h2
+            id="catalogue-stand-title"
+            className="font-serif text-[2.25rem] leading-tight font-[380] [font-variation-settings:'opsz'_60] md:text-[3.25rem]"
+          >
+            {covers.title || "Past auction catalogues"}
+          </h2>
+
+          <div className="mt-8 border-t border-ivory/15 pt-8">
+            <p className="font-sans text-[0.75rem] tracking-[0.16em] text-ivory/55 uppercase">Latest catalogue</p>
+            <p className="mt-2 font-serif text-[1.75rem] leading-snug [font-variation-settings:'opsz'_36]">{latest.title}</p>
+            {latest.date && <p className="mt-1 font-serif text-[1.125rem] text-ivory/70">{latest.date}</p>}
+            {latest.link && (
+              <a
+                href={latest.link}
+                className="mt-6 inline-flex items-center gap-3 border border-ivory/40 px-6 py-3 font-serif text-[1.125rem] transition-colors hover:border-ivory hover:bg-ivory hover:text-navy-deep"
+              >
+                Turn the pages <span aria-hidden="true">↗</span>
+              </a>
+            )}
+          </div>
+
+          {earlier.length > 0 && (
+            <div className="mt-12">
+              <p className="font-sans text-[0.75rem] tracking-[0.16em] text-ivory/55 uppercase">Earlier catalogues</p>
+              <ul className="mt-3 grid sm:grid-cols-2 sm:gap-x-8">
+                {earlier.map((item, i) => {
+                  const row = (
+                    <>
+                      <span className="relative block h-[4.25rem] w-[3.4rem] shrink-0 shadow-[0_6px_12px_-6px_rgba(0,0,0,.8)]">
+                        <Image src={versioned(item.cover!.image!)} alt="" fill sizes="4rem" className="object-cover" />
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="line-clamp-1 block font-serif text-[1.125rem] leading-snug group-hover:text-gold-pale">{item.title}</span>
+                        {item.date && <span className="mt-0.5 block font-sans text-[0.6875rem] tracking-[0.12em] text-ivory/50 uppercase">{item.date}</span>}
+                      </span>
+                      {item.link && (
+                        <span aria-hidden="true" className="text-ivory/50 transition-transform group-hover:translate-x-0.5 group-hover:text-gold-pale">
+                          ↗
+                        </span>
+                      )}
+                    </>
                   );
                   return (
-                    <li key={`${item.title}-${n}`} className="w-[42vw] shrink-0 snap-start md:w-auto md:min-w-0 md:flex-1">
+                    <li key={`${item.title}-${i}`} className="border-b border-ivory/12">
                       {item.link ? (
-                        <a href={item.link} className="group block" aria-label={`${item.title}${item.date ? `, ${item.date}` : ""}: read the catalogue`}>
-                          {cover}
+                        <a href={item.link} className="group flex items-center gap-4 py-3">
+                          {row}
                         </a>
                       ) : (
-                        <div className="group">{cover}</div>
+                        <div className="flex items-center gap-4 py-3">{row}</div>
                       )}
-                      {/* On phones each cover carries its own stretch of ledge, so it scrolls with it. */}
-                      <span aria-hidden="true" className="-mx-[10px] mt-0 block h-[12px] bg-[linear-gradient(#e2c98f,#b8955a_45%,#80622f)] shadow-[0_10px_18px_-6px_rgba(0,0,0,.75)] md:hidden" />
-                      <p className="mt-4 line-clamp-1 font-serif text-[1rem] md:hidden">{item.title}</p>
                     </li>
                   );
                 })}
               </ul>
-              {/* The brass ledge the covers stand on. */}
-              <div
-                aria-hidden="true"
-                className="relative hidden h-[14px] bg-[linear-gradient(#e2c98f,#b8955a_45%,#80622f)] shadow-[0_10px_18px_-6px_rgba(0,0,0,.75)] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-white/40 md:block"
-              />
-              {/* Each catalogue's sale and date, on the ledge's label rail. */}
-              <ul className="-mx-5 hidden gap-[3%] px-[3%] pt-4 md:mx-0 md:flex">
-                {shelf.map((item, i) => (
-                  <li key={i} className="min-w-0 flex-1 font-serif [font-variation-settings:'opsz'_18]">
-                    <p className="line-clamp-1 text-[1.0625rem] leading-snug">{item.title}</p>
-                    {item.date && <p className="mt-0.5 font-sans text-[0.6875rem] tracking-[0.12em] text-ivory/55 uppercase">{item.date}</p>}
-                  </li>
-                ))}
-              </ul>
+              <Link
+                href="/auctions/past"
+                className="mt-8 inline-flex items-center gap-3 border-b border-ivory/40 pb-1 font-serif text-[1.125rem] hover:border-ivory"
+              >
+                All past auctions <span aria-hidden="true">→</span>
+              </Link>
             </div>
-          ))}
+          )}
         </div>
       </div>
     </section>
