@@ -39,11 +39,32 @@
       "link": "https://www.antiquestradegazette.com/print-edition/2025/august/2704/auction-reports/art-market-ruskin-spears-portrait-of-margaret-thatcher-bags-attention-as-part-of-prime-ministers-picture-line-up/"
     },
     {
+      "keyword": "Portraits",
+      "publication": "Arts & Collections",
+      "headline": "Prime ministers’ portraits for auction",
+      "date": "June 2025",
+      "link": "https://www.artsandcollections.com/prime-ministers-portraits-for-auction/"
+    },
+    {
       "keyword": "Vũ Cao Đàm",
       "publication": "Viet Nam News",
       "headline": "Vietnamese artist’s painting sold at $60,000 in London auction",
       "date": "May 2025",
       "link": "https://vietnamnews.vn/life-style/1716980/vietnamese-artist-s-painting-sold-at-60-000-in-london-auction.html"
+    },
+    {
+      "keyword": "Vietnam",
+      "publication": "VOV",
+      "headline": "Vietnamese painting debuts at Sloane Street Auctions with £45,000 sale",
+      "date": "May 2025",
+      "link": "https://english.vov.vn/en/culture/vietnamese-painting-debuts-at-sloane-street-auctions-with-gbp45000-sale-post1196696.vov"
+    },
+    {
+      "keyword": "Joseph Wright",
+      "publication": "BBC News",
+      "headline": "Final Joseph Wright self-portrait up for auction",
+      "date": "April 2025",
+      "link": "https://www.bbc.co.uk/news/articles/c3evwzex0weo"
     },
     {
       "keyword": "Margaret Thatcher",
@@ -60,11 +81,46 @@
       "link": "https://antique-collecting.co.uk/2024/12/06/margaret-thatchers-desk-gets-the-vote"
     },
     {
+      "keyword": "Thatcher’s Desk",
+      "publication": "The Telegraph",
+      "headline": "Margaret Thatcher’s desk sells for 30 times its estimate",
+      "date": "December 2024",
+      "link": "https://www.telegraph.co.uk/news/2024/12/06/margaret-thatcher-desk-sells-for-30-times-its-estimate/"
+    },
+    {
       "keyword": "Stubbs",
       "publication": "Antique Collecting",
       "headline": "George Stubbs spaniel is ‘best in show’",
       "date": "November 2024",
       "link": "https://antique-collecting.co.uk/2024/11/15/george-stubbs-spaniel-is-best-in-show/"
+    },
+    {
+      "keyword": "Iron Lady",
+      "publication": "The Telegraph",
+      "headline": "Wedding portrait shows the Iron Lady as you’ve never seen her before",
+      "date": "November 2024",
+      "link": "https://www.telegraph.co.uk/news/2024/11/27/margaret-thatcher-iron-lady-wedding-portrait-rosalind-kent/"
+    },
+    {
+      "keyword": "For Sale",
+      "publication": "The Telegraph",
+      "headline": "Margaret Thatcher’s desk could be yours for £2,000",
+      "date": "November 2024",
+      "link": "https://www.telegraph.co.uk/news/2024/11/18/carol-mark-thatcher-sell-auction-margaret-dormer-desk/"
+    },
+    {
+      "keyword": "Farsi",
+      "publication": "Art Day ME",
+      "headline": "Dr Mohammed Said Farsi’s collection to auction in London",
+      "date": "June 2024",
+      "link": "https://www.artdayme.news/Section-news-2/696-dr-mohammed-said-farsi-collection-to-auction-in-london-from-david-hockney-painting-to-works-of-pioneering-arab-artists"
+    },
+    {
+      "keyword": "Jeddah",
+      "publication": "Alt Africa",
+      "headline": "Sloane Street Auctions to sell extensive art holdings from the collection of the father of modern Jeddah",
+      "date": "June 2024",
+      "link": "https://alt-africa.com/2024/06/03/sloane-street-auctions-to-sell/"
     }
   ],
   "seo": {
