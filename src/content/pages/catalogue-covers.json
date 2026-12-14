@@ -31,7 +31,8 @@
         "onWhite": false
       },
       "title": "The September Auction",
-      "date": "Thursday 24 September 2026"
+      "date": "Thursday 24 September 2026",
+      "link": "https://heyzine.com/flip-book/a9358c2122.html"
     },
     {
       "cover": {
@@ -40,7 +41,8 @@
         "onWhite": false
       },
       "title": "The Summer Auction",
-      "date": "Friday 10 July 2026"
+      "date": "Friday 10 July 2026",
+      "link": "https://heyzine.com/flip-book/2b68da2b7a.html"
     },
     {
       "cover": {
@@ -48,7 +50,8 @@
         "onWhite": false
       },
       "title": "The June Fine Art Auction",
-      "date": "Friday 19 June 2026"
+      "date": "Friday 19 June 2026",
+      "link": "https://heyzine.com/flip-book/391e109f3d.html"
     },
     {
       "cover": {
@@ -56,7 +59,8 @@
         "onWhite": false
       },
       "title": "The Early Summer Auction",
-      "date": "Thursday 21 May 2026"
+      "date": "Thursday 21 May 2026",
+      "link": "https://heyzine.com/flip-book/1f2fdeac37.html"
     },
     {
       "cover": {
@@ -64,7 +68,8 @@
         "onWhite": false
       },
       "title": "The Spring Fine Art Auction",
-      "date": "Thursday 16 April 2026"
+      "date": "Thursday 16 April 2026",
+      "link": "https://heyzine.com/flip-book/9882d83587.html"
     },
     {
       "cover": {
@@ -72,7 +77,8 @@
         "onWhite": false
       },
       "title": "The March Fine Art Auction",
-      "date": "Thursday 12 March 2026"
+      "date": "Thursday 12 March 2026",
+      "link": "https://heyzine.com/flip-book/b56acc3835.html"
     },
     {
       "cover": {
@@ -80,7 +86,8 @@
         "onWhite": false
       },
       "title": "The February Valentine's Fine Art Auction",
-      "date": "Thursday 5 February 2026"
+      "date": "Thursday 5 February 2026",
+      "link": "https://heyzine.com/flip-book/69983ce713.html"
     },
     {
       "cover": {
@@ -88,7 +95,8 @@
         "onWhite": false
       },
       "title": "The Christmas Fine Art Auction",
-      "date": "Friday 5 December 2025"
+      "date": "Friday 5 December 2025",
+      "link": "https://heyzine.com/flip-book/5bf33962a6.html"
     },
     {
       "cover": {
@@ -96,7 +104,8 @@
         "onWhite": false
       },
       "title": "The Baroness Margaret Thatcher, Princely and Noble Estates Auction",
-      "date": "Wednesday 29 October 2025"
+      "date": "Wednesday 29 October 2025",
+      "link": "https://heyzine.com/flip-book/6bad0a3093.html"
     },
     {
       "cover": {
@@ -104,7 +113,8 @@
         "onWhite": false
       },
       "title": "The September Fine Art Auction",
-      "date": "Friday 26 September 2025"
+      "date": "Friday 26 September 2025",
+      "link": "https://heyzine.com/flip-book/48171bb53c.html"
     },
     {
       "cover": {
@@ -112,7 +122,8 @@
         "onWhite": false
       },
       "title": "The Summer Fine Art Auction",
-      "date": "Friday 8 July 2025"
+      "date": "Friday 8 July 2025",
+      "link": "https://heyzine.com/flip-book/30b8507e6f.html"
     },
     {
       "cover": {
@@ -120,7 +131,8 @@
         "onWhite": false
       },
       "title": "The June Auction",
-      "date": "Thursday 12 June 2025"
+      "date": "Thursday 12 June 2025",
+      "link": "https://heyzine.com/flip-book/56547a9ef0.html"
     },
     {
       "cover": {
@@ -128,31 +140,35 @@
         "onWhite": false
       },
       "title": "The Early Summer Auction",
-      "date": "Friday 2 May 2025"
+      "date": "Friday 2 May 2025",
+      "link": "https://heyzine.com/flip-book/230814f85e.html"
     },
     {
       "cover": {
+        "image": "/images/pages/covers/items/15/cover/image.jpg",
         "onWhite": false
       },
       "title": "The Spring Fine Art Auction",
       "date": "Friday 28 March 2025",
-      "link": "https://www.sloanestreetauctions.com/catalogue/eb4c9d5758952201f2babcaa2577f7fd/f696df3e52c0cf46109d4cecaabb248f/the-spring-fine-art-auction-to-include-old-masters-jewelle/"
+      "link": "https://heyzine.com/flip-book/0940076640.html"
     },
     {
       "cover": {
+        "image": "/images/pages/covers/items/16/cover/image.jpg",
         "onWhite": false
       },
       "title": "The Valentine's Auction",
       "date": "Thursday 6 February 2025",
-      "link": "https://www.sloanestreetauctions.com/catalogue/8ef4ee0d32eded79d43f2acda335e82b/f696df3e52c0cf46109d4cecaabb248f/the-valentines-auction-to-include-old-and-modern-masters/"
+      "link": "https://heyzine.com/flip-book/dd15f78481.html"
     },
     {
       "cover": {
+        "image": "/images/pages/covers/items/17/cover/image.jpg",
         "onWhite": false
       },
       "title": "The Winter Auction",
       "date": "Friday 29 November 2024",
-      "link": "https://www.sloanestreetauctions.com/catalogue/2f613f169db00ca69af6865cd639c7ca/f696df3e52c0cf46109d4cecaabb248f/the-winter-auction-personal-property-of-the-late-baroness-m/"
+      "link": "https://heyzine.com/flip-book/1f645490e5.html"
     },
     {
       "cover": {
