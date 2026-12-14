@@ -142,8 +142,8 @@ export default function ContactPage() {
             <PhotoToCome photo={c.hero.photo} priority className={splitMedia} />
           ) : (
             <div className="flex h-full flex-col lg:pt-[3.5rem]">
-              {/* With no photograph, the visiting details sit on a navy panel beside the contact details. */}
-              <div className="theme-dark flex flex-1 flex-col justify-center bg-navy-deep px-8 py-10 text-ivory md:px-12 md:py-14 [&_.border-line]:border-ivory/15 [&_.text-ink]:text-ivory [&_.text-ink-soft]:text-ivory/75 [&_a]:decoration-ivory/40 hover:[&_a]:decoration-ivory [&_h2]:mb-3 [&_h2]:font-sans [&_h2]:text-[0.75rem] [&_h2]:font-[600] [&_h2]:tracking-[0.22em] [&_h2]:text-gold-pale [&_h2]:uppercase [&>div:first-child]:mt-0 [&>div:first-child]:border-t-0 [&>div:first-child]:pt-0">
+              {/* With no photograph, the visiting details sit on a soft stone panel beside the contact details. */}
+              <div className="flex flex-1 flex-col justify-center border-t-2 border-tan bg-[#e9e2d6] px-8 py-10 md:px-12 md:py-14 [&_.border-line]:border-ink/12 [&_h2]:mb-3 [&_h2]:font-sans [&_h2]:text-[0.75rem] [&_h2]:font-[600] [&_h2]:tracking-[0.22em] [&_h2]:text-gold-ink [&_h2]:uppercase [&>div:first-child]:mt-0 [&>div:first-child]:border-t-0 [&>div:first-child]:pt-0">
                 {more}
               </div>
             </div>
