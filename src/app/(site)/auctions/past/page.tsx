@@ -3,7 +3,7 @@ import { pageMetadata } from "@/lib/page-metadata";
 import { getSales } from "@/lib/sales";
 import { auctionsPage as c, isShown } from "@/content";
 import { AuctionTabs } from "@/components/sales/AuctionTabs";
-import { CoversReel } from "@/components/sales/CoversReel";
+import { CatalogueStand } from "@/components/sales/CatalogueStand";
 import { HighlightsReel } from "@/components/sales/HighlightsReel";
 import { PastAuctionsList } from "@/components/sales/PastAuctionsList";
 import { saleDateParts } from "@/lib/format";
@@ -63,7 +63,7 @@ export default async function PastAuctionsPage() {
     </div>
     {/* The catalogue covers, as on the homepage (switch them off in the editor under Catalogue covers) */}
     <div className="mt-20 md:mt-24">
-      <CoversReel page="past" />
+      <CatalogueStand />
     </div>
     {/* Recent results, on the light page under the navy catalogues band */}
     <HighlightsReel page="past" />
