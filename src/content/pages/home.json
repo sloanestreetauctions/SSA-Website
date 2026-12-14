@@ -96,32 +96,32 @@
         "name": "René Magritte, Le Somnambule",
         "price": "£170,000",
         "picture": {
-          "image": "/images/pages/home/proof/lots/0/picture/image.webp",
-          "alt": "René Magritte's Le Somnambule, framed, hanging in the saleroom"
+          "image": "/images/pages/home/proof/lots/0/picture/studio.webp",
+          "alt": "René Magritte's Le Somnambule, a pencil drawing of an owl smoking a pipe"
         }
       },
       {
         "name": "Ragheb Ayad, Marriage Procession",
         "price": "£72,000",
         "picture": {
-          "image": "/images/pages/home/proof/lots/1/picture/image.webp",
-          "alt": "Ragheb Ayad's Marriage Procession hanging in the saleroom"
+          "image": "/images/pages/home/proof/lots/1/picture/studio.webp",
+          "alt": "Ragheb Ayad's Marriage Procession, in its frame"
         }
       },
       {
         "name": "Van Cleef & Arpels, ram’s head bangle and ring",
         "price": "£40,000",
         "picture": {
-          "image": "/images/pages/home/proof/lots/2/picture/image.webp",
-          "alt": "The Van Cleef & Arpels ram's head bangle and ring, worn"
+          "image": "/images/pages/home/proof/lots/2/picture/studio.webp",
+          "alt": "Van Cleef & Arpels gold and horn ram's head bangle and ring"
         }
       },
       {
         "name": "Pablo Picasso, Faunes et chèvre",
         "price": "£38,000",
         "picture": {
-          "image": "/images/pages/home/proof/lots/3/picture/image.webp",
-          "alt": "Pablo Picasso's Faunes et chèvre, framed, among other works on the saleroom wall"
+          "image": "/images/pages/home/proof/lots/3/picture/studio.webp",
+          "alt": "Pablo Picasso's Faunes et chèvre, framed"
         }
       }
     ],
