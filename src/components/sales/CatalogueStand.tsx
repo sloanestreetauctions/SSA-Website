@@ -3,113 +3,87 @@ import Link from "next/link";
 import { covers } from "@/content";
 import { versioned } from "@/lib/photo-version";
 
-const EARLIER = 6;
+const COUNT = 7;
+const SPREAD = 48; // degrees from the first cover to the last
 
 /**
- * PAST CATALOGUES, as a printed book and a reading list — the newest catalogue
- * shown large, like a printed catalogue with its spine and a soft shadow, with
- * its sale, date and a link to turn its pages; beside it a short list of
- * earlier catalogues, each with a small cover. Covers and links come from the
- * editor (Past catalogue covers).
+ * PAST CATALOGUES, FANNED — the newest printed catalogues spread in a fan,
+ * like catalogues on a table. Hovering over (or tabbing to) a catalogue lifts
+ * it out of the fan, straightens it and shows its sale and date; clicking opens
+ * it. Covers and links come from the editor (Past catalogue covers).
  */
 export function CatalogueStand() {
-  const items = (covers.items ?? []).filter((item) => item.cover?.image);
-  if (covers.show === false || items.length < 2) return null;
-  const [latest, ...rest] = items;
-  const earlier = rest.slice(0, EARLIER);
+  // Oldest first, so the newest catalogue lies on top of the pile, at the right.
+  const items = (covers.items ?? []).filter((item) => item.cover?.image).slice(0, COUNT).reverse();
+  if (covers.show === false || items.length < 3) return null;
+  const n = items.length;
+  const step = SPREAD / (n - 1);
 
   return (
-    <section aria-labelledby="catalogue-stand-title" className="theme-dark bg-navy-deep text-ivory">
-      <div className="shell grid gap-12 py-16 md:grid-cols-12 md:gap-10 md:py-24 lg:gap-16">
-        {/* The latest catalogue, as a printed book. */}
-        <div className="md:col-span-5">
-          <a
-            href={latest.link || "/auctions/past"}
-            className="group relative mx-auto block max-w-[22rem] md:max-w-none"
-            aria-label={`${latest.title}${latest.date ? `, ${latest.date}` : ""}: read the catalogue`}
-          >
-            <span className="relative block aspect-[595/742] shadow-[0_30px_50px_-20px_rgba(0,0,0,.8),0_8px_16px_-8px_rgba(0,0,0,.6)] transition-transform duration-700 ease-(--ease-gallery) group-hover:-translate-y-1.5 motion-reduce:transition-none">
-              <Image
-                src={versioned(latest.cover!.image!)}
-                alt={latest.cover?.alt ?? ""}
-                fill
-                sizes="(min-width: 1280px) 30rem, (min-width: 768px) 40vw, 88vw"
-                className="object-cover"
-              />
-              {/* the spine and the light along it */}
-              <span aria-hidden="true" className="absolute inset-y-0 left-0 w-[5%] bg-[linear-gradient(90deg,rgba(0,0,0,.35),rgba(255,255,255,.12)_55%,transparent)]" />
-              {/* the page edges, just visible at the right */}
-              <span aria-hidden="true" className="absolute inset-y-[0.6%] -right-[5px] w-[5px] bg-[repeating-linear-gradient(180deg,#f3efe6_0px,#f3efe6_1px,#d8d1c3_2px)] shadow-[2px_0_4px_rgba(0,0,0,.35)]" />
-            </span>
-          </a>
-        </div>
-
-        <div className="md:col-span-7 md:pt-2">
+    <section aria-labelledby="catalogue-stand-title" className="theme-dark overflow-hidden bg-navy-deep text-ivory">
+      <div className="shell grid items-center gap-4 py-16 md:grid-cols-12 md:gap-8 md:py-24">
+        <div className="md:col-span-4">
           <p className="type-eyebrow mb-4 text-gold-pale">{covers.eyebrow || "From our archive"}</p>
           <h2
             id="catalogue-stand-title"
-            className="font-serif text-[2.25rem] leading-tight font-[380] [font-variation-settings:'opsz'_60] md:text-[3.25rem]"
+            className="font-serif text-[2.25rem] leading-tight font-[380] [font-variation-settings:'opsz'_60] md:text-[3rem]"
           >
             {covers.title || "Past auction catalogues"}
           </h2>
-
-          <div className="mt-8 border-t border-ivory/15 pt-8">
-            <p className="font-sans text-[0.75rem] tracking-[0.16em] text-ivory/55 uppercase">Latest catalogue</p>
-            <p className="mt-2 font-serif text-[1.75rem] leading-snug [font-variation-settings:'opsz'_36]">{latest.title}</p>
-            {latest.date && <p className="mt-1 font-serif text-[1.125rem] text-ivory/70">{latest.date}</p>}
-            {latest.link && (
-              <a
-                href={latest.link}
-                className="mt-6 inline-flex items-center gap-3 border border-ivory/40 px-6 py-3 font-serif text-[1.125rem] transition-colors hover:border-ivory hover:bg-ivory hover:text-navy-deep"
-              >
-                Turn the pages <span aria-hidden="true">↗</span>
-              </a>
-            )}
-          </div>
-
-          {earlier.length > 0 && (
-            <div className="mt-12">
-              <p className="font-sans text-[0.75rem] tracking-[0.16em] text-ivory/55 uppercase">Earlier catalogues</p>
-              <ul className="mt-3 grid sm:grid-cols-2 sm:gap-x-8">
-                {earlier.map((item, i) => {
-                  const row = (
-                    <>
-                      <span className="relative block h-[4.25rem] w-[3.4rem] shrink-0 shadow-[0_6px_12px_-6px_rgba(0,0,0,.8)]">
-                        <Image src={versioned(item.cover!.image!)} alt="" fill sizes="4rem" className="object-cover" />
-                      </span>
-                      <span className="min-w-0 flex-1">
-                        <span className="line-clamp-1 block font-serif text-[1.125rem] leading-snug group-hover:text-gold-pale">{item.title}</span>
-                        {item.date && <span className="mt-0.5 block font-sans text-[0.6875rem] tracking-[0.12em] text-ivory/50 uppercase">{item.date}</span>}
-                      </span>
-                      {item.link && (
-                        <span aria-hidden="true" className="text-ivory/50 transition-transform group-hover:translate-x-0.5 group-hover:text-gold-pale">
-                          ↗
-                        </span>
-                      )}
-                    </>
-                  );
-                  return (
-                    <li key={`${item.title}-${i}`} className="border-b border-ivory/12">
-                      {item.link ? (
-                        <a href={item.link} className="group flex items-center gap-4 py-3">
-                          {row}
-                        </a>
-                      ) : (
-                        <div className="flex items-center gap-4 py-3">{row}</div>
-                      )}
-                    </li>
-                  );
-                })}
-              </ul>
-              <Link
-                href="/auctions/past"
-                className="mt-8 inline-flex items-center gap-3 border-b border-ivory/40 pb-1 font-serif text-[1.125rem] hover:border-ivory"
-              >
-                All past auctions <span aria-hidden="true">→</span>
-              </Link>
-            </div>
-          )}
+          <p className="mt-4 max-w-[26rem] font-serif text-[1.25rem] leading-[1.5] text-ivory/75 [font-variation-settings:'opsz'_18]">
+            {covers.intro || "Pick one out of the pile and turn its pages, online."}
+          </p>
+          <Link
+            href="/auctions/past"
+            className="mt-8 inline-flex items-center gap-3 border-b border-ivory/40 pb-1 font-serif text-[1.125rem] hover:border-ivory"
+          >
+            All past auctions <span aria-hidden="true">→</span>
+          </Link>
         </div>
+
+        {/* The fan. Each catalogue turns about a point well below the pile, as a hand of cards does. */}
+        <ul className="relative mx-auto h-[15rem] w-full max-w-[44rem] [--k:0.75] sm:h-[26rem] sm:[--k:0.9] md:col-span-8 md:h-[33rem] md:[--k:1]">
+          {items.map((item, i) => {
+            const angle = -SPREAD / 2 + i * step;
+            const label = `${item.title}${item.date ? `, ${item.date}` : ""}`;
+            const card = (
+              <>
+                <span className="relative block aspect-[595/742] shadow-[0_24px_40px_-18px_rgba(0,0,0,.85),0_4px_10px_-4px_rgba(0,0,0,.5)] transition-transform duration-500 ease-(--ease-gallery) group-hover:-translate-y-[18%] group-hover:scale-[1.06] group-focus-visible:-translate-y-[18%] group-focus-visible:scale-[1.06] motion-reduce:transition-none">
+                  <Image
+                    src={versioned(item.cover!.image!)}
+                    alt={item.cover?.alt ?? ""}
+                    fill
+                    sizes="(min-width: 768px) 15rem, 40vw"
+                    className="object-cover"
+                  />
+                  <span aria-hidden="true" className="absolute inset-y-0 left-0 w-[5%] bg-[linear-gradient(90deg,rgba(0,0,0,.3),transparent)]" />
+                </span>
+                {/* the sale and date, shown as the catalogue lifts out */}
+                <span className="pointer-events-none absolute inset-x-[-20%] top-full mt-2 text-center opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
+                  <span className="block font-serif text-[1.0625rem] leading-snug">{item.title}</span>
+                  {item.date && <span className="mt-0.5 block font-sans text-[0.6875rem] tracking-[0.12em] text-ivory/60 uppercase">{item.date}</span>}
+                </span>
+              </>
+            );
+            return (
+              <li
+                key={`${item.title}-${i}`}
+                className="absolute bottom-[12%] left-1/2 z-[var(--z)] w-[32%] max-w-[14rem] sm:w-[36%] origin-[50%_240%] hover:z-50 focus-within:z-50"
+                style={{ transform: `translateX(-50%) rotate(calc(${angle}deg * var(--k)))`, ["--z" as string]: i + 1 }}
+              >
+                {item.link ? (
+                  <a href={item.link} className="group relative block outline-none" aria-label={`${label}: read the catalogue`}>
+                    {card}
+                  </a>
+                ) : (
+                  <span className="group relative block" aria-label={label}>
+                    {card}
+                  </span>
+                )}
+              </li>
+            );
+          })}
+        </ul>
       </div>
     </section>
   );
