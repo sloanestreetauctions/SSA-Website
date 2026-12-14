@@ -129,13 +129,23 @@ export default function ContactPage() {
           photo && c.hero.photo?.onWhite ? (
             // a drawing (such as the shopfront watercolour) is shown whole, on the page itself
             <div className="relative aspect-[3/2] lg:absolute lg:inset-0 lg:aspect-auto">
-              <Image src={versioned(c.hero.photo.image!)} alt={c.hero.photo.alt ?? ""} fill priority sizes="(min-width: 1024px) 45vw, 100vw" className="object-contain" />
+              <Image
+                src={versioned(c.hero.photo.image!)}
+                alt={c.hero.photo.alt ?? ""}
+                fill
+                priority
+                sizes="(min-width: 1024px) 45vw, 100vw"
+                className="object-contain"
+              />
             </div>
           ) : photo ? (
             <PhotoToCome photo={c.hero.photo} priority className={splitMedia} />
           ) : (
-            <div className="flex h-full flex-col justify-center [&>div:first-child]:mt-0 [&>div:first-child]:border-t-0 [&>div:first-child]:pt-0 lg:pt-[9.5rem]">
-              {more}
+            <div className="flex h-full flex-col lg:pt-[3.5rem]">
+              {/* With no photograph, the visiting details sit on a navy panel beside the contact details. */}
+              <div className="theme-dark flex flex-1 flex-col justify-center bg-navy-deep px-8 py-10 text-ivory md:px-12 md:py-14 [&_.border-line]:border-ivory/15 [&_.text-ink]:text-ivory [&_.text-ink-soft]:text-ivory/75 [&_a]:decoration-ivory/40 hover:[&_a]:decoration-ivory [&_h2]:mb-3 [&_h2]:font-sans [&_h2]:text-[0.75rem] [&_h2]:font-[600] [&_h2]:tracking-[0.22em] [&_h2]:text-gold-pale [&_h2]:uppercase [&>div:first-child]:mt-0 [&>div:first-child]:border-t-0 [&>div:first-child]:pt-0">
+                {more}
+              </div>
             </div>
           )
         }
