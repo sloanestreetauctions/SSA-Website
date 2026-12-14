@@ -7,9 +7,9 @@
     "hoursTitle": "Opening hours",
     "gettingHere": "Gloucester Road or South Kensington Tube Station (District, Circle and Piccadilly lines)\nFulham Road / Beaufort Street Stop HH (Bus 14, 211 and 345)",
     "photo": {
-      "image": "/images/pages/contact/hero/photo/image.PNG",
-      "alt": "Gallery wall"
-    }
+      "alt": ""
+    },
+    "gettingHereTitle": "Getting here"
   },
   "map": {
     "show": true,
