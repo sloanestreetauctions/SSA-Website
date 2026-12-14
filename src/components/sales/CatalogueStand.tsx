@@ -33,7 +33,7 @@ export function CatalogueStand() {
             {covers.title || "Past auction catalogues"}
           </h2>
           <p className="mt-4 max-w-[26rem] font-serif text-[1.25rem] leading-[1.5] text-ivory/75 [font-variation-settings:'opsz'_18]">
-            {covers.intro || "Pick one out of the pile and turn its pages, online."}
+            {covers.intro || "Browse our printed catalogues and turn their pages online."}
           </p>
           <Link
             href="/auctions/past"
