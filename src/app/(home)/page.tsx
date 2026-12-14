@@ -716,13 +716,13 @@ function RoomMosaic({
   link: string;
   buttonLabel?: string | null;
 }) {
-  // rows: wide + tall; three uprights; wide + the valuation tile
-  // Rows of even height: each photograph keeps its own shape (nothing cropped), and its width
-  // follows from that shape. The navy valuation tile finishes the last row.
+  // Three rows of two. In each row the photographs share one height and keep their own
+  // shapes (nothing cropped), so their widths follow; the rows differ in height. A navy
+  // valuation strip runs the full width underneath.
   const rows = [
-    [0, 4],
-    [3, 5, 2],
-    [1, -1],
+    [0, 5],
+    [4, 3],
+    [2, 1],
   ];
   const ratio = (i: number) => {
     if (i < 0) return 2.1;
@@ -781,9 +781,9 @@ function RoomMosaic({
                   />
                   <span
                     aria-hidden="true"
-                    className="absolute inset-0 bg-[linear-gradient(to_top,rgba(5,19,39,.8)_0%,rgba(5,19,39,.3)_26%,transparent_45%)]"
+                    className="absolute inset-0 bg-[linear-gradient(to_top,rgba(5,19,39,.92)_0%,rgba(5,19,39,.7)_22%,rgba(5,19,39,.25)_42%,transparent_58%)]"
                   />
-                  <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 text-ivory md:p-6">
+                  <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 text-ivory [text-shadow:0_1px_6px_rgba(5,19,39,.6)] md:p-6">
                     <span>
                       <span className="block font-serif text-[1.3125rem] leading-tight [font-variation-settings:'opsz'_36] md:text-[1.5rem]">
                         {it.name}
@@ -807,6 +807,20 @@ function RoomMosaic({
           })}
         </ul>
       ))}
+      <Link
+        href={link}
+        className="theme-dark group flex flex-col gap-5 bg-navy-deep px-7 py-8 text-ivory hover:bg-navy-soft md:flex-row md:items-center md:justify-between md:px-10 md:py-9"
+      >
+        <span>
+          <span className="block font-sans text-[0.75rem] font-[600] tracking-[0.22em] text-gold-pale uppercase">Selling?</span>
+          <span className="mt-3 block font-serif text-[1.75rem] leading-[1.1] font-[360] [font-variation-settings:'opsz'_60] md:text-[2.125rem]">
+            Have something like these?
+          </span>
+        </span>
+        <span className="inline-flex shrink-0 items-center gap-3 self-start border-b border-ivory/40 pb-1 font-serif text-[1.1875rem] group-hover:border-ivory md:self-auto">
+          {buttonLabel || "Request a valuation"} <Arrow />
+        </span>
+      </Link>
     </div>
   );
 }
