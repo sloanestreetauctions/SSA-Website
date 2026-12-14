@@ -344,7 +344,7 @@
     "text": "From a single picture to the contents of a house: a free valuation, careful cataloguing, and marketing to buyers around the world, handled by our specialists from first enquiry to the sale itself.",
     "linkLabel": "Sell with us"
   },
-  "valuesShow": true,
+  "valuesShow": false,
   "values": [
     {
       "icon": "valuation",

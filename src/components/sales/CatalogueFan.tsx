@@ -52,7 +52,7 @@ export function CatalogueFan({ items, children }: { items: FanCatalogue[]; child
         </div>
       </div>
 
-      <ul aria-label="Catalogues" className="relative mx-auto h-[19rem] w-full max-w-[44rem] [--k:0.8] sm:h-[28rem] sm:[--k:1] md:col-span-8 md:h-[33rem]">
+      <ul aria-label="Catalogues" className="relative mx-auto h-[22rem] w-full max-w-[54rem] [--k:0.8] sm:h-[32rem] sm:[--k:1] md:col-span-8 md:h-[40rem]">
         {items.map((item, i) => {
           const d = place(i);
           const shown = Math.abs(d) <= SIDE;
@@ -64,7 +64,7 @@ export function CatalogueFan({ items, children }: { items: FanCatalogue[]; child
                 centre ? "-translate-y-[14%] scale-[1.08]" : "group-hover:-translate-y-[6%]"
               }`}
             >
-              <Image src={item.image} alt={item.alt} fill sizes="(min-width: 768px) 15rem, 34vw" className="object-cover" />
+              <Image src={item.image} alt={item.alt} fill sizes="(min-width: 768px) 20rem, 40vw" className="object-cover" />
               <span aria-hidden="true" className="absolute inset-y-0 left-0 w-[5%] bg-[linear-gradient(90deg,rgba(0,0,0,.3),transparent)]" />
               {!centre && <span aria-hidden="true" className="absolute inset-0 bg-navy-deep/25 transition-opacity duration-500 group-hover:opacity-0" />}
             </span>
@@ -73,7 +73,7 @@ export function CatalogueFan({ items, children }: { items: FanCatalogue[]; child
             <li
               key={i}
               aria-hidden={!shown}
-              className="absolute bottom-[16%] left-1/2 w-[34%] max-w-[15rem] origin-[50%_190%] transition-[transform,opacity] duration-700 ease-(--ease-gallery) motion-reduce:transition-none sm:w-[38%]"
+              className="absolute bottom-[16%] left-1/2 w-[40%] max-w-[19rem] origin-[50%_190%] transition-[transform,opacity] duration-700 ease-(--ease-gallery) motion-reduce:transition-none sm:w-[40%]"
               style={{
                 transform: `translateX(-50%) rotate(calc(${d * STEP}deg * var(--k)))`,
                 zIndex: 20 - Math.abs(d) * 2 + (d < 0 ? 1 : 0),
