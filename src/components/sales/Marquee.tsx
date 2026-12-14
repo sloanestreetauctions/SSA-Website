@@ -40,7 +40,7 @@ export function Marquee({ children, seconds, label, gap = 40 }: { children: Reac
         type="button"
         onClick={() => setPaused((p) => !p)}
         aria-label={paused ? "Play the moving row of results" : "Pause the moving row of results"}
-        className="absolute right-4 -bottom-14 inline-flex size-10 items-center justify-center border border-ink/25 text-ink transition-colors hover:border-navy hover:text-navy motion-reduce:hidden md:right-8"
+        className="sr-only absolute right-4 bottom-2 size-10 items-center justify-center border border-ink/25 bg-paper text-ink focus-visible:not-sr-only focus-visible:inline-flex motion-reduce:hidden md:right-8"
       >
         {paused ? (
           <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="currentColor">
