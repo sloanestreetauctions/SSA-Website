@@ -102,7 +102,7 @@ export function SoldRibbon({ count = 30, start = 60, title = "Sold at Sloane Str
   const cols = hang(lots);
 
   const wall = cols.map((col, i) => (
-    <div key={i} className="relative flex shrink-0 flex-col items-center justify-start" style={{ height: WALL + 70, paddingTop: col.offset, gap: GAP }}>
+    <div key={i} className="relative flex shrink-0 flex-col items-center justify-start" style={{ height: WALL, paddingTop: col.offset, gap: GAP }}>
       {col.items.map((p, k) => (
         <Lot key={`${p.lot.image}-${k}`} p={p} />
       ))}
