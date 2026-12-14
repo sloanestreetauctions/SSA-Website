@@ -11,6 +11,7 @@ import { Breadcrumbs } from "@/components/ui/Editorial";
 import { PhotoToCome } from "@/components/ui/PhotoToCome";
 import { RichText } from "@/components/ui/RichText";
 import { SalonWall } from "@/components/sales/SalonWall";
+import { CatalogueStand } from "@/components/sales/CatalogueStand";
 import { SplitHeader, splitMedia } from "@/components/ui/SplitHeader";
 
 const c = howToBuyPage;
@@ -131,6 +132,7 @@ export default function HowToBuyPage() {
 
       {/* ==================================================== RECENT RESULTS */}
       <SalonWall eyebrow="Recently sold" title="From our recent auctions" start={2} />
+      <CatalogueStand />
 
       {/* ===================================================== AFTER THE SALE */}
       {(showPayment || showCollection) && (

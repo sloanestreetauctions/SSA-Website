@@ -211,10 +211,10 @@
         },
         "label3": "Denis Mitchell · £20,000",
         "room": {
-          "image": "/images/pages/home/departments/items/2/room/image.webp",
-          "alt": "A still life with peppers attributed to Renoir, in a carved gilt frame on the saleroom wall"
+          "image": "/images/pages/home/departments/items/2/room/wall.webp",
+          "alt": "Pablo Picasso's Faunes et chèvre, framed, among other works on the saleroom wall"
         },
-        "roomLabel": "Attributed to Renoir · £25,000"
+        "roomLabel": "Pablo Picasso · £38,000"
       },
       {
         "name": "Modern Indian, Asian & Middle Eastern Art",
@@ -238,10 +238,10 @@
         },
         "label3": "Vu Cao Dam · £19,000",
         "room": {
-          "image": "/images/pages/home/departments/items/3/room/image.webp",
-          "alt": "Francis Newton Souza's Whitechapel, framed, on view in the saleroom"
+          "image": "/images/pages/home/departments/items/3/room/wall.webp",
+          "alt": "Ragheb Ayad's Marriage Procession hanging in the saleroom among other pictures"
         },
-        "roomLabel": "Francis Newton Souza · £22,000"
+        "roomLabel": "Ragheb Ayad · £72,000"
       },
       {
         "name": "Jewellery, Watches & Handbags",
@@ -292,10 +292,10 @@
         },
         "label3": "Fabergé hippopotamus · £13,000",
         "room": {
-          "image": "/images/pages/home/departments/items/5/room/image.webp",
-          "alt": "George Bullock's Regency malachite table on a Persian rug in the saleroom, an Ottoman curtain behind"
+          "image": "/images/pages/home/departments/items/5/room/gallery.webp",
+          "alt": "A gilt-bronze mantel clock between a pair of candelabra on a chest, below a wall of gilt-framed pictures in the gallery"
         },
-        "roomLabel": "George Bullock malachite table · £80,000"
+        "roomLabel": "Gilt-bronze clock and candelabra"
       }
     ]
   },

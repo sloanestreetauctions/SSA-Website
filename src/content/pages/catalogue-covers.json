@@ -1,6 +1,6 @@
 {
   "show": true,
-  "showOnHome": true,
+  "showOnHome": false,
   "showOnAuctionsPage": true,
   "eyebrow": "From our archive",
   "title": "Past auction catalogues",
