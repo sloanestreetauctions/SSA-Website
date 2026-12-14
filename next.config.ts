@@ -52,8 +52,13 @@ const nextConfig: NextConfig = {
       // No shipping policy: shipping is not offered.
       { source: "/shipping-policy", destination: "/how-to-buy", permanent: true },
       { source: "/auction-results", destination: "/auctions/past", permanent: true },
-      { source: "/news", destination: "/stories", permanent: true },
-      { source: "/news/:path*", destination: "/stories", permanent: true },
+      { source: "/news", destination: "/about/news", permanent: true },
+      { source: "/news/:path*", destination: "/about/news", permanent: true },
+      { source: "/our-history", destination: "/about", permanent: true },
+      { source: "/buyers-guide", destination: "/how-to-buy", permanent: true },
+      { source: "/sellers-guide", destination: "/sell", permanent: true },
+      { source: "/upcoming-auctions", destination: "/auctions", permanent: true },
+      { source: "/past-auctions", destination: "/auctions/past", permanent: true },
       // /register, /login, /catalogue/… and /auction-registration/… forward to the Easy Live
       // auction site: see src/app/(easy-live)/.
     ];

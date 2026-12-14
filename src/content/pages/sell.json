@@ -43,7 +43,7 @@
   "fees": {
     "show": false,
     "title": "Clear terms and no seller’s commission.",
-    "text": "On a successful sale, a 2% + VAT loss and damage waiver fee is deducted from the hammer price. Full terms are set out in our [Conditions of Sale](https://www.sloanestreetauctions.com/terms-and-conditions). We can also broker a private sale outside the auction calendar.",
+    "text": "On a successful sale, a 2% + VAT loss and damage waiver fee is deducted from the hammer price. Full terms are set out in our [Conditions of Sale](/terms-and-conditions). We can also broker a private sale outside the auction calendar.",
     "linkLabel": "Read our selling terms",
     "photo": {
       "image": "/images/pages/sell/fees/photo/clean.webp",

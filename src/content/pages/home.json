@@ -24,8 +24,8 @@
         "title": "Magritte’s Le Somnambule sold for £170,000",
         "text": "The top lot of our December sale, alongside Ayad, Van Cleef & Arpels and Picasso.",
         "showNextSale": false,
-        "buttonLabel": "See the results",
-        "buttonLink": "/auctions#highlights",
+        "buttonLabel": "View Christmas Auction results",
+        "buttonLink": "https://www.sloanestreetauctions.com/catalogue/467a9063ac73db92709de5752709f611/f696df3e52c0cf46109d4cecaabb248f/the-christmas-auction-to-include-noble-estates-old-and-mod/",
         "picture": {
           "image": "/images/pages/home/hero/features/1/picture/image.jpg",
           "alt": "Le Somnambule, a 1946 pencil drawing of an owl smoking a pipe by René Magritte",
@@ -70,7 +70,7 @@
     "showWords": false,
     "title": "Sloane Street Auctions",
     "buttonLabel": "Explore our auctions",
-    "valuationLabel": "Request a valuation",
+    "valuationLabel": "Request a free valuation",
     "nextSaleLabel": "Next auction",
     "photo": {
       "alt": "A dimly lit gallery room with a gilt-framed painting of a horse above a walnut chest, a classical bust and porcelain vases"
@@ -125,8 +125,8 @@
         }
       }
     ],
-    "linkLabel": "See the highlights",
-    "link": "/auctions#highlights"
+    "linkLabel": "View Christmas Auction results",
+    "link": "https://www.sloanestreetauctions.com/catalogue/467a9063ac73db92709de5752709f611/f696df3e52c0cf46109d4cecaabb248f/the-christmas-auction-to-include-noble-estates-old-and-mod/"
   },
   "departments": {
     "show": true,
