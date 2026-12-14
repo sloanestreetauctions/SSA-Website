@@ -150,7 +150,7 @@ export function CatalogueFan({
           })}
         </ul>
         {/* the sale and date of the catalogue in the centre, below the pile */}
-        <div aria-hidden="true" className="mt-1 text-center md:mt-2">
+        <div aria-hidden="true" className="relative z-30 mt-1 text-center [text-shadow:0_1px_10px_rgba(5,19,39,.95),0_0_3px_rgba(5,19,39,.9)] md:mt-2">
           <p className="font-serif text-[1.1875rem] leading-snug md:text-[1.375rem]">
             {current.title}
           </p>
