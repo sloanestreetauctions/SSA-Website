@@ -283,6 +283,18 @@
     "height": 742,
     "width": 595
   },
+  "/images/pages/covers/items/15/cover/image.jpg": {
+    "height": 1400,
+    "width": 1123
+  },
+  "/images/pages/covers/items/16/cover/image.jpg": {
+    "height": 1400,
+    "width": 1123
+  },
+  "/images/pages/covers/items/17/cover/image.jpg": {
+    "height": 1400,
+    "width": 1133
+  },
   "/images/pages/covers/items/2/cover/image.jpg": {
     "height": 742,
     "width": 595
@@ -655,17 +667,33 @@
     "width": 2000,
     "height": 1968
   },
+  "/images/pages/home/proof/lots/0/picture/studio.webp": {
+    "width": 958,
+    "height": 1291
+  },
   "/images/pages/home/proof/lots/1/picture/image.webp": {
     "width": 1644,
     "height": 1170
+  },
+  "/images/pages/home/proof/lots/1/picture/studio.webp": {
+    "width": 1500,
+    "height": 861
   },
   "/images/pages/home/proof/lots/2/picture/image.webp": {
     "width": 1450,
     "height": 2000
   },
+  "/images/pages/home/proof/lots/2/picture/studio.webp": {
+    "width": 1560,
+    "height": 1124
+  },
   "/images/pages/home/proof/lots/3/picture/image.webp": {
     "width": 2000,
     "height": 1322
+  },
+  "/images/pages/home/proof/lots/3/picture/studio.webp": {
+    "width": 1594,
+    "height": 1380
   },
   "/images/pages/home/spotlight/picture/image.webp": {
     "width": 2343,
