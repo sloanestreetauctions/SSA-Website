@@ -43,8 +43,6 @@ export function siteMenu({ bookingLive }: { bookingLive: boolean }): SiteMenu {
       group(h.auctions.label, h.auctions.description, [
         { label: "Upcoming Auctions", href: "/auctions" },
         { label: "Past Auctions", href: "/auctions/past" },
-        // The online bidding site (Easy Live), which asks for a link to it in the navigation.
-        !!easyLive.site && { label: "Bid Online", href: easyLive.site },
       ]),
       group(h.buyingLabel || "Buying", h.howToBuy.description, [
         { label: h.howToBuy.label || "How to Buy", href: "/how-to-buy" },
