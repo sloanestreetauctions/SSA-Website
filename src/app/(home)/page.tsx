@@ -215,9 +215,6 @@ export default async function HomePage() {
       {/* ========================================== SPOTLIGHT (full-width painting) */}
       <Spotlight s={home.spotlight} />
 
-      {/* ===================================================== PRIVATE SALES */}
-      <PrivateSalesPanel />
-
       {/* ======================================================= FEATURED LOTS */}
       <FeaturedLots sales={upcoming} page="home" />
 
@@ -296,6 +293,9 @@ export default async function HomePage() {
           </ul>
         </section>
       )}
+
+      {/* ================================== PRIVATE SALES (last, before the footer) */}
+      <PrivateSalesPanel />
     </>
   );
 }

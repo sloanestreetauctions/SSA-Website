@@ -16,7 +16,7 @@ export function CoversReel({ page }: { page: "home" | "auctions" | "past" }) {
   if (page === "auctions" && !c.showOnAuctionsPage) return null;
 
   /** On the homepage the catalogues sit on a full-width navy band; on Past auctions they sit on the light page, so the navy does not run into the footer. */
-  const band = page === "home";
+  const band = page === "past" || page === "home";
   const intro = c.intro || (band ? "Turn the pages of our printed catalogues, online." : null);
   const heading = (
     <>

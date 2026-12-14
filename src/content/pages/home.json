@@ -313,7 +313,7 @@
     }
   },
   "spotlight2": {
-    "show": true,
+    "show": false,
     "eyebrow": "A record result",
     "maker": "Gian Maria Falconetto",
     "title": "A mythological or historical scene",
