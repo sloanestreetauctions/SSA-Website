@@ -17,7 +17,6 @@ function sectionIsShown(href: string) {
 export function SiteFooter({ signup }: { signup?: ReactNode } = {}) {
   return (
     <footer className="theme-dark bg-navy-deep text-ivory">
-      {signup}
       <div className="shell grid gap-12 pt-12 pb-10 md:pt-[2.4rem] lg:grid-cols-12 lg:gap-10">
         {/* House */}
         <div className="lg:col-span-3">
@@ -66,15 +65,16 @@ export function SiteFooter({ signup }: { signup?: ReactNode } = {}) {
         </div>
 
         {/* Main action */}
-        <div className="lg:col-span-3 lg:col-start-10 lg:justify-self-end">
+        <div className="flex flex-col gap-10 lg:col-span-3 lg:col-start-10 lg:items-end">
           {navigation.footerButton && (
           <Link
             href="/valuation"
-            className="inline-flex min-h-[3.75rem] items-center border border-ivory/40 px-10 text-[0.9375rem] font-[500] whitespace-nowrap transition-colors hover:bg-ivory hover:text-navy"
+            className="inline-flex min-h-[3.75rem] self-start items-center border border-ivory/40 px-10 lg:self-auto text-[0.9375rem] font-[500] whitespace-nowrap transition-colors hover:bg-ivory hover:text-navy"
           >
             {navigation.footerButton}
           </Link>
           )}
+          {signup}
         </div>
       </div>
 

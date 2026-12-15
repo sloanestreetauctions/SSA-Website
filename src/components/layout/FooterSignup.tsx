@@ -42,68 +42,62 @@ export function FooterSignup({
   }
 
   return (
-    <div className="border-b border-ivory/10">
-      <div className="shell grid gap-6 py-10 md:py-12 lg:grid-cols-12 lg:items-center lg:gap-10">
-        <div className="lg:col-span-5">
-          <h2 id={`${id}-t`} className="font-serif text-[1.625rem] leading-tight text-ivory [font-variation-settings:'opsz'_36] md:text-[1.875rem]">
-            {content.title || "Join our mailing list"}
-          </h2>
-          {content.text && (
-            <p className="mt-2 font-serif text-[1.0625rem] leading-snug text-ivory/75 [font-variation-settings:'opsz'_18]">{content.text}</p>
-          )}
-        </div>
-        <div className="lg:col-span-6 lg:col-start-7">
-          {state === "done" ? (
-            <p role="status" className="font-serif text-[1.125rem] leading-snug text-ivory [font-variation-settings:'opsz'_18]">
-              {content.successText || "Thank you. Please check your inbox to confirm your subscription."}
+    <div className="w-full max-w-[20rem] lg:w-[15.5rem]">
+      <h2
+        id={`${id}-t`}
+        className="border-b border-ivory/15 pb-2 font-serif text-[1rem] text-ivory [font-variation-settings:'opsz'_18]"
+      >
+        {content.title || "Join our mailing list"}
+      </h2>
+      {state === "done" ? (
+        <p role="status" className="mt-3 text-[0.8125rem] leading-snug text-ivory/80">
+          {content.successText || "Thank you. Please check your inbox to confirm your subscription."}
+        </p>
+      ) : (
+        <form onSubmit={submit} noValidate aria-labelledby={`${id}-t`} className="relative mt-3">
+          <label htmlFor={`${id}-email`} className="sr-only">
+            Email address
+          </label>
+          <div className="flex items-stretch border-b border-ivory/35 focus-within:border-gold-pale">
+            <input
+              ref={inputRef}
+              id={`${id}-email`}
+              name="email"
+              type="email"
+              autoComplete="email"
+              required
+              aria-invalid={state === "error" || undefined}
+              aria-describedby={message ? `${id}-msg` : undefined}
+              placeholder="Your email address"
+              className="h-10 w-full min-w-0 flex-1 border-0 bg-transparent px-0 text-[0.875rem] text-ivory placeholder:text-ivory/45 focus:outline-none"
+            />
+            <button
+              type="submit"
+              disabled={state === "sending"}
+              className="inline-flex h-10 shrink-0 items-center gap-1.5 pl-3 text-[0.8125rem] text-ivory/80 transition-colors hover:text-ivory disabled:opacity-60"
+            >
+              {state === "sending" ? "Sending…" : content.buttonLabel || "Sign up"} <span aria-hidden="true">→</span>
+            </button>
+          </div>
+          {/* Spam trap: hidden from people, filled in by bots. */}
+          <div aria-hidden="true" className="absolute -left-[9999px]">
+            <label>
+              Website <input name="website" tabIndex={-1} autoComplete="off" />
+            </label>
+          </div>
+          {message && (
+            <p id={`${id}-msg`} role="alert" className="mt-2 text-[0.75rem] text-[#ffb4a8]">
+              {message}
             </p>
-          ) : (
-            <form onSubmit={submit} noValidate aria-labelledby={`${id}-t`} className="relative">
-              <label htmlFor={`${id}-email`} className="sr-only">
-                Email address
-              </label>
-              <div className="flex gap-3">
-                <input
-                  ref={inputRef}
-                  id={`${id}-email`}
-                  name="email"
-                  type="email"
-                  autoComplete="email"
-                  required
-                  aria-invalid={state === "error" || undefined}
-                  aria-describedby={message ? `${id}-msg` : undefined}
-                  placeholder="Your email address"
-                  className="h-12 w-full min-w-0 flex-1 border-0 border-b border-ivory/40 bg-transparent px-0 font-serif text-[1.125rem] text-ivory placeholder:text-ivory/45 focus:border-gold-pale focus:outline-none [font-variation-settings:'opsz'_18]"
-                />
-                <button
-                  type="submit"
-                  disabled={state === "sending"}
-                  className="h-12 shrink-0 border border-ivory/40 px-7 font-serif text-[1.0625rem] text-ivory transition-colors hover:bg-ivory hover:text-navy disabled:opacity-60"
-                >
-                  {state === "sending" ? "Sending…" : content.buttonLabel || "Sign up"}
-                </button>
-              </div>
-              {/* Spam trap: hidden from people, filled in by bots. */}
-              <div aria-hidden="true" className="absolute -left-[9999px]">
-                <label>
-                  Website <input name="website" tabIndex={-1} autoComplete="off" />
-                </label>
-              </div>
-              {message && (
-                <p id={`${id}-msg`} role="alert" className="mt-2 font-sans text-[0.875rem] text-[#ffb4a8]">
-                  {message}
-                </p>
-              )}
-              {consent && <p className="mt-3 font-sans text-[0.75rem] leading-snug text-ivory/55">{consent}</p>}
-              {preview && (
-                <p className="mt-2.5 border-l-2 border-tan pl-2.5 font-sans text-[0.75rem] leading-snug text-ivory/70">
-                  Preview only: not connected to Mailchimp yet, so nothing is sent.
-                </p>
-              )}
-            </form>
           )}
-        </div>
-      </div>
+          {consent && <p className="mt-2 text-[0.6875rem] leading-snug text-ivory/50">{consent}</p>}
+          {preview && (
+            <p className="mt-2 border-l-2 border-tan pl-2 text-[0.6875rem] leading-snug text-ivory/70">
+              Preview only: not connected to Mailchimp yet.
+            </p>
+          )}
+        </form>
+      )}
     </div>
   );
 }

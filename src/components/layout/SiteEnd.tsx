@@ -13,6 +13,7 @@ export function SiteEnd() {
   const m = mailingList;
   const on = m.show !== false && (ready || preview);
   const consent = m.consent ? <RichText text={m.consent} linkClassName="underline underline-offset-2 hover:text-ivory" /> : null;
+  const shortConsent = <RichText text="Unsubscribe at any time. See our [Privacy Policy](/privacy-policy)." linkClassName="underline underline-offset-2 hover:text-ivory" />;
   return (
     <>
       <SiteFooter
@@ -21,7 +22,7 @@ export function SiteEnd() {
             <FooterSignup
               preview={preview}
               content={{ title: m.title, text: m.text, buttonLabel: m.buttonLabel, successText: m.successText }}
-              consent={consent}
+              consent={shortConsent}
             />
           ) : null
         }
@@ -36,7 +37,7 @@ export function SiteEnd() {
             successText: m.successText,
             delaySeconds: m.delaySeconds ?? 20,
           }}
-          consent={m.consent ? <RichText text={m.consent} linkClassName="underline underline-offset-2 hover:text-ivory" /> : null}
+          consent={consent}
         />
       )}
     </>
