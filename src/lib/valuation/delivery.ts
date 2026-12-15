@@ -1,6 +1,7 @@
 import "server-only";
 import { settings } from "@/content";
 import { VALUATION_CATEGORIES, type ValuationFields } from "./schema";
+import { EMAIL_LOGO_PNG_BASE64 } from "./email-logo";
 
 /**
  * WHERE VALUATION REQUESTS GO
@@ -193,7 +194,7 @@ export async function sendAcknowledgement(fields: ValuationFields, reference: st
 <p style="color:#5c5a5f;font-size:14px">Your reference: ${escape(reference)}</p>
 <p>Sloane Street Auctions</p>
 <table cellspacing="0" cellpadding="0" style="margin-top:26px;border-top:1px solid #e3ddd2;padding-top:18px"><tr>
-<td style="padding:16px 18px 0 0;vertical-align:top"><img src="${escape(siteOrigin)}/brand/logo.png" width="110" alt="Sloane Street Auctions" style="display:block;width:110px;height:auto"></td>
+<td style="padding:16px 18px 0 0;vertical-align:top"><img src="cid:ssa-logo" width="110" alt="Sloane Street Auctions" style="display:block;width:110px;height:auto"></td>
 <td style="padding:16px 0 0 18px;vertical-align:top;border-left:1px solid #e3ddd2;font-size:13px;line-height:1.6;color:#5c5a5f">
 <strong style="color:#051327;font-weight:normal;font-size:15px">Sloane Street Auctions</strong><br>${escape(address)}<br>${escape(settings.mainPhone)} · <a href="mailto:${escape(email)}" style="color:#5c5a5f">${escape(email)}</a><br><a href="${escape(siteOrigin)}" style="color:#5c5a5f">${escape(site)}</a></td>
 </tr></table></div>`;
@@ -211,6 +212,8 @@ export async function sendAcknowledgement(fields: ValuationFields, reference: st
         subject: `Thank you for your valuation request (${reference})`,
         text,
         html,
+        // The logo travels inside the email, so it shows without "download external images".
+        attachments: [{ filename: "sloane-street-auctions.png", content: EMAIL_LOGO_PNG_BASE64, content_id: "ssa-logo" }],
       }),
       signal: AbortSignal.timeout(15_000),
     });

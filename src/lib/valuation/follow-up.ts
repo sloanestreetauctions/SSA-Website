@@ -95,7 +95,8 @@ export async function sendReminder(list: OpenRequest[], origin: string) {
   const to = process.env.VALUATION_TO || settings.valuationInbox || settings.generalEmail;
   if (!key || !from) throw new Error("RESEND_API_KEY and VALUATION_FROM must both be set.");
   const n = list.length;
-  const subject = `Reminder: ${n} valuation ${n === 1 ? "request" : "requests"} waiting more than ${REMIND_AFTER_DAYS} days`;
+  // Worded without "valuation request", so an Outlook rule filing those into a folder leaves reminders in the inbox.
+  const subject = `Reminder: ${n} ${n === 1 ? "valuation is" : "valuations are"} waiting for a reply (over ${REMIND_AFTER_DAYS} days)`;
   const line = (r: OpenRequest) =>
     `${r.ref}${r.item ? ` · ${r.item}` : ""}${r.firstName ? ` from ${r.firstName}` : ""}${r.at ? `, received ${longDate(r.at)}` : ""}`;
   const text = [
