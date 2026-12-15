@@ -601,6 +601,19 @@
         "onWhite": false
       },
       "featuredLots": []
+    },
+    {
+      "title": "TEST Live Sale (preview only)",
+      "kind": "live",
+      "date": "2026-12-15",
+      "time": "10:30",
+      "description": "Preview-only test of the Live now bar and Bid live button.",
+      "photo": {
+        "onWhite": false
+      },
+      "featuredLots": [],
+      "liveLink": "https://auctions.sloanestreetauctions.com/catalogue/467a9063ac73db92709de5752709f611/f696df3e52c0cf46109d4cecaabb248f/the-christmas-auction-to-include-noble-estates-old-and-mod/",
+      "catalogueLink": "https://auctions.sloanestreetauctions.com/catalogue/467a9063ac73db92709de5752709f611/f696df3e52c0cf46109d4cecaabb248f/the-christmas-auction-to-include-noble-estates-old-and-mod/"
     }
   ]
 }
