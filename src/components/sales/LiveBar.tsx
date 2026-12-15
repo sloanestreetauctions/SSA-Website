@@ -11,19 +11,19 @@ export async function LiveBar() {
   if (liveNow.length === 0) return null;
   const words = calendar.live ?? { barText: "Live now", buttonLabel: "Bid live" };
   return (
-    <aside aria-label="Live sale" className="bg-tan text-navy-deep">
+    <aside aria-label="Live sale" className="border-b border-gold/25 bg-navy-deep text-ivory">
       {liveNow.map((sale, i) => (
         <a
           key={`${sale.title}-${i}`}
           href={sale.liveLink ?? undefined}
-          className="group shell flex min-h-11 flex-wrap items-center justify-center gap-x-3 gap-y-1 py-2 text-center font-sans text-[0.875rem] sm:text-[0.9375rem]"
+          className="group shell flex min-h-11 flex-wrap items-center justify-center gap-x-4 gap-y-1 py-2.5 text-center font-sans text-[0.75rem] sm:text-[0.8125rem]"
         >
-          <span className="inline-flex items-center gap-2 font-[600] tracking-[0.08em] uppercase">
-            <span aria-hidden="true" className="size-2 rounded-full bg-[#b3261e] motion-safe:animate-pulse" />
+          <span className="inline-flex items-center gap-2 font-[600] tracking-[0.22em] text-gold-pale uppercase">
+            <span aria-hidden="true" className="size-1.5 rounded-full bg-[#e0483e] motion-safe:animate-pulse" />
             {words.barText || "Live now"}
           </span>
-          <span className="font-serif text-[1rem] [font-variation-settings:'opsz'_18] sm:text-[1.0625rem]">{sale.title}</span>
-          <span className="inline-flex items-center gap-1.5 font-[600] underline decoration-navy-deep/40 underline-offset-4 group-hover:decoration-navy-deep">
+          <span className="font-serif text-[1rem] text-ivory/90 italic [font-variation-settings:'opsz'_18] sm:text-[1.0625rem]">{sale.title}</span>
+          <span className="inline-flex items-center gap-1.5 font-[500] tracking-[0.04em] text-ivory underline decoration-gold/60 underline-offset-[5px] group-hover:decoration-gold">
             {words.buttonLabel || "Bid live"} <span aria-hidden="true">→</span>
           </span>
         </a>
