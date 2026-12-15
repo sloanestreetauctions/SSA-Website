@@ -20,8 +20,8 @@ export async function NoticeBar() {
   const text = await noticeToday();
   if (!text) return null;
   return (
-    <aside aria-label="Notice" className="border-b border-line bg-[#ebe4d8] text-navy-deep">
-      <p className="shell py-2.5 text-center font-serif text-[0.9375rem] leading-snug [font-variation-settings:'opsz'_18] sm:text-[1rem]">
+    <aside aria-label="Notice" className="bg-[#c8a8b1] text-navy-deep">
+      <p className="shell py-2.5 text-center font-sans text-[0.6875rem] leading-relaxed font-[600] tracking-[0.2em] uppercase sm:text-[0.75rem]">
         {text}
       </p>
     </aside>
