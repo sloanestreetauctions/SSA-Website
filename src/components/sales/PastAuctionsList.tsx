@@ -1,5 +1,7 @@
 "use client";
 
+import type { ReactNode } from "react";
+
 import Image from "next/image";
 import { useEffect, useState } from "react";
 
@@ -20,7 +22,7 @@ export type PastRow = {
   photo?: { image: string; alt?: string | null; onWhite?: boolean | null } | null;
 };
 
-export function PastAuctionsList({ rows }: { rows: PastRow[] }) {
+export function PastAuctionsList({ rows, aside }: { rows: PastRow[]; aside?: ReactNode }) {
   const years = [...new Set(rows.map((r) => r.year))].sort((a, b) => b.localeCompare(a));
   const [year, setYear] = useState(years[0] ?? "");
 
@@ -41,6 +43,7 @@ export function PastAuctionsList({ rows }: { rows: PastRow[] }) {
 
   return (
     <div className="mt-10">
+      <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
       <div role="group" aria-label="Year" className="flex flex-wrap gap-2">
         {years.map((y) => (
           <button
@@ -55,6 +58,8 @@ export function PastAuctionsList({ rows }: { rows: PastRow[] }) {
             {y}
           </button>
         ))}
+      </div>
+      {aside}
       </div>
 
       <h2 className="sr-only" aria-live="polite">
