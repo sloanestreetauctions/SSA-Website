@@ -205,6 +205,8 @@ export async function sendAcknowledgement(fields: ValuationFields, reference: st
         // From the house's own address (the domain is verified with the email service), so replies land in Outlook.
         from: `Sloane Street Auctions <${email}>`,
         to: [fields.email],
+        // A copy to the house, so every thank-you is in Outlook too.
+        bcc: [process.env.VALUATION_TO || settings.valuationInbox || email],
         reply_to: email,
         subject: `Thank you for your valuation request (${reference})`,
         text,
