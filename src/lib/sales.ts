@@ -1,3 +1,4 @@
+import { isoDateIn } from "@/lib/london-date";
 import { cacheLife } from "next/cache";
 import { calendar } from "@/content";
 
@@ -20,7 +21,7 @@ export type Sale = (typeof calendar.sales)[number] & {
 
 /** Today's date in London as YYYY-MM-DD (the same form the editor saves dates in). */
 function todayInLondon() {
-  return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/London" }).format(new Date());
+  return isoDateIn();
 }
 
 type CalendarSale = (typeof calendar.sales)[number];

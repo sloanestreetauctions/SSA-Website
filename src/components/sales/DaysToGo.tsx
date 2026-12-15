@@ -1,10 +1,12 @@
 "use client";
 
+import { isoDateIn } from "@/lib/london-date";
+
 import { useSyncExternalStore } from "react";
 
 /** Today's date in London as YYYY-MM-DD. */
 function todayInLondon() {
-  return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/London" }).format(new Date());
+  return isoDateIn();
 }
 
 /** Nothing to listen for: the count is worked out once per page view. */
@@ -20,6 +22,7 @@ export function DaysToGo({ date, className = "text-navy", dotClassName = "text-g
     noChanges,
     () => {
       const days = Math.round((Date.parse(`${date}T12:00:00Z`) - Date.parse(`${todayInLondon()}T12:00:00Z`)) / 86_400_000);
+      if (!Number.isFinite(days)) return "";
       return days <= 0 ? "today" : days === 1 ? "tomorrow" : `in ${days} days`;
     },
     () => "",
