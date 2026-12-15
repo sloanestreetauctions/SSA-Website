@@ -1,6 +1,7 @@
 import "server-only";
 import { settings } from "@/content";
 import { VALUATION_CATEGORIES, type ValuationFields } from "./schema";
+import { EMAIL_LOGO_PNG_BASE64 } from "./email-logo";
 
 /**
  * WHERE VALUATION REQUESTS GO
@@ -26,8 +27,6 @@ export type ValuationRequest = {
   fields: ValuationFields;
   photos: { name: string; type: string; bytes: ArrayBuffer }[];
   reference: string;
-  /** Link that marks this request as answered (stops the 5-day reminder). */
-  answeredLink?: string;
 };
 
 export type DeliveryResult = { delivered: true } | { delivered: false; reason: "not-configured" };
@@ -68,7 +67,7 @@ export async function deliverValuationRequest(request: ValuationRequest): Promis
   return { delivered: true };
 }
 
-async function sendWithResend({ fields, photos, reference, answeredLink }: ValuationRequest) {
+async function sendWithResend({ fields, photos, reference }: ValuationRequest) {
   const key = process.env.RESEND_API_KEY?.trim();
   const from = process.env.VALUATION_FROM?.trim().replace(/^["']|["']$/g, "");
   const to = process.env.VALUATION_TO || settings.valuationInbox || settings.generalEmail;
@@ -82,8 +81,8 @@ async function sendWithResend({ fields, photos, reference, answeredLink }: Valua
       to: [to],
       reply_to: fields.email,
       subject: `Valuation request ${reference}: ${categoryLabel(fields.category)} from ${fields.name}`,
-      text: plainText(fields, photos.length, reference, answeredLink),
-      html: html(fields, photos.length, reference, answeredLink),
+      text: plainText(fields, photos.length, reference),
+      html: html(fields, photos.length, reference),
       attachments: photos.map((p, i) => ({
         filename: safeFilename(p.name, i, p.type),
         content: Buffer.from(p.bytes).toString("base64"),
@@ -113,7 +112,7 @@ function rows(f: ValuationFields): [string, string][] {
   ];
 }
 
-function plainText(f: ValuationFields, photoCount: number, reference: string, answeredLink?: string) {
+function plainText(f: ValuationFields, photoCount: number, reference: string) {
   return [
     `New valuation request ${reference} from the website.`,
     "",
@@ -121,14 +120,13 @@ function plainText(f: ValuationFields, photoCount: number, reference: string, an
     "",
     `Photographs: ${photoCount} attached.`,
     "Reply to this email to answer the sender directly.",
-    ...(answeredLink ? ["", `Once you have replied, mark it as answered (stops the 5-day reminder): ${answeredLink}`] : []),
   ].join("\n");
 }
 
 const escape = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 
-function html(f: ValuationFields, photoCount: number, reference: string, answeredLink?: string) {
+function html(f: ValuationFields, photoCount: number, reference: string) {
   const tr = rows(f)
     .map(
       ([k, v]) =>
@@ -139,7 +137,6 @@ function html(f: ValuationFields, photoCount: number, reference: string, answere
 <p>New valuation request <strong>${escape(reference)}</strong> from the website.</p>
 <table cellspacing="0" cellpadding="0">${tr}</table>
 <p>Photographs: ${photoCount} attached.<br>Reply to this email to answer the sender directly.</p>
-${answeredLink ? `<p style="margin-top:18px"><a href="${escape(answeredLink)}" style="display:inline-block;padding:9px 16px;background:#051327;color:#ffffff;text-decoration:none;font-family:Arial,sans-serif;font-size:13px">Mark as answered</a><br><span style="font-size:12px;color:#777">Once you have replied. If nobody marks it within 5 days, a reminder is sent to this inbox.</span></p>` : ""}
 </div>`;
 }
 
@@ -193,7 +190,7 @@ export async function sendAcknowledgement(fields: ValuationFields, reference: st
 <p style="color:#5c5a5f;font-size:14px">Your reference: ${escape(reference)}</p>
 <p>Sloane Street Auctions</p>
 <table cellspacing="0" cellpadding="0" style="margin-top:26px;border-top:1px solid #e3ddd2;padding-top:18px"><tr>
-<td style="padding:16px 18px 0 0;vertical-align:top"><img src="${escape(siteOrigin)}/brand/logo.png" width="110" alt="Sloane Street Auctions" style="display:block;width:110px;height:auto"></td>
+<td style="padding:16px 18px 0 0;vertical-align:top"><img src="cid:ssa-logo" width="110" alt="Sloane Street Auctions" style="display:block;width:110px;height:auto"></td>
 <td style="padding:16px 0 0 18px;vertical-align:top;border-left:1px solid #e3ddd2;font-size:13px;line-height:1.6;color:#5c5a5f">
 <strong style="color:#051327;font-weight:normal;font-size:15px">Sloane Street Auctions</strong><br>${escape(address)}<br>${escape(settings.mainPhone)} · <a href="mailto:${escape(email)}" style="color:#5c5a5f">${escape(email)}</a><br><a href="${escape(siteOrigin)}" style="color:#5c5a5f">${escape(site)}</a></td>
 </tr></table></div>`;
@@ -211,6 +208,8 @@ export async function sendAcknowledgement(fields: ValuationFields, reference: st
         subject: `Thank you for your valuation request (${reference})`,
         text,
         html,
+        // The logo travels inside the email, so it shows without "download external images".
+        attachments: [{ filename: "sloane-street-auctions.png", content: EMAIL_LOGO_PNG_BASE64, content_id: "ssa-logo" }],
       }),
       signal: AbortSignal.timeout(15_000),
     });
