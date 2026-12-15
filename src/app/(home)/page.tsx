@@ -812,7 +812,9 @@ function RoomMosaic({
         className="theme-dark group flex flex-col gap-5 bg-navy-deep px-7 py-8 text-ivory hover:bg-navy-soft md:flex-row md:items-center md:justify-between md:px-10 md:py-9"
       >
         <span>
-          <span className="block font-sans text-[0.75rem] font-[600] tracking-[0.22em] text-gold-pale uppercase">Selling?</span>
+          <span className="block font-sans text-[0.75rem] font-[600] tracking-[0.22em] text-gold-pale uppercase">
+            Selling?
+          </span>
           <span className="mt-3 block font-serif text-[1.75rem] leading-[1.1] font-[360] [font-variation-settings:'opsz'_60] md:text-[2.125rem]">
             Have something like these?
           </span>
@@ -1102,26 +1104,31 @@ function IllustrationHero({
             {hero.title}
           </p>
         )}
-        <HeroButtons
-          buttonLabel={hero.buttonLabel}
-          linkLabel={sellOn ? hero.linkLabel : ""}
-          valuationLabel={hero.valuationLabel ?? ""}
-          tone="light"
-          className="mt-8 w-full md:mt-10"
-        />
       </div>
       {/* The shopfront underneath, a signature rather than the headline: shown whole, its white blended into the page. */}
-      <div className="mx-auto mt-6 max-w-[78rem] px-2 pb-6 md:mt-8 md:w-[78%] md:px-0 md:pb-10">
-        <Image
-          quality={90}
-          src={versioned(image)}
-          alt={hero.illustration?.alt ?? ""}
-          width={size.width}
-          height={size.height}
-          preload
-          sizes="(min-width: 1640px) 78rem, (min-width: 768px) 78vw, 100vw"
-          className="block h-auto w-full"
-        />
+      {/* On phones the shopfront comes straight after the date and the buttons sit under it; from tablets up the buttons come first. */}
+      <div className="flex flex-col">
+        <div className="shell order-2 md:order-1">
+          <HeroButtons
+            buttonLabel={hero.buttonLabel}
+            linkLabel={sellOn ? hero.linkLabel : ""}
+            valuationLabel={hero.valuationLabel ?? ""}
+            tone="light"
+            className="mt-2 mb-10 w-full md:mt-10 md:mb-0"
+          />
+        </div>
+        <div className="order-1 mx-auto mt-6 w-full max-w-[78rem] px-2 pb-6 md:order-2 md:mt-8 md:w-[78%] md:px-0 md:pb-10">
+          <Image
+            quality={90}
+            src={versioned(image)}
+            alt={hero.illustration?.alt ?? ""}
+            width={size.width}
+            height={size.height}
+            preload
+            sizes="(min-width: 1640px) 78rem, (min-width: 768px) 78vw, 100vw"
+            className="block h-auto w-full"
+          />
+        </div>
       </div>
     </section>
   );

@@ -42,7 +42,7 @@ export function SalonWall({
   });
 
   return (
-    <section aria-label={title || eyebrow} className="bg-[#e2d8c6]">
+    <section aria-label={title || eyebrow} className="overflow-x-clip bg-[#e2d8c6]">
       <div className="relative z-[1] shell pt-14 md:pt-20">
         {eyebrow && (
           <p className="type-eyebrow mb-4 text-ink-soft">{eyebrow}</p>
