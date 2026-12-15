@@ -1,3 +1,4 @@
+import { isoDateIn } from "@/lib/london-date";
 import { cacheLife } from "next/cache";
 import { calendar } from "@/content";
 
@@ -13,7 +14,7 @@ export type OnView = { title: string; saleDate: string; days: ViewingDay[]; toda
 const MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
 
 function todayInLondon() {
-  return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/London" }).format(new Date());
+  return isoDateIn();
 }
 
 function parseDays(viewing: string, saleDate: string): Omit<ViewingDay, "today">[] {

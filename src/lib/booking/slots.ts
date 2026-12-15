@@ -1,3 +1,4 @@
+import { isoDateIn } from "@/lib/london-date";
 /**
  * APPOINTMENT TIMES — pure functions, no network, so they can be tested on
  * their own (scripts/test-booking-slots.mts).
@@ -41,7 +42,7 @@ const hhmm = (minutes: number) => `${pad(Math.floor(minutes / 60))}:${pad(minute
 
 /** Today's date in London, YYYY-MM-DD. */
 export function londonDate(at: Date): string {
-  return new Intl.DateTimeFormat("en-CA", { timeZone: TZ }).format(at);
+  return isoDateIn(at, TZ);
 }
 
 /** A London wall-clock time on a London date → the exact moment (UTC), with the right GMT/BST offset for that day. */
