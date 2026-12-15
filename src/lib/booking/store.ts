@@ -23,7 +23,8 @@ const token = () => process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_
 
 export const storeConfigured = () => Boolean(url() && token());
 
-async function command<T = unknown>(...args: (string | number)[]): Promise<T> {
+/** Runs one store command (used by the valuation follow-up reminders too). */
+export async function command<T = unknown>(...args: (string | number)[]): Promise<T> {
   const res = await fetch(url()!, {
     method: "POST",
     headers: { Authorization: `Bearer ${token()}`, "Content-Type": "application/json" },
