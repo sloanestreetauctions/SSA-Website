@@ -22,6 +22,7 @@ import { sectionTitle, serifText } from "@/components/ui/type";
 import { EnquiryChooser } from "@/components/contact/EnquiryChooser";
 import { ShowroomMap } from "@/components/contact/ShowroomMap";
 import { InstagramIcon } from "@/components/ui/Icons";
+import { HoursLine, PlainHours, RuledHours } from "@/components/contact/OpeningHours";
 import { jsonLd, organisationData } from "@/lib/structured-data";
 
 const c = contactPage;
@@ -38,19 +39,7 @@ export default function ContactPage() {
   const more = (
     <>
       <div className="mt-9 max-w-[36rem] border-t border-line pt-6">
-        {c.hero.hoursTitle && (
-          <h2 className="mb-2 font-serif text-[1.75rem] [font-variation-settings:'opsz'_36]">
-            {c.hero.hoursTitle}
-          </h2>
-        )}
-        <dl className={`${serifText} text-[1.5rem]`}>
-          {settings.openingHours.map(({ days: day, times: time }) => (
-            <div key={day} className="grid grid-cols-[1fr_auto] py-0.5">
-              <dt className="text-ink-soft">{day}</dt>
-              <dd className="text-ink-soft tabular-nums">{time}</dd>
-            </div>
-          ))}
-        </dl>
+        <PlainHours title={c.hero.hoursTitle} titleClass="mb-2 font-serif text-[1.75rem] [font-variation-settings:'opsz'_36]" />
       </div>
 
       {c.hero.gettingHere && (
@@ -312,7 +301,6 @@ function IconMail() {
  * and below them a ruled row for opening hours, getting here and Private Sales.
  */
 function ContactWithoutPhoto() {
-  const hours = settings.openingHours;
   const card =
     "group relative flex flex-col border border-ink/12 bg-paper p-7 transition-[border-color,box-shadow,translate] duration-500 ease-(--ease-gallery) before:absolute before:inset-x-0 before:top-0 before:h-[2px] before:origin-left before:scale-x-0 before:bg-tan before:transition-transform before:duration-500 hover:-translate-y-1 hover:border-ink/20 hover:shadow-[0_22px_40px_-24px_rgba(5,19,39,.35)] hover:before:scale-x-100 md:p-9";
   const label =
@@ -387,13 +375,7 @@ function ContactWithoutPhoto() {
               >
                 {settings.mainPhone}
               </span>
-              {hours[0] && (
-                <span
-                  className={`${serifText} mt-2 text-[1.0625rem] text-ink-soft`}
-                >
-                  {hours.map((h) => `${h.days}, ${h.times}`).join(" · ")}
-                </span>
-              )}
+              <HoursLine className={`${serifText} mt-2 text-[1.0625rem] text-ink-soft`} />
               <span className={action}>
                 Call now{" "}
                 <span
@@ -434,22 +416,7 @@ function ContactWithoutPhoto() {
 
         <div className="mt-14 grid gap-10 border-t border-ink/15 pt-10 md:mt-16 md:grid-cols-3 md:gap-8">
           <div>
-            <h2 className={label}>{c.hero.hoursTitle || "Opening hours"}</h2>
-            <dl className={`${serifText} mt-4 text-[1.1875rem]`}>
-              {hours.map(({ days, times }) => (
-                <div
-                  key={days}
-                  className="flex justify-between gap-4 border-b border-ink/10 py-1.5"
-                >
-                  <dt className="text-ink-soft">{days}</dt>
-                  <dd className="tabular-nums text-ink">{times}</dd>
-                </div>
-              ))}
-              <div className="flex justify-between gap-4 py-1.5">
-                <dt className="text-ink-soft">Saturday – Sunday</dt>
-                <dd className="text-ink-soft">Closed</dd>
-              </div>
-            </dl>
+            <RuledHours label={label} title={c.hero.hoursTitle || "Opening hours"} />
             {settings.instagram && (
               <a
                 href={settings.instagram}
