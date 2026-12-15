@@ -40,10 +40,10 @@ export default async function PastAuctionsPage() {
 
       {c.past.text && <p className={`mt-8 max-w-[44rem] ${serifText} text-[1.25rem] text-ink-soft`}>{c.past.text}</p>}
 
-      <PastLotSearch />
 
       {isShown(c.past) && past.length > 0 ? (
         <PastAuctionsList
+          aside={<PastLotSearch />}
           rows={past.map((sale, i) => {
             const d = saleDateParts(sale.date ?? "");
             return {
