@@ -1,5 +1,8 @@
 import { settings } from "@/content";
-import { deliverValuationRequest, newReference } from "@/lib/valuation/delivery";
+import { deliverValuationRequest, newReference, sendAcknowledgement } from "@/lib/valuation/delivery";
+import { answeredLink, track } from "@/lib/valuation/follow-up";
+import { linkOrigin } from "@/lib/booking/links";
+import { VALUATION_CATEGORIES } from "@/lib/valuation/schema";
 import { PHOTO_LIMITS, validateFields, validatePhotoCount, type FieldErrors, type ValuationFields } from "@/lib/valuation/schema";
 
 /**
@@ -49,7 +52,16 @@ export async function POST(request: Request) {
   const reference = newReference();
   const photos = await Promise.all(files.map(async (f) => ({ name: f.name, type: f.type, bytes: await f.arrayBuffer() })));
   try {
-    const result = await deliverValuationRequest({ fields, photos, reference });
+    let link: string | undefined;
+    try {
+      link = answeredLink(linkOrigin(request), reference);
+    } catch {}
+    const result = await deliverValuationRequest({ fields, photos, reference, answeredLink: link });
+    if (result.delivered && link) {
+      const itemLabel = VALUATION_CATEGORIES.find((c) => c.value === fields.category)?.label ?? fields.category;
+      await track(reference, itemLabel, fields.name);
+    }
+    if (result.delivered) await sendAcknowledgement(fields, reference, linkOrigin(request));
     return Response.json({ ok: true, reference, delivered: result.delivered });
   } catch (error) {
     // Never pretend it worked: the visitor is asked to email instead.
