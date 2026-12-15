@@ -550,6 +550,17 @@ export default config({
           { label: "Policy pages", description: "Web addresses of the legal pages linked from across the site." },
         ),
         siteDescription: paragraph("Description of the house for Google", "Used where a page has no summary of its own."),
+        notice: fields.object(
+          {
+            text: paragraph("Message", "e.g. “We are closed for Christmas from 22 December and reopen on 4 January.” Leave empty for no bar."),
+            from: fields.date({ label: "Show from", description: "The first day the bar appears." }),
+            until: fields.date({ label: "Show until", description: "The last day the bar appears. It disappears by itself the day after." }),
+          },
+          {
+            label: "Notice bar (holiday closing etc.)",
+            description: "A thin bar across the top of every page, shown only between the two dates.",
+          },
+        ),
       },
     }),
 
