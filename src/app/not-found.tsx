@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { SiteEnd } from "@/components/layout/SiteEnd";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { LiveBar } from "@/components/sales/LiveBar";
+import { NoticeBar } from "@/components/layout/NoticeBar";
 import { NotFoundContent } from "@/components/ui/NotFoundContent";
 
 export const metadata: Metadata = { title: "Page not found", robots: { index: false } };
@@ -10,6 +11,7 @@ export const metadata: Metadata = { title: "Page not found", robots: { index: fa
 export default function NotFound() {
   return (
     <>
+      <NoticeBar />
       <LiveBar />
       <SiteHeader tone="light" />
       <main id="main" className="flex flex-1 flex-col">

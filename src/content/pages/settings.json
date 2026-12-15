@@ -20,5 +20,10 @@
     "conditionsOfSale": "/terms-and-conditions",
     "privacy": "/privacy-policy"
   },
-  "siteDescription": "Auctions of fine paintings, works on paper, sculpture, furniture and decorative arts in London."
+  "siteDescription": "Auctions of fine paintings, works on paper, sculpture, furniture and decorative arts in London.",
+  "notice": {
+    "text": "Our saleroom is closed for Christmas from Tuesday 22 December and reopens on Monday 4 January. Merry Christmas from all of us.",
+    "from": "2026-12-15",
+    "until": "2027-01-03"
+  }
 }
