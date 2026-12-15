@@ -16,10 +16,11 @@ export const metadata: Metadata = {
     type: "website",
     siteName: site.name,
     locale: "en_GB",
-    title: `${site.name} — ${site.shortDescription}`,
+    // Shared links (iMessage, WhatsApp…) show just the name as their title.
+    title: site.name,
     description: site.description,
   },
-  twitter: { card: "summary_large_image" },
+  twitter: { card: "summary_large_image", title: site.name },
   // Hidden from search engines until the real address is attached (see src/lib/indexing.ts).
   robots: searchEnginesWelcome() ? { index: true, follow: true } : { index: false, follow: false },
 };
