@@ -27,8 +27,6 @@ export type ValuationRequest = {
   fields: ValuationFields;
   photos: { name: string; type: string; bytes: ArrayBuffer }[];
   reference: string;
-  /** Link that marks this request as answered (stops the 5-day reminder). */
-  answeredLink?: string;
 };
 
 export type DeliveryResult = { delivered: true } | { delivered: false; reason: "not-configured" };
@@ -69,7 +67,7 @@ export async function deliverValuationRequest(request: ValuationRequest): Promis
   return { delivered: true };
 }
 
-async function sendWithResend({ fields, photos, reference, answeredLink }: ValuationRequest) {
+async function sendWithResend({ fields, photos, reference }: ValuationRequest) {
   const key = process.env.RESEND_API_KEY?.trim();
   const from = process.env.VALUATION_FROM?.trim().replace(/^["']|["']$/g, "");
   const to = process.env.VALUATION_TO || settings.valuationInbox || settings.generalEmail;
@@ -83,8 +81,8 @@ async function sendWithResend({ fields, photos, reference, answeredLink }: Valua
       to: [to],
       reply_to: fields.email,
       subject: `Valuation request ${reference}: ${categoryLabel(fields.category)} from ${fields.name}`,
-      text: plainText(fields, photos.length, reference, answeredLink),
-      html: html(fields, photos.length, reference, answeredLink),
+      text: plainText(fields, photos.length, reference),
+      html: html(fields, photos.length, reference),
       attachments: photos.map((p, i) => ({
         filename: safeFilename(p.name, i, p.type),
         content: Buffer.from(p.bytes).toString("base64"),
@@ -114,7 +112,7 @@ function rows(f: ValuationFields): [string, string][] {
   ];
 }
 
-function plainText(f: ValuationFields, photoCount: number, reference: string, answeredLink?: string) {
+function plainText(f: ValuationFields, photoCount: number, reference: string) {
   return [
     `New valuation request ${reference} from the website.`,
     "",
@@ -122,14 +120,13 @@ function plainText(f: ValuationFields, photoCount: number, reference: string, an
     "",
     `Photographs: ${photoCount} attached.`,
     "Reply to this email to answer the sender directly.",
-    ...(answeredLink ? ["", `Once you have replied, mark it as answered (stops the 5-day reminder): ${answeredLink}`] : []),
   ].join("\n");
 }
 
 const escape = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 
-function html(f: ValuationFields, photoCount: number, reference: string, answeredLink?: string) {
+function html(f: ValuationFields, photoCount: number, reference: string) {
   const tr = rows(f)
     .map(
       ([k, v]) =>
@@ -140,7 +137,6 @@ function html(f: ValuationFields, photoCount: number, reference: string, answere
 <p>New valuation request <strong>${escape(reference)}</strong> from the website.</p>
 <table cellspacing="0" cellpadding="0">${tr}</table>
 <p>Photographs: ${photoCount} attached.<br>Reply to this email to answer the sender directly.</p>
-${answeredLink ? `<p style="margin-top:18px"><a href="${escape(answeredLink)}" style="display:inline-block;padding:9px 16px;background:#051327;color:#ffffff;text-decoration:none;font-family:Arial,sans-serif;font-size:13px">Mark as answered</a><br><span style="font-size:12px;color:#777">Once you have replied. If nobody marks it within 5 days, a reminder is sent to this inbox.</span></p>` : ""}
 </div>`;
 }
 

@@ -1,6 +1,6 @@
 import { settings } from "@/content";
 import { deliverValuationRequest, newReference, sendAcknowledgement } from "@/lib/valuation/delivery";
-import { answeredLink, track } from "@/lib/valuation/follow-up";
+import { track } from "@/lib/valuation/follow-up";
 import { linkOrigin } from "@/lib/booking/links";
 import { VALUATION_CATEGORIES } from "@/lib/valuation/schema";
 import { PHOTO_LIMITS, validateFields, validatePhotoCount, type FieldErrors, type ValuationFields } from "@/lib/valuation/schema";
@@ -52,12 +52,9 @@ export async function POST(request: Request) {
   const reference = newReference();
   const photos = await Promise.all(files.map(async (f) => ({ name: f.name, type: f.type, bytes: await f.arrayBuffer() })));
   try {
-    let link: string | undefined;
-    try {
-      link = answeredLink(linkOrigin(request), reference);
-    } catch {}
-    const result = await deliverValuationRequest({ fields, photos, reference, answeredLink: link });
-    if (result.delivered && link) {
+    // Nothing in the house's copy links back here: Outlook quotes it in replies to the customer.
+    const result = await deliverValuationRequest({ fields, photos, reference });
+    if (result.delivered) {
       const itemLabel = VALUATION_CATEGORIES.find((c) => c.value === fields.category)?.label ?? fields.category;
       await track(reference, itemLabel, fields.name);
     }

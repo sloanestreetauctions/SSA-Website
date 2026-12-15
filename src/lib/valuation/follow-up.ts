@@ -7,8 +7,8 @@ import { command, storeConfigured } from "@/lib/booking/store";
  * VALUATION FOLLOW-UP — so no valuation request is forgotten.
  * Each request sent from the website is noted in the small shared store with
  * only its reference, the type of item, the sender's first name and when it
- * came in (no email address, phone or description). The email to the house
- * carries a "Mark as answered" link; anything not marked after 5 days is listed
+ * came in (no email address, phone or description). Anything not marked as
+ * answered after 5 days is listed, each with its "Mark as answered" link,
  * in a reminder email to the same inbox, sent each morning it is due and again
  * every 5 days, for up to 30 days, after which it is forgotten.
  */
@@ -100,14 +100,14 @@ export async function sendReminder(list: OpenRequest[], origin: string) {
   const line = (r: OpenRequest) =>
     `${r.ref}${r.item ? ` · ${r.item}` : ""}${r.firstName ? ` from ${r.firstName}` : ""}${r.at ? `, received ${longDate(r.at)}` : ""}`;
   const text = [
-    `These valuation requests from the website have not been marked as answered:`,
+    `These valuation requests from the website have not been marked as answered. If you have already replied, just click Mark as answered:`,
     "",
     ...list.map((r) => `${line(r)}\n  Mark as answered: ${answeredLink(origin, r.ref)}`),
     "",
     `Search your inbox for the reference (e.g. ${list[0].ref}) to find the original email with the photographs.`,
   ].join("\n");
   const html = `<div style="font-family:Georgia,serif;font-size:15px;color:#1f1e22">
-<p>These valuation requests from the website have not been marked as answered:</p>
+<p>These valuation requests from the website have not been marked as answered. If you have already replied, just click <em>Mark as answered</em> and you won’t be reminded again.</p>
 <table cellspacing="0" cellpadding="0">${list
     .map(
       (r) =>
