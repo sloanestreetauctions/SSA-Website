@@ -6,6 +6,7 @@ import { AuctionTabs } from "@/components/sales/AuctionTabs";
 import { CatalogueStand } from "@/components/sales/CatalogueStand";
 import { HighlightsReel } from "@/components/sales/HighlightsReel";
 import { PastAuctionsList } from "@/components/sales/PastAuctionsList";
+import { PastLotSearch } from "@/components/sales/PastLotSearch";
 import { saleDateParts } from "@/lib/format";
 import { Breadcrumbs } from "@/components/ui/Editorial";
 import { pageTitle, serifText } from "@/components/ui/type";
@@ -38,6 +39,8 @@ export default async function PastAuctionsPage() {
       <AuctionTabs current="past" />
 
       {c.past.text && <p className={`mt-8 max-w-[44rem] ${serifText} text-[1.25rem] text-ink-soft`}>{c.past.text}</p>}
+
+      <PastLotSearch />
 
       {isShown(c.past) && past.length > 0 ? (
         <PastAuctionsList
