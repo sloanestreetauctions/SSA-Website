@@ -52,6 +52,15 @@
     color-scheme: light;
   }
 
+  /* Nothing may push the page sideways: on phones it lets the whole page wobble left and right.
+     "hidden" on the page itself, "clip" on the body so the sticky header keeps working. */
+  html {
+    overflow-x: hidden;
+  }
+  body {
+    overflow-x: clip;
+  }
+
   html {
     -webkit-text-size-adjust: 100%;
     text-rendering: optimizeLegibility;
