@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { auctionsPage, isPageOn, isShown, navigation, sellPage, settings, telHref, policyLinks } from "@/content";
 import { SmartLink } from "@/components/ui/RichText";
 import { site } from "@/lib/site";
@@ -13,9 +14,10 @@ function sectionIsShown(href: string) {
 }
 
 /** The navy footer, identical on every page. */
-export function SiteFooter() {
+export function SiteFooter({ signup }: { signup?: ReactNode } = {}) {
   return (
     <footer className="theme-dark bg-navy-deep text-ivory">
+      {signup}
       <div className="shell grid gap-12 pt-12 pb-10 md:pt-[2.4rem] lg:grid-cols-12 lg:gap-10">
         {/* House */}
         <div className="lg:col-span-3">
