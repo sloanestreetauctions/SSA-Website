@@ -1,8 +1,6 @@
 import { settings } from "@/content";
 import { deliverValuationRequest, newReference, sendAcknowledgement } from "@/lib/valuation/delivery";
-import { track } from "@/lib/valuation/follow-up";
 import { linkOrigin } from "@/lib/booking/links";
-import { VALUATION_CATEGORIES } from "@/lib/valuation/schema";
 import { PHOTO_LIMITS, validateFields, validatePhotoCount, type FieldErrors, type ValuationFields } from "@/lib/valuation/schema";
 
 /**
@@ -54,10 +52,7 @@ export async function POST(request: Request) {
   try {
     // Nothing in the house's copy links back here: Outlook quotes it in replies to the customer.
     const result = await deliverValuationRequest({ fields, photos, reference });
-    if (result.delivered) {
-      const itemLabel = VALUATION_CATEGORIES.find((c) => c.value === fields.category)?.label ?? fields.category;
-      await track(reference, itemLabel, fields.name);
-    }
+    // 5-day reminders are switched off (the house uses Outlook's reply arrows instead), so nothing about the request is stored.
     if (result.delivered) await sendAcknowledgement(fields, reference, linkOrigin(request));
     return Response.json({ ok: true, reference, delivered: result.delivered });
   } catch (error) {
