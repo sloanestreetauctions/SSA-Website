@@ -160,7 +160,10 @@
           "image": "/images/pages/home/departments/items/0/room/image.webp",
           "alt": "Francesco Albotto's View of the Piazzetta, Venice, in a gilt frame on the saleroom wall"
         },
-        "roomLabel": "Francesco Albotto · £27,000"
+        "roomLabel": "Francesco Albotto · £27,000",
+        "slug": "old-master-paintings",
+        "intro": "European paintings from the Renaissance to the early nineteenth century: Tudor and Stuart portraits, Dutch and Flemish still lifes, Italian religious and mythological pictures, and marine painting.",
+        "specialists": []
       },
       {
         "name": "British & Sporting Art",
@@ -187,7 +190,10 @@
           "image": "/images/pages/home/departments/items/1/room/image.webp",
           "alt": "Samuel Scott's view of the Royal Hospital, Greenwich, hanging in the saleroom"
         },
-        "roomLabel": "Samuel Scott · £56,000"
+        "roomLabel": "Samuel Scott · £56,000",
+        "slug": "british-and-sporting-art",
+        "intro": "British painting of the eighteenth and nineteenth centuries, with a particular strength in sporting and animal pictures: racehorses, hunting scenes and portraits of the country house.",
+        "specialists": []
       },
       {
         "name": "Modern & Contemporary Art",
@@ -214,7 +220,10 @@
           "image": "/images/pages/home/departments/items/2/room/wall.webp",
           "alt": "Pablo Picasso's Faunes et chèvre, framed, among other works on the saleroom wall"
         },
-        "roomLabel": "Pablo Picasso · £38,000"
+        "roomLabel": "Pablo Picasso · £38,000",
+        "slug": "modern-and-contemporary-art",
+        "intro": "Impressionist, Modern British and post-war art: paintings, works on paper, sculpture and studio ceramics, from Rodin and Picasso to Lowry, Hockney and Lucie Rie.",
+        "specialists": []
       },
       {
         "name": "Modern Indian, Asian & Middle Eastern Art",
@@ -241,7 +250,10 @@
           "image": "/images/pages/home/departments/items/3/room/wall.webp",
           "alt": "Ragheb Ayad's Marriage Procession hanging in the saleroom among other pictures"
         },
-        "roomLabel": "Ragheb Ayad · £72,000"
+        "roomLabel": "Ragheb Ayad · £72,000",
+        "slug": "modern-indian-asian-and-middle-eastern-art",
+        "intro": "Twentieth-century art from South Asia, South-East Asia, the Middle East and North Africa, including the Progressive Artists' Group, the Egyptian modernists and the École des Beaux-Arts de l'Indochine.",
+        "specialists": []
       },
       {
         "name": "Jewellery, Watches & Handbags",
@@ -268,7 +280,15 @@
           "image": "/images/pages/home/departments/items/4/room/image.webp",
           "alt": "A diamond and cabochon emerald necklace, worn"
         },
-        "roomLabel": "Emerald and diamond necklace · £95,000"
+        "roomLabel": "Emerald and diamond necklace · £95,000",
+        "slug": "jewellery-watches-and-handbags",
+        "intro": "Signed and period jewellery, fine watches and handbags: Belle Époque and Art Deco diamonds, natural pearls, coloured stones, and pieces by Cartier, Van Cleef & Arpels, Boucheron and Piaget.",
+        "specialists": [
+          {
+            "name": "Stephen Giles",
+            "note": ""
+          }
+        ]
       },
       {
         "name": "Works of Art & Antiques",
@@ -295,7 +315,10 @@
           "image": "/images/pages/home/departments/items/5/room/gallery.webp",
           "alt": "A gilt-bronze mantel clock between a pair of candelabra on a chest, below a wall of gilt-framed pictures in the gallery"
         },
-        "roomLabel": "Gilt-bronze clock and candelabra"
+        "roomLabel": "Gilt-bronze clock and candelabra",
+        "slug": "works-of-art-and-antiques",
+        "intro": "Furniture, Chinese and Islamic works of art, textiles and decorative objects, from a Regency malachite table to Qing porcelain and Ottoman embroidery.",
+        "specialists": []
       }
     ]
   },

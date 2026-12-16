@@ -33,8 +33,7 @@ const nextConfig: NextConfig = {
   // Removed pages: send any old links to the auctions page.
   async redirects() {
     return [
-      { source: "/departments", destination: "/auctions", permanent: false },
-      { source: "/departments/:slug", destination: "/auctions", permanent: false },
+      { source: "/departments", destination: "/#departments-title", permanent: false },
       // Catalogues, lots and search now live on the Easy Live auction site.
       { source: "/auctions/:slug((?!past$).+)", destination: "/auctions", permanent: false },
       { source: "/search", destination: "/auctions", permanent: false },

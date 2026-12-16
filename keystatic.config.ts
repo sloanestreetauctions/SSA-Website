@@ -166,6 +166,24 @@ function policyPage(label: string, page: string) {
 
 /* ------------------------------------------------------------------ config */
 
+/** The six departments (Homepage → What we sell). Each has its own page at /departments/<value>. */
+const DEPARTMENT_OPTIONS = [
+  { label: "— Not in a department page —", value: "" },
+  { label: "Old Master Paintings", value: "old-master-paintings" },
+  { label: "British & Sporting Art", value: "british-and-sporting-art" },
+  { label: "Modern & Contemporary Art", value: "modern-and-contemporary-art" },
+  { label: "Modern Indian, Asian & Middle Eastern Art", value: "modern-indian-asian-and-middle-eastern-art" },
+  { label: "Jewellery, Watches & Handbags", value: "jewellery-watches-and-handbags" },
+  { label: "Works of Art & Antiques", value: "works-of-art-and-antiques" },
+];
+const departmentField = () =>
+  fields.select({
+    label: "Department",
+    description: "Shows this lot on that department's page (opened from the boxes in “What we sell” on the homepage).",
+    options: DEPARTMENT_OPTIONS,
+    defaultValue: "",
+  });
+
 export default config({
   storage: githubRepo ? { kind: "github", repo: githubRepo as `${string}/${string}` } : { kind: "local" },
   ui: {
@@ -381,6 +399,7 @@ export default config({
           sale: line("Sale", "e.g. The Summer Fine Art Auction"),
           date: line("Date of the sale", "e.g. 2024-06-12"),
           link: line("Link to the lot on Easy Live"),
+          department: departmentField(),
           inSitu: fields.checkbox({
             label: "Photographed in a room (in situ)",
             description: "Tick for photos showing the lot in a setting (on a wall, on a carpet, being worn). They are kept out of the gallery wall on the homepage, which shows lots on their own.",
@@ -442,6 +461,7 @@ export default config({
             label: "Link (optional)",
             description: "For example the lot’s page on your Easy Live auction site.",
           }),
+          department: departmentField(),
         }),
         {
           label: "Lots",
@@ -738,6 +758,20 @@ export default config({
           items: fields.array(
             fields.object({
               name: requiredLine("Department", "e.g. Old Master Paintings"),
+              slug: fields.select({
+                label: "Department page",
+                description: "Which page this box opens. Lots are added to it by choosing the same department on them (Sale highlights and Past results archive).",
+                options: DEPARTMENT_OPTIONS,
+                defaultValue: "",
+              }),
+              intro: paragraph("Department page: introduction", "A sentence or two at the top of the department's page."),
+              specialists: fields.array(
+                fields.object({
+                  name: requiredLine("Name", "As on Meet the Team, e.g. Stephen Giles. Their photograph and role come from there."),
+                  note: line("Looks after (optional)", "e.g. Silver, or Rugs and carpets"),
+                }),
+                { label: "Department page: specialists", itemLabel: (p) => p.fields.name.value || "Specialist" },
+              ),
               caption: line("Caption", "A recent result, e.g. Zampieri, £32,000."),
               picture: objectPhoto("home", "Main picture", "A strong recent lot from this department, shown large."),
               label: line("Main picture: lot and price", "Shown when pointed at, e.g. Sir Joshua Reynolds · £50,000."),

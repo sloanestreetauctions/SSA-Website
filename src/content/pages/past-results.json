@@ -12,7 +12,8 @@
         "image": "/images/pages/past-results/items/0/photo/image.webp",
         "alt": "John Ferneley Senior, Sambo and Pilot",
         "onWhite": false
-      }
+      },
+      "department": "british-and-sporting-art"
     },
     {
       "maker": null,
@@ -25,7 +26,8 @@
         "image": "/images/pages/past-results/items/1/photo/clean.webp",
         "alt": "An 18k gold and diamond clutch bag, circa 1950s",
         "onWhite": true
-      }
+      },
+      "department": "jewellery-watches-and-handbags"
     },
     {
       "maker": "Attributed to Sir Godfrey Kneller",
@@ -38,7 +40,8 @@
         "image": "/images/pages/past-results/items/2/photo/clean.webp",
         "alt": "Attributed to Sir Godfrey Kneller, A Portrait of Ochius, also called The Passia Ahmed",
         "onWhite": true
-      }
+      },
+      "department": "old-master-paintings"
     },
     {
       "maker": "Cornelis van de Velde",
@@ -51,7 +54,8 @@
         "image": "/images/pages/past-results/items/3/photo/clean.webp",
         "alt": "Cornelis van de Velde, A ship of the Red Squadron firing a salute",
         "onWhite": true
-      }
+      },
+      "department": "old-master-paintings"
     },
     {
       "maker": "Francis Newton Souza",
@@ -65,7 +69,8 @@
         "alt": "Francis Newton Souza, Cityscape",
         "onWhite": false
       },
-      "darkBackdrop": true
+      "darkBackdrop": true,
+      "department": "modern-indian-asian-and-middle-eastern-art"
     },
     {
       "maker": "Attributed to Pierre-Auguste Renoir",
@@ -78,7 +83,8 @@
         "image": "/images/pages/past-results/items/5/photo/image.webp",
         "alt": "Attributed to Pierre-Auguste Renoir, A Seated Nude",
         "onWhite": false
-      }
+      },
+      "department": "modern-and-contemporary-art"
     },
     {
       "maker": "Cartier",
@@ -91,7 +97,8 @@
         "image": "/images/pages/past-results/items/6/photo/clean.webp",
         "alt": "Cartier, An Art Deco-style ruby bead and diamond ring",
         "onWhite": true
-      }
+      },
+      "department": "jewellery-watches-and-handbags"
     },
     {
       "maker": "Lucie Rie",
@@ -104,7 +111,8 @@
         "image": "/images/pages/past-results/items/7/photo/clean.webp",
         "alt": "Lucie Rie, A monumental stoneware knitted bowl",
         "onWhite": true
-      }
+      },
+      "department": "modern-and-contemporary-art"
     },
     {
       "maker": "Ottoman, 19th century",
@@ -117,7 +125,8 @@
         "image": "/images/pages/past-results/items/8/photo/image.webp",
         "alt": "Ottoman, 19th century, A silver and silver-gilt thread curtain of the Holy Kaaba door",
         "onWhite": false
-      }
+      },
+      "department": "works-of-art-and-antiques"
     },
     {
       "maker": "George Bullock",
@@ -130,7 +139,8 @@
         "image": "/images/pages/past-results/items/9/photo/clean.webp",
         "alt": "George Bullock, A Regency malachite table, circa 1815",
         "onWhite": true
-      }
+      },
+      "department": "works-of-art-and-antiques"
     },
     {
       "maker": "Francis Newton Souza",
@@ -143,7 +153,8 @@
         "image": "/images/pages/past-results/items/10/photo/image.webp",
         "alt": "Francis Newton Souza, Whitechapel",
         "onWhite": false
-      }
+      },
+      "department": "modern-indian-asian-and-middle-eastern-art"
     },
     {
       "maker": "Belle Époque, 1910",
@@ -156,7 +167,8 @@
         "image": "/images/pages/past-results/items/11/photo/clean.webp",
         "alt": "Belle Époque, 1910, A fine pair of natural pearl and diamond earrings",
         "onWhite": true
-      }
+      },
+      "department": "jewellery-watches-and-handbags"
     },
     {
       "maker": "British, 1970",
@@ -169,7 +181,8 @@
         "image": "/images/pages/past-results/items/12/photo/image.webp",
         "alt": "British, 1970, A brilliant-cut 8 carat diamond single stone ring",
         "onWhite": true
-      }
+      },
+      "department": "jewellery-watches-and-handbags"
     },
     {
       "maker": "Hassan El Glaoui",
@@ -182,7 +195,8 @@
         "image": "/images/pages/past-results/items/13/photo/image.webp",
         "alt": "Hassan El Glaoui, Cavaliers",
         "onWhite": false
-      }
+      },
+      "department": "modern-indian-asian-and-middle-eastern-art"
     },
     {
       "maker": "Chinese, Daoguang period",
@@ -195,7 +209,8 @@
         "image": "/images/pages/past-results/items/14/photo/clean.webp",
         "alt": "Chinese, Daoguang period, A pair of porcelain ormolu-mounted vases",
         "onWhite": true
-      }
+      },
+      "department": "works-of-art-and-antiques"
     },
     {
       "maker": "Belle Époque",
@@ -208,7 +223,8 @@
         "image": "/images/pages/past-results/items/15/photo/clean.webp",
         "alt": "Belle Époque, A diamond and platinum flexible bracelet",
         "onWhite": true
-      }
+      },
+      "department": "jewellery-watches-and-handbags"
     },
     {
       "maker": "Oswaldo Vigas",
@@ -221,7 +237,8 @@
         "image": "/images/pages/past-results/items/16/photo/image.webp",
         "alt": "Oswaldo Vigas, Untitled (Three Figures)",
         "onWhite": false
-      }
+      },
+      "department": "modern-and-contemporary-art"
     },
     {
       "maker": "Jean II Rousseau, Geneva",
@@ -234,7 +251,8 @@
         "image": "/images/pages/past-results/items/17/photo/clean.webp",
         "alt": "Jean II Rousseau, Geneva, A verge watch in the form of a tulip bud, circa 1640",
         "onWhite": true
-      }
+      },
+      "department": "jewellery-watches-and-handbags"
     },
     {
       "maker": "Circle of Paul de Vos",
@@ -247,7 +265,8 @@
         "image": "/images/pages/past-results/items/18/photo/image.webp",
         "alt": "Circle of Paul de Vos, A Coastal Scene with two Seal Pups and Seashells",
         "onWhite": false
-      }
+      },
+      "department": "old-master-paintings"
     },
     {
       "maker": "Franz-Ludwig Catel",
@@ -260,7 +279,8 @@
         "image": "/images/pages/past-results/items/19/photo/clean.webp",
         "alt": "Franz-Ludwig Catel, The Mausoleum from the Necropolis of San Vito",
         "onWhite": true
-      }
+      },
+      "department": "old-master-paintings"
     },
     {
       "maker": "Circle of Maurice Quentin de La Tour",
@@ -273,7 +293,8 @@
         "image": "/images/pages/past-results/items/20/photo/clean.webp",
         "alt": "Circle of Maurice Quentin de La Tour, Madame de Pompadour in her Study",
         "onWhite": true
-      }
+      },
+      "department": "old-master-paintings"
     },
     {
       "maker": "Graham Sutherland",
@@ -286,7 +307,8 @@
         "image": "/images/pages/past-results/items/21/photo/image.webp",
         "alt": "Graham Sutherland, Bats",
         "onWhite": false
-      }
+      },
+      "department": "modern-and-contemporary-art"
     },
     {
       "maker": null,
@@ -299,7 +321,8 @@
         "image": "/images/pages/past-results/items/22/photo/clean.webp",
         "alt": "A diamond and cabochon emerald necklace",
         "onWhite": true
-      }
+      },
+      "department": "jewellery-watches-and-handbags"
     },
     {
       "maker": "Amedeo Modigliani",
@@ -312,7 +335,8 @@
         "image": "/images/pages/past-results/items/23/photo/image.webp",
         "alt": "Amedeo Modigliani, Nude",
         "onWhite": false
-      }
+      },
+      "department": "modern-and-contemporary-art"
     },
     {
       "maker": "Jamie Nares",
@@ -325,7 +349,8 @@
         "image": "/images/pages/past-results/items/24/photo/image.webp",
         "alt": "Jamie Nares, Blue Ribbon",
         "onWhite": false
-      }
+      },
+      "department": "modern-and-contemporary-art"
     },
     {
       "maker": "David Hockney",
@@ -338,7 +363,8 @@
         "image": "/images/pages/past-results/items/25/photo/image.webp",
         "alt": "David Hockney, Stanley Life Size by his Master",
         "onWhite": false
-      }
+      },
+      "department": "modern-and-contemporary-art"
     },
     {
       "maker": "Harold Harvey",
@@ -351,7 +377,8 @@
         "image": "/images/pages/past-results/items/26/photo/image.webp",
         "alt": "Harold Harvey, Three children in a garden, with cattle verso",
         "onWhite": false
-      }
+      },
+      "department": "modern-and-contemporary-art"
     },
     {
       "maker": "Ruskin Spear",
@@ -364,7 +391,8 @@
         "image": "/images/pages/past-results/items/27/photo/image.webp",
         "alt": "Ruskin Spear, Portrait of Baroness Margaret Thatcher",
         "onWhite": false
-      }
+      },
+      "department": "modern-and-contemporary-art"
     },
     {
       "maker": "Joseph Wright of Derby",
@@ -377,7 +405,8 @@
         "image": "/images/pages/past-results/items/28/photo/image.webp",
         "alt": "Joseph Wright of Derby, Self Portrait aged 59",
         "onWhite": false
-      }
+      },
+      "department": "british-and-sporting-art"
     },
     {
       "maker": "Vu Cao Dam",
@@ -390,7 +419,8 @@
         "image": "/images/pages/past-results/items/29/photo/image.webp",
         "alt": "Vu Cao Dam, Composition",
         "onWhite": false
-      }
+      },
+      "department": "modern-indian-asian-and-middle-eastern-art"
     },
     {
       "maker": "Cornelius Johnson",
@@ -403,7 +433,8 @@
         "image": "/images/pages/past-results/items/30/photo/image.webp",
         "alt": "Cornelius Johnson, Portrait of Henry Cary, 1st Viscount Falkland",
         "onWhite": false
-      }
+      },
+      "department": "old-master-paintings"
     },
     {
       "maker": "Sir Alfred Munnings",
@@ -416,7 +447,8 @@
         "image": "/images/pages/past-results/items/31/photo/image.webp",
         "alt": "Sir Alfred Munnings, Cheltenham Paddock, with Cleeve Hill",
         "onWhite": false
-      }
+      },
+      "department": "british-and-sporting-art"
     },
     {
       "maker": "Henry Moret",
@@ -429,7 +461,8 @@
         "image": "/images/pages/past-results/items/32/photo/clean.webp",
         "alt": "Henry Moret, Riviere de St Maurice",
         "onWhite": true
-      }
+      },
+      "department": "modern-and-contemporary-art"
     },
     {
       "maker": "Circle of John de Critz",
@@ -442,7 +475,8 @@
         "image": "/images/pages/past-results/items/33/photo/image.webp",
         "alt": "Circle of John de Critz, Portrait of Sir Thomas Fane aged 40",
         "onWhite": false
-      }
+      },
+      "department": "old-master-paintings"
     },
     {
       "maker": "James Northcote RA",
@@ -455,7 +489,8 @@
         "image": "/images/pages/past-results/items/34/photo/image.webp",
         "alt": "James Northcote RA, Two Leopards at Play from the Royal Menagerie",
         "onWhite": false
-      }
+      },
+      "department": "british-and-sporting-art"
     },
     {
       "maker": "Anne Mackintosh",
@@ -468,7 +503,8 @@
         "image": "/images/pages/past-results/items/35/photo/image.webp",
         "alt": "Anne Mackintosh, Portrait of Lady Thatcher",
         "onWhite": false
-      }
+      },
+      "department": "modern-and-contemporary-art"
     },
     {
       "maker": "Ivon Hitchens",
@@ -481,7 +517,8 @@
         "image": "/images/pages/past-results/items/36/photo/image.webp",
         "alt": "Ivon Hitchens, The Game Keeper's Cottage No. 3",
         "onWhite": false
-      }
+      },
+      "department": "modern-and-contemporary-art"
     },
     {
       "maker": "L S Lowry",
@@ -494,7 +531,8 @@
         "image": "/images/pages/past-results/items/37/photo/image.webp",
         "alt": "L S Lowry, Factory in snow, 1950",
         "onWhite": false
-      }
+      },
+      "department": "modern-and-contemporary-art"
     },
     {
       "maker": "Sir Alfred Munnings",
@@ -507,7 +545,8 @@
         "image": "/images/pages/past-results/items/38/photo/clean.webp",
         "alt": "Sir Alfred Munnings, A chestnut on the Newmarket gallops",
         "onWhite": true
-      }
+      },
+      "department": "british-and-sporting-art"
     },
     {
       "maker": null,
@@ -520,7 +559,8 @@
         "image": "/images/pages/past-results/items/39/photo/clean.webp",
         "alt": "‘The Dormer Desk’, from the Thatcher family",
         "onWhite": true
-      }
+      },
+      "department": "works-of-art-and-antiques"
     },
     {
       "maker": "Sir Alfred Munnings",
@@ -533,7 +573,8 @@
         "image": "/images/pages/past-results/items/40/photo/clean.webp",
         "alt": "Sir Alfred Munnings, Dedham Mill Pool",
         "onWhite": true
-      }
+      },
+      "department": "british-and-sporting-art"
     },
     {
       "maker": "John Wootton",
@@ -546,7 +587,8 @@
         "image": "/images/pages/past-results/items/41/photo/clean.webp",
         "alt": "John Wootton, The Bloody-Shouldered Arabian",
         "onWhite": true
-      }
+      },
+      "department": "british-and-sporting-art"
     },
     {
       "maker": "Attributed to Pierre-Auguste Renoir",
@@ -559,7 +601,8 @@
         "image": "/images/pages/past-results/items/42/photo/image.webp",
         "alt": "Attributed to Pierre-Auguste Renoir, Study of a girl in a hat",
         "onWhite": false
-      }
+      },
+      "department": "modern-and-contemporary-art"
     },
     {
       "maker": "Lucie Rie",
@@ -572,7 +615,8 @@
         "image": "/images/pages/past-results/items/43/photo/clean.webp",
         "alt": "Lucie Rie, A white ceramic bowl",
         "onWhite": true
-      }
+      },
+      "department": "modern-and-contemporary-art"
     },
     {
       "maker": "Jacques-Laurent Agasse",
@@ -585,7 +629,8 @@
         "image": "/images/pages/past-results/items/44/photo/image.webp",
         "alt": "Jacques-Laurent Agasse, Equestrian portrait of a lady",
         "onWhite": false
-      }
+      },
+      "department": "british-and-sporting-art"
     },
     {
       "maker": "Benjamin Marshall",
@@ -598,7 +643,8 @@
         "image": "/images/pages/past-results/items/45/photo/image.webp",
         "alt": "Benjamin Marshall, A bay hunter with a pug, 1799",
         "onWhite": false
-      }
+      },
+      "department": "british-and-sporting-art"
     },
     {
       "maker": "Paul van Somer I",
@@ -611,7 +657,8 @@
         "image": "/images/pages/past-results/items/46/photo/clean.webp",
         "alt": "Paul van Somer I, Queen Anne of Denmark",
         "onWhite": true
-      }
+      },
+      "department": "old-master-paintings"
     },
     {
       "maker": "Attributed to Pierre-Auguste Renoir",
@@ -624,7 +671,8 @@
         "image": "/images/pages/past-results/items/47/photo/clean.webp",
         "alt": "Attributed to Pierre-Auguste Renoir, Still Life with Peppers",
         "onWhite": true
-      }
+      },
+      "department": "modern-and-contemporary-art"
     },
     {
       "maker": "Nicholas Poussin and Jean Lemaire",
@@ -637,7 +685,8 @@
         "image": "/images/pages/past-results/items/48/photo/image.webp",
         "alt": "Nicholas Poussin and Jean Lemaire, Theseus Rediscovering His Father's Sword",
         "onWhite": false
-      }
+      },
+      "department": "old-master-paintings"
     },
     {
       "maker": "David Hockney",
@@ -650,7 +699,8 @@
         "image": "/images/pages/past-results/items/49/photo/clean.webp",
         "alt": "David Hockney, Pool Made with Paper and Blue Ink for Book",
         "onWhite": true
-      }
+      },
+      "department": "modern-and-contemporary-art"
     },
     {
       "maker": "Hamed Nada",
@@ -663,7 +713,8 @@
         "image": "/images/pages/past-results/items/50/photo/clean.webp",
         "alt": "Hamed Nada, The Twins",
         "onWhite": true
-      }
+      },
+      "department": "modern-indian-asian-and-middle-eastern-art"
     },
     {
       "maker": "Attributed to Boucheron, circa 1890",
@@ -676,7 +727,8 @@
         "image": "/images/pages/past-results/items/51/photo/clean.webp",
         "alt": "Attributed to Boucheron, circa 1890, A pair of old cushion-cut diamond earrings",
         "onWhite": true
-      }
+      },
+      "department": "jewellery-watches-and-handbags"
     },
     {
       "maker": "Nicolas Poussin",
@@ -689,7 +741,8 @@
         "image": "/images/pages/past-results/items/52/photo/image.webp",
         "alt": "Nicolas Poussin, A satyr carrying a nymph on his back, with putti and a faun in an arcadian landscape",
         "onWhite": false
-      }
+      },
+      "department": "old-master-paintings"
     },
     {
       "maker": "European, circa 1970",
@@ -702,7 +755,8 @@
         "image": "/images/pages/past-results/items/53/photo/clean.webp",
         "alt": "European, circa 1970, A Burmese sapphire and diamond cluster ring",
         "onWhite": true
-      }
+      },
+      "department": "jewellery-watches-and-handbags"
     },
     {
       "maker": "Jan Van Os",
@@ -715,7 +769,8 @@
         "image": "/images/pages/past-results/items/54/photo/clean.webp",
         "alt": "Jan Van Os, Still life, with fruits, nuts and insects",
         "onWhite": true
-      }
+      },
+      "department": "old-master-paintings"
     },
     {
       "maker": "Martin de Vos",
@@ -728,7 +783,8 @@
         "image": "/images/pages/past-results/items/55/photo/clean.webp",
         "alt": "Martin de Vos, A portrait of a gentleman",
         "onWhite": true
-      }
+      },
+      "department": "old-master-paintings"
     },
     {
       "maker": "Samuel John Peploe",
@@ -741,7 +797,8 @@
         "image": "/images/pages/past-results/items/56/photo/clean.webp",
         "alt": "Samuel John Peploe, A view of Iona",
         "onWhite": true
-      }
+      },
+      "department": "modern-and-contemporary-art"
     },
     {
       "maker": "Follower of El Greco",
@@ -754,7 +811,8 @@
         "image": "/images/pages/past-results/items/57/photo/clean.webp",
         "alt": "Follower of El Greco, The Adoration of the Shepherds",
         "onWhite": true
-      }
+      },
+      "department": "old-master-paintings"
     },
     {
       "maker": "Gian Maria Falconetto",
@@ -767,7 +825,8 @@
         "image": "/images/pages/past-results/items/58/photo/clean.webp",
         "alt": "Gian Maria Falconetto, A mythological or historical scene",
         "onWhite": true
-      }
+      },
+      "department": "old-master-paintings"
     },
     {
       "maker": "Attributed to Jan van den Hoecke or Rubens",
@@ -780,7 +839,8 @@
         "image": "/images/pages/past-results/items/59/photo/clean.webp",
         "alt": "Attributed to Jan van den Hoecke or Rubens, Philosophers measuring a planispheric projection",
         "onWhite": true
-      }
+      },
+      "department": "old-master-paintings"
     },
     {
       "maker": "Niccolo Giolfino",
@@ -793,7 +853,8 @@
         "image": "/images/pages/past-results/items/60/photo/clean.webp",
         "alt": "Niccolo Giolfino, Mucius Scaevola thrusting his hand into the Flame",
         "onWhite": true
-      }
+      },
+      "department": "old-master-paintings"
     },
     {
       "maker": "Sir Henry Raeburn",
@@ -806,7 +867,8 @@
         "image": "/images/pages/past-results/items/61/photo/clean.webp",
         "alt": "Sir Henry Raeburn, Mrs David Monypenny, Lady Pitmilly",
         "onWhite": true
-      }
+      },
+      "department": "british-and-sporting-art"
     },
     {
       "maker": "Martin Ferdinand Quadal",
@@ -819,7 +881,8 @@
         "image": "/images/pages/past-results/items/62/photo/clean.webp",
         "alt": "Martin Ferdinand Quadal, Three leopards in a landscape",
         "onWhite": true
-      }
+      },
+      "department": "british-and-sporting-art"
     },
     {
       "maker": "Virgin Islands school, circa 1850",
@@ -832,7 +895,8 @@
         "image": "/images/pages/past-results/items/63/photo/clean.webp",
         "alt": "Virgin Islands school, circa 1850, A wedding party of free people of colour",
         "onWhite": true
-      }
+      },
+      "department": "british-and-sporting-art"
     },
     {
       "maker": "Nicholas Roerich",
@@ -845,7 +909,8 @@
         "image": "/images/pages/past-results/items/64/photo/clean.webp",
         "alt": "Nicholas Roerich, From the Himalayas series",
         "onWhite": true
-      }
+      },
+      "department": "modern-indian-asian-and-middle-eastern-art"
     },
     {
       "maker": "Thomas Landseer",
@@ -858,7 +923,8 @@
         "image": "/images/pages/past-results/items/65/photo/clean.webp",
         "alt": "Thomas Landseer, A Bengal Tiger",
         "onWhite": true
-      }
+      },
+      "department": "british-and-sporting-art"
     },
     {
       "maker": "Thomas Smith of Derby",
@@ -871,7 +937,8 @@
         "image": "/images/pages/past-results/items/66/photo/clean.webp",
         "alt": "Thomas Smith of Derby, A view of Oxford from Christ Church Meadows",
         "onWhite": true
-      }
+      },
+      "department": "british-and-sporting-art"
     },
     {
       "maker": "James Fairman",
@@ -884,7 +951,8 @@
         "image": "/images/pages/past-results/items/67/photo/clean.webp",
         "alt": "James Fairman, An Extensive View of the Holy Lands with Travellers and Camel Drivers at Sunset",
         "onWhite": true
-      }
+      },
+      "department": "british-and-sporting-art"
     },
     {
       "maker": "Attributed to Michele Pace",
@@ -897,7 +965,8 @@
         "image": "/images/pages/past-results/items/68/photo/clean.webp",
         "alt": "Attributed to Michele Pace, Still life of fruit on a stone ledge",
         "onWhite": true
-      }
+      },
+      "department": "old-master-paintings"
     },
     {
       "maker": "Workshop of Nicolas Regnier",
@@ -910,7 +979,8 @@
         "image": "/images/pages/past-results/items/69/photo/clean.webp",
         "alt": "Workshop of Nicolas Regnier, Hero and Leander",
         "onWhite": true
-      }
+      },
+      "department": "old-master-paintings"
     },
     {
       "maker": "English, 16th century",
@@ -923,7 +993,8 @@
         "image": "/images/pages/past-results/items/70/photo/clean.webp",
         "alt": "English, 16th century, Portraits of Margaret and William Roper",
         "onWhite": true
-      }
+      },
+      "department": "old-master-paintings"
     },
     {
       "maker": "English, 18th century",
@@ -936,7 +1007,8 @@
         "image": "/images/pages/past-results/items/71/photo/clean.webp",
         "alt": "English, 18th century, A set of twelve dining chairs",
         "onWhite": true
-      }
+      },
+      "department": "works-of-art-and-antiques"
     },
     {
       "maker": "Italian, 16th century, after Leonardo",
@@ -949,7 +1021,8 @@
         "image": "/images/pages/past-results/items/72/photo/clean.webp",
         "alt": "Italian, 16th century, after Leonardo, The Last Supper",
         "onWhite": true
-      }
+      },
+      "department": "old-master-paintings"
     },
     {
       "maker": null,
@@ -962,7 +1035,8 @@
         "image": "/images/pages/past-results/items/73/photo/image.webp",
         "alt": "Bonjour: portrait of a young lady",
         "onWhite": false
-      }
+      },
+      "department": "old-master-paintings"
     },
     {
       "maker": "Auguste Rodin",
@@ -976,7 +1050,8 @@
         "alt": "Auguste Rodin, Bronze portrait bust of Victor Hugo",
         "onWhite": false
       },
-      "darkBackdrop": true
+      "darkBackdrop": true,
+      "department": "modern-and-contemporary-art"
     },
     {
       "maker": "English School",
@@ -989,7 +1064,8 @@
         "image": "/images/pages/past-results/items/75/photo/image.webp",
         "alt": "English School, Portrait of Charles II when a baby",
         "onWhite": false
-      }
+      },
+      "department": "old-master-paintings"
     },
     {
       "maker": "Henry Moore",
@@ -1003,7 +1079,8 @@
         "alt": "Henry Moore, Working Model for Figure: Arms Outstretched, 1960",
         "onWhite": false
       },
-      "darkBackdrop": true
+      "darkBackdrop": true,
+      "department": "modern-and-contemporary-art"
     },
     {
       "maker": "Auguste Rodin",
@@ -1017,7 +1094,8 @@
         "alt": "Auguste Rodin, Iris, Study with Head",
         "onWhite": false
       },
-      "darkBackdrop": true
+      "darkBackdrop": true,
+      "department": "modern-and-contemporary-art"
     },
     {
       "maker": "Margaret Preston",
@@ -1030,7 +1108,8 @@
         "image": "/images/pages/past-results/items/78/photo/image.webp",
         "alt": "Margaret Preston, A View of the Irish Coast, 1914",
         "onWhite": false
-      }
+      },
+      "department": "modern-and-contemporary-art"
     },
     {
       "maker": "Pablo Picasso",
@@ -1043,7 +1122,8 @@
         "image": "/images/pages/past-results/items/79/photo/image.webp",
         "alt": "Pablo Picasso, A large double-handled white clay vessel with portraits",
         "onWhite": false
-      }
+      },
+      "department": "modern-and-contemporary-art"
     },
     {
       "maker": "French, 16th century",
@@ -1056,7 +1136,8 @@
         "image": "/images/pages/past-results/items/80/photo/clean.webp",
         "alt": "French, 16th century, A Marriage Portrait of an Elizabethan Lady",
         "onWhite": true
-      }
+      },
+      "department": "old-master-paintings"
     },
     {
       "maker": "Attributed to Henry Roberts",
@@ -1069,7 +1150,8 @@
         "image": "/images/pages/past-results/items/81/photo/clean.webp",
         "alt": "Attributed to Henry Roberts, HMS Resolution, from Captain Cook’s second voyage",
         "onWhite": true
-      }
+      },
+      "department": "british-and-sporting-art"
     },
     {
       "maker": null,
@@ -1082,7 +1164,8 @@
         "image": "/images/pages/past-results/items/82/photo/image.webp",
         "alt": "Portrait of Catherine Warneford",
         "onWhite": false
-      }
+      },
+      "department": "british-and-sporting-art"
     },
     {
       "maker": "Francesco Albotto",
@@ -1095,7 +1178,8 @@
         "image": "/images/pages/past-results/items/83/photo/image.webp",
         "alt": "Francesco Albotto, View of the Piazzetta, Venice",
         "onWhite": false
-      }
+      },
+      "department": "old-master-paintings"
     },
     {
       "maker": "Cretan, 16th century",
@@ -1108,7 +1192,8 @@
         "image": "/images/pages/past-results/items/84/photo/clean.webp",
         "alt": "Cretan, 16th century, A triptych icon: Scenes from the Life of Christ",
         "onWhite": true
-      }
+      },
+      "department": "old-master-paintings"
     },
     {
       "maker": "Attributed to Willem van de Velde",
@@ -1121,7 +1206,8 @@
         "image": "/images/pages/past-results/items/85/photo/image.webp",
         "alt": "Attributed to Willem van de Velde, HMS Henrietta, Charles II’s yacht, racing to windward",
         "onWhite": false
-      }
+      },
+      "department": "old-master-paintings"
     },
     {
       "maker": "Giuseppe Zocchi",
@@ -1135,7 +1221,8 @@
         "alt": "Giuseppe Zocchi, Architectural capricci with figures, a pair",
         "onWhite": false
       },
-      "inSitu": true
+      "inSitu": true,
+      "department": "old-master-paintings"
     }
   ]
 }
