@@ -25,8 +25,11 @@ export function SiteFooter({ signup }: { signup?: ReactNode } = {}) {
           </Link>
           <address className="mt-5 text-[0.875rem] not-italic leading-snug text-ivory/70">
             {settings.addressLines[0]}
+            {/* Unseen commas keep the address readable where the line breaks are dropped (Google's snippets, screen readers). */}
+            <span className="sr-only">, </span>
             <br />
             {settings.addressLines.slice(1).join(", ")}
+            <span className="sr-only">. Telephone </span>
             <a href={telHref(settings.mainPhone)} className="mt-1 -mb-2.5 block w-fit pb-2.5 hover:text-ivory">
               {settings.mainPhone}
             </a>
