@@ -111,7 +111,7 @@ export default async function DepartmentPage({ params }: { params: Promise<{ slu
           <h2 id="sold-title" className="font-serif text-[1.75rem] leading-tight font-[380] [font-variation-settings:'opsz'_36] md:text-[2.25rem]">
             Sold at Sloane Street Auctions
           </h2>
-          <p className="type-label text-ink-soft">{lots.length} recent results</p>
+          <p className="type-label text-ink-soft">{lots.length} lots sold</p>
         </div>
         {VARIANT !== "grid" ? (
           <div className={VARIANT === "wall" || VARIANT === "both" ? "-mx-5 bg-[#e6dfd3] px-5 py-12 md:mx-0 md:px-12 md:py-16" : ""}>

@@ -1,4 +1,5 @@
 import { hasPhoto, highlights, home, pastResults } from "@/content";
+import archive from "@/content/department-archive.json";
 
 /**
  * DEPARTMENT PAGES — one page per box in “What we sell” (Homepage), at
@@ -27,6 +28,8 @@ export type DepartmentLot = {
   cutout: boolean;
   dark: boolean;
 };
+
+type ArchiveLot = { department: string; maker: string | null; title: string; price: string; sale: string; date: string; link: string; image: string; alt: string };
 
 export function departmentPath(slug: string) {
   return `/departments/${slug}`;
@@ -88,6 +91,25 @@ export function departmentLots(slug: string): DepartmentLot[] {
       { image: lot.photo.image, alt: lot.photo.alt ?? "", maker: tidyMaker(lot.maker), title: lot.title ?? null, price: lot.price ?? null, sale: lot.sale ?? null, year: yearOf(lot.date), link: lot.link ?? null, cutout: isCutout(lot.photo.image, lot.photo.onWhite), dark: Boolean(lot.darkBackdrop) },
       lot.date ?? "",
     );
+  }
+
+  // Then everything else the house has sold in this field, gathered from every past
+  // sale on Easy Live (src/content/department-archive.json), skipping lots already shown.
+  // The homepage box pictures carry no link, so match them by a word of their label and the
+  // same price. Every department's boxes count, so a lot pictured on one box is not repeated.
+  const boxLabels = (home.departments?.items ?? [])
+    .flatMap((d) => [d.label, d.label2, d.label3])
+    .map((l) => (l ?? "").split("·").map((x) => x.trim()))
+    .filter(([who, price]) => who && price)
+    .map(([who, price]) => ({ words: who.toLowerCase().split(/[^\p{L}\d]+/u).filter((w) => w.length >= 4), price }));
+  const linked = new Set(dated.map((d) => d.lot.link?.match(/lot\/([0-9a-f]{32})/i)?.[1]?.toLowerCase()).filter(Boolean));
+  for (const lot of (archive as { items: ArchiveLot[] }).items) {
+    if (lot.department !== slug) continue;
+    const id = lot.link.match(/lot\/([0-9a-f]{32})/i)?.[1]?.toLowerCase();
+    if (id && linked.has(id)) continue;
+    const text = `${lot.maker ?? ""} ${lot.title}`.toLowerCase();
+    if (boxLabels.some((b) => b.price === lot.price && b.words.some((w) => text.includes(w)))) continue;
+    add({ image: lot.image, alt: lot.alt, maker: tidyMaker(lot.maker), title: lot.title, price: lot.price, sale: lot.sale, year: yearOf(lot.date), link: lot.link, cutout: false, dark: false }, lot.date);
   }
 
   // Newest first; within the same sale, the higher price first.
