@@ -1,5 +1,6 @@
 import { hasPhoto, highlights, home, pastResults, teamPage } from "@/content";
 import archive from "@/content/department-archive.json";
+import cutouts from "@/content/department-cutouts.json";
 
 /**
  * DEPARTMENT PAGES — one page per box in “What we sell” (Homepage), at
@@ -85,6 +86,12 @@ export function departmentLots(slug: string): DepartmentLot[] {
     if (seen.has(lot.image) || (id && seen.has(id))) return;
     seen.add(lot.image);
     if (id) seen.add(id);
+    // A background-removed version made for these pages, if there is one (the original stays as it is elsewhere).
+    const cut = (cutouts as Record<string, string>)[lot.image];
+    if (cut) {
+      lot.image = cut;
+      lot.cutout = true;
+    }
     lot.sale = shortSale(lot.sale);
     dated.push({ lot, when });
   };
@@ -146,7 +153,7 @@ export function departmentLots(slug: string): DepartmentLot[] {
     if (id && linked.has(id)) continue;
     const text = `${lot.maker ?? ""} ${lot.title}`.toLowerCase();
     if (boxLabels.some((b) => b.price === lot.price && b.words.some((w) => text.includes(w)))) continue;
-    add({ image: lot.image, alt: lot.alt, maker: tidyMaker(lot.maker), title: lot.title, price: lot.price, sale: lot.sale, year: yearOf(lot.date), link: lot.link, cutout: false, dark: false }, lot.date);
+    add({ image: lot.image, alt: lot.alt, maker: tidyMaker(lot.maker), title: lot.title, price: lot.price, sale: lot.sale, year: yearOf(lot.date), link: lot.link, cutout: isCutout(lot.image), dark: false }, lot.date);
   }
 
   // Newest first; within the same sale, the higher price first.
