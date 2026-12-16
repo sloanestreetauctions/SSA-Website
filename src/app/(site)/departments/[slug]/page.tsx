@@ -186,7 +186,7 @@ export default async function DepartmentPage({ params }: { params: Promise<{ slu
         <section aria-labelledby="specialists-title" className="shell pb-16 md:pb-24">
           <div className="grid gap-10 border-t border-line pt-12 md:grid-cols-12 md:gap-8 md:pt-16">
             <div className="md:col-span-4">
-              <p className="type-eyebrow mb-4 text-ink-soft">Your specialists</p>
+              <p className="type-eyebrow mb-4 text-ink-soft">{d.specialists.length === 1 ? "Your specialist" : "Your specialists"}</p>
               <h2 id="specialists-title" className="font-serif text-[2rem] leading-[1.1] font-[360] [font-variation-settings:'opsz'_60] md:text-[2.5rem]">
                 {d.specialists.length === 1 ? "Talk to the person who knows" : "Talk to the people who know"}
               </h2>

@@ -163,16 +163,7 @@
         "roomLabel": "Francesco Albotto · £27,000",
         "slug": "old-master-paintings",
         "intro": "European paintings from the Renaissance to the early nineteenth century: Tudor and Stuart portraits, Dutch and Flemish still lifes, Italian religious and mythological pictures, and marine painting.",
-        "specialists": [
-          {
-            "name": "Daniel Hunt",
-            "note": ""
-          },
-          {
-            "name": "Samuel Yorke",
-            "note": ""
-          }
-        ]
+        "specialists": []
       },
       {
         "name": "British & Sporting Art",
@@ -202,16 +193,7 @@
         "roomLabel": "Samuel Scott · £56,000",
         "slug": "british-and-sporting-art",
         "intro": "British painting of the eighteenth and nineteenth centuries, with a particular strength in sporting and animal pictures: racehorses, hunting scenes and portraits of the country house.",
-        "specialists": [
-          {
-            "name": "Daniel Hunt",
-            "note": ""
-          },
-          {
-            "name": "Samuel Yorke",
-            "note": ""
-          }
-        ]
+        "specialists": []
       },
       {
         "name": "Modern & Contemporary Art",
@@ -241,16 +223,7 @@
         "roomLabel": "Pablo Picasso · £38,000",
         "slug": "modern-and-contemporary-art",
         "intro": "Impressionist, Modern British and post-war art: paintings, works on paper, sculpture and studio ceramics, from Rodin and Picasso to Lowry, Hockney and Lucie Rie.",
-        "specialists": [
-          {
-            "name": "Daniel Hunt",
-            "note": ""
-          },
-          {
-            "name": "Samuel Yorke",
-            "note": ""
-          }
-        ]
+        "specialists": []
       },
       {
         "name": "Modern Indian, Asian & Middle Eastern Art",
@@ -280,16 +253,7 @@
         "roomLabel": "Ragheb Ayad · £72,000",
         "slug": "modern-indian-asian-and-middle-eastern-art",
         "intro": "Twentieth-century art from South Asia, South-East Asia, the Middle East and North Africa, including the Progressive Artists' Group, the Egyptian modernists and the École des Beaux-Arts de l'Indochine.",
-        "specialists": [
-          {
-            "name": "Daniel Hunt",
-            "note": ""
-          },
-          {
-            "name": "Samuel Yorke",
-            "note": ""
-          }
-        ]
+        "specialists": []
       },
       {
         "name": "Jewellery, Watches & Handbags",
@@ -354,20 +318,7 @@
         "roomLabel": "Gilt-bronze clock and candelabra",
         "slug": "works-of-art-and-antiques",
         "intro": "Furniture, Chinese and Islamic works of art, textiles and decorative objects, from a Regency malachite table to Qing porcelain and Ottoman embroidery.",
-        "specialists": [
-          {
-            "name": "Daniel Hunt",
-            "note": ""
-          },
-          {
-            "name": "Samuel Yorke",
-            "note": "Including rugs and carpets"
-          },
-          {
-            "name": "Genevieve Hohenberg",
-            "note": "Silver"
-          }
-        ]
+        "specialists": []
       }
     ]
   },
