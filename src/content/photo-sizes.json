@@ -491,9 +491,9 @@
     "height": 888,
     "width": 1100
   },
-  "/images/pages/departments/archive/2f7901a1992e53aa1ebe38da89fb0beb.webp": {
-    "width": 707,
-    "height": 519
+  "/images/pages/departments/archive/2f7901a1992e53aa1ebe38da89fb0beb-v2.webp": {
+    "width": 961,
+    "height": 842
   },
   "/images/pages/departments/archive/2fe17a2d488f11ce9b7555223e428608.webp": {
     "width": 1200,
@@ -591,9 +591,9 @@
     "width": 1200,
     "height": 539
   },
-  "/images/pages/departments/archive/51463f10f13494629e16164d1ba1ccf0.webp": {
+  "/images/pages/departments/archive/51463f10f13494629e16164d1ba1ccf0-v2.webp": {
     "width": 1200,
-    "height": 1037
+    "height": 1072
   },
   "/images/pages/departments/archive/51d8cac28870f19395f5643a34768e80.jpg": {
     "height": 923,
@@ -607,8 +607,8 @@
     "height": 1100,
     "width": 964
   },
-  "/images/pages/departments/archive/566fa7846800358d33dfb07bceaaae41.webp": {
-    "width": 931,
+  "/images/pages/departments/archive/566fa7846800358d33dfb07bceaaae41-v2.webp": {
+    "width": 953,
     "height": 1200
   },
   "/images/pages/departments/archive/56a0f7bbe2b924d62cc7a9db1f7fb35d.webp": {
@@ -1003,8 +1003,8 @@
     "width": 1198,
     "height": 1200
   },
-  "/images/pages/departments/archive/db63d9a935c6916f105d2560a70b4208.webp": {
-    "width": 923,
+  "/images/pages/departments/archive/db63d9a935c6916f105d2560a70b4208-v2.webp": {
+    "width": 917,
     "height": 1200
   },
   "/images/pages/departments/archive/dd6e2c648de83235d8bb201f3097c611.webp": {
@@ -1099,9 +1099,9 @@
     "width": 1200,
     "height": 969
   },
-  "/images/pages/departments/archive/f54aa9151ca2a5eff0286abd5d1c766e.webp": {
+  "/images/pages/departments/archive/f54aa9151ca2a5eff0286abd5d1c766e-v2.webp": {
     "width": 1200,
-    "height": 648
+    "height": 693
   },
   "/images/pages/departments/archive/f5cf1f8796296d8fe356aaa810b40149.webp": {
     "width": 1200,
@@ -1143,9 +1143,9 @@
     "width": 1200,
     "height": 1042
   },
-  "/images/pages/departments/cutouts/highlights-items-0-photo-image.webp": {
-    "width": 882,
-    "height": 901
+  "/images/pages/departments/cutouts/highlights-items-0-photo-image-v2.webp": {
+    "width": 890,
+    "height": 1200
   },
   "/images/pages/departments/cutouts/highlights-items-10-photo-image.webp": {
     "width": 1200,
@@ -1198,6 +1198,10 @@
   "/images/pages/departments/cutouts/home-departments-items-3-picture3-image.webp": {
     "width": 900,
     "height": 753
+  },
+  "/images/pages/departments/cutouts/home-departments-items-5-picture2-image-v2.webp": {
+    "width": 1200,
+    "height": 814
   },
   "/images/pages/highlights/items/0/photo/image.jpg": {
     "height": 1291,
