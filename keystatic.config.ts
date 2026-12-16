@@ -765,6 +765,13 @@ export default config({
                 defaultValue: "",
               }),
               intro: paragraph("Department page: introduction", "A sentence or two at the top of the department's page."),
+              specialists: fields.array(
+                fields.object({
+                  name: requiredLine("Name", "As on Meet the Team, e.g. Stephen Giles. Their photograph and role come from there."),
+                  note: line("Looks after (optional)", "e.g. Silver, or Rugs and carpets"),
+                }),
+                { label: "Department page: specialists", itemLabel: (p) => p.fields.name.value || "Specialist" },
+              ),
               caption: line("Caption", "A recent result, e.g. Zampieri, £32,000."),
               picture: objectPhoto("home", "Main picture", "A strong recent lot from this department, shown large."),
               label: line("Main picture: lot and price", "Shown when pointed at, e.g. Sir Joshua Reynolds · £50,000."),

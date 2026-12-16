@@ -6,6 +6,9 @@ import { Breadcrumbs } from "@/components/ui/Editorial";
 import { pageTitle, serifText } from "@/components/ui/type";
 import { department, departmentLots, departmentPath, departments } from "@/lib/departments";
 import { pageMetadata } from "@/lib/page-metadata";
+import { getSales } from "@/lib/sales";
+import { formatSaleDate, formatShortDate } from "@/lib/format";
+import { personAnchor } from "@/content";
 import { versioned } from "@/lib/photo-version";
 import photoSizes from "@/content/photo-sizes.json";
 
@@ -33,7 +36,7 @@ function hangRows<T extends { ratio: number }>(lots: T[], perRow: number): T[][]
   let row: T[] = [];
   let sum = 0;
   for (const lot of lots) {
-    const r = Math.min(Math.max(lot.ratio, 0.55), 2.2);
+    const r = Math.min(Math.max(lot.ratio, 0.55), 1.7);
     if (row.length && sum + r > perRow * 1.18) {
       rows.push(row);
       row = [];
@@ -71,6 +74,7 @@ export default async function DepartmentPage({ params }: { params: Promise<{ slu
     return { ...lot, ratio: size ? size.width / size.height : 1 };
   });
   const others = departments().filter((o) => o.slug !== slug);
+  const { nextConsignment: nextSale } = await getSales();
   const priceOf = (p: string | null) => Number((p ?? "").replace(/[^\d]/g, "")) || 0;
   const byPrice = [...lots].sort((a, b) => priceOf(b.price) - priceOf(a.price));
   const top = byPrice[0];
@@ -85,7 +89,11 @@ export default async function DepartmentPage({ params }: { params: Promise<{ slu
     const key = lot.year ?? "More results";
     chapters.set(key, [...(chapters.get(key) ?? []), lot]);
   }
-  const chapterList = [...chapters.entries()].sort(([a], [b]) => (a === "More results" ? 1 : b === "More results" ? -1 : b.localeCompare(a)));
+  const allChapters = [...chapters.entries()].sort(([a], [b]) => (a === "More results" ? 1 : b === "More results" ? -1 : b.localeCompare(a)));
+  // The two most recent years are open; earlier years fold away behind a button.
+  const chapterList = allChapters.slice(0, 2);
+  const earlier = allChapters.slice(2);
+  const earlierCount = earlier.reduce((n, [, g]) => n + g.length, 0);
 
   return (
     <>
@@ -174,6 +182,52 @@ export default async function DepartmentPage({ params }: { params: Promise<{ slu
         </section>
       )}
 
+      {d.specialists.length > 0 && (
+        <section aria-labelledby="specialists-title" className="shell pb-16 md:pb-24">
+          <div className="grid gap-10 border-t border-line pt-12 md:grid-cols-12 md:gap-8 md:pt-16">
+            <div className="md:col-span-4">
+              <p className="type-eyebrow mb-4 text-ink-soft">Your specialists</p>
+              <h2 id="specialists-title" className="font-serif text-[2rem] leading-[1.1] font-[360] [font-variation-settings:'opsz'_60] md:text-[2.5rem]">
+                {d.specialists.length === 1 ? "Talk to the person who knows" : "Talk to the people who know"}
+              </h2>
+              <p className={`${serifText} mt-4 text-[1.125rem] leading-[1.5] text-ink-soft`}>
+                Every valuation is looked at by a specialist. There is no charge and no obligation to sell.
+              </p>
+            </div>
+            <ul className={`grid gap-8 sm:grid-cols-2 md:col-span-8 md:col-start-5 ${d.specialists.length >= 3 ? "lg:grid-cols-3" : ""}`}>
+              {d.specialists.map((p) => (
+                <li key={p.name} className="flex gap-5 sm:flex-col sm:gap-0">
+                  <Link href={`/about/team#${personAnchor(p.name)}`} className="group block shrink-0">
+                    <div className="relative aspect-[4/5] w-28 overflow-hidden bg-stone sm:w-full sm:max-w-[16rem]">
+                      {p.photo && (
+                        <Image
+                          src={versioned(p.photo.image)}
+                          alt={p.photo.alt}
+                          fill
+                          sizes="(min-width: 640px) 16rem, 7rem"
+                          className="object-cover transition-transform duration-[900ms] ease-(--ease-gallery) group-hover:scale-[1.03] motion-reduce:transition-none"
+                        />
+                      )}
+                    </div>
+                  </Link>
+                  <div className="sm:mt-5">
+                    <h3 className="font-serif text-[1.375rem] leading-tight font-[380] [font-variation-settings:'opsz'_36]">{p.name}</h3>
+                    {p.role && <p className="mt-1 text-[0.875rem] leading-snug text-ink-soft">{p.role.split("|")[0].trim()}</p>}
+                    {p.note && <p className="mt-2 font-serif text-[1rem] text-gold-ink italic">{p.note}</p>}
+                    <a
+                      href={`mailto:${p.email ?? "info@sloanestreetauctions.com"}?subject=${encodeURIComponent(`Valuation enquiry: ${d.name}`)}`}
+                      className="mt-3 inline-flex items-center gap-2 border-b border-ink/30 pb-0.5 text-[0.9375rem] hover:border-ink"
+                    >
+                      Email {p.name.split(" ")[0]}
+                    </a>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
+
       <section aria-labelledby="sold-title" className="bg-[#e6dfd3] py-16 md:py-24">
         <div className="shell">
           <div className="mb-12 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2 md:mb-16">
@@ -186,53 +240,61 @@ export default async function DepartmentPage({ params }: { params: Promise<{ slu
                   {year}
                 </a>
               ))}
+              {earlier.length > 0 && (
+                <a href="#earlier-years" className="type-label text-ink-soft hover:text-navy">
+                  Earlier
+                </a>
+              )}
             </nav>
           </div>
           {chapterList.map(([year, group]) => (
-            <div key={year} id={`year-${year.replace(/\W+/g, "-")}`} className="scroll-mt-28 border-t border-[#cfc4b2] py-12 md:grid md:grid-cols-12 md:gap-8 md:py-16">
-              <div className="mb-8 md:col-span-2 md:mb-0">
-                <div className="md:sticky md:top-32">
-                  <h3 className="font-serif text-[2.75rem] leading-none font-[300] text-navy-deep [font-variation-settings:'opsz'_72] md:text-[3.5rem]">{year}</h3>
-                  <p className="type-label mt-3 text-ink-soft">{group.length} {group.length === 1 ? "lot" : "lots"}</p>
-                </div>
-              </div>
-              <div className="md:col-span-10">
-                <ul className="grid grid-cols-2 gap-x-4 gap-y-10 md:hidden">
-                  {group.map((lot) => (
-                    <li key={lot.image}><HungLot lot={lot} /></li>
-                  ))}
-                </ul>
-                <div className="hidden flex-col gap-14 md:flex">
-                  {hangRows(group, 3).map((row, r) => {
-                    const used = row.reduce((a, l) => a + Math.min(Math.max(l.ratio, 0.55), 2.2), 0);
-                    return (
-                      <ul key={r} className="flex items-end gap-10 lg:gap-12">
-                        {row.map((lot) => (
-                          <li key={lot.image} className="min-w-0" style={{ flex: `${Math.min(Math.max(lot.ratio, 0.55), 2.2)} 1 0%` }}>
-                            <HungLot lot={lot} />
-                          </li>
-                        ))}
-                        {used < 2.2 && <li aria-hidden="true" style={{ flex: `${3 - used} 1 0%` }} />}
-                      </ul>
-                    );
-                  })}
-                </div>
-              </div>
-            </div>
+            <Chapter key={year} year={year} group={group} />
           ))}
+          {earlier.length > 0 && (
+            <details id="earlier-years" className="group/earlier scroll-mt-28 border-t border-[#cfc4b2]">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-10 [&::-webkit-details-marker]:hidden">
+                <span>
+                  <span className="block font-serif text-[1.75rem] leading-tight font-[360] text-navy-deep [font-variation-settings:'opsz'_48] md:text-[2.25rem]">
+                    {earlier[earlier.length - 1][0] === "More results" ? `${earlier[0][0]} and earlier` : `${earlier[earlier.length - 1][0]}–${earlier[0][0]}`}
+                  </span>
+                  <span className="type-label mt-2 block text-ink-soft">{earlierCount} more results</span>
+                </span>
+                <span className="inline-flex min-h-12 items-center gap-3 border border-navy-deep/30 px-6 font-serif text-[1.0625rem] text-navy-deep transition-colors group-open/earlier:hidden hover:bg-navy-deep hover:text-ivory">
+                  Show earlier years
+                </span>
+                <span className="hidden min-h-12 items-center gap-3 px-6 font-serif text-[1.0625rem] text-ink-soft group-open/earlier:inline-flex">Hide</span>
+              </summary>
+              {earlier.map(([year, group]) => (
+                <Chapter key={year} year={year} group={group} />
+              ))}
+            </details>
+          )}
         </div>
       </section>
 
       <section className="theme-dark bg-navy-deep text-ivory">
         <div className="shell grid gap-8 py-14 md:grid-cols-12 md:items-center md:py-20">
           <div className="md:col-span-7">
-            <p className="type-eyebrow mb-4 text-gold-pale">Selling?</p>
+            <p className="type-eyebrow mb-4 text-gold-pale">{nextSale ? "Now consigning" : "Selling?"}</p>
             <h2 className="font-serif text-[2rem] leading-[1.1] font-[360] [font-variation-settings:'opsz'_60] md:text-[2.75rem]">
-              Have something like these?
+              {nextSale ? nextSale.title : "Have something like these?"}
             </h2>
-            <p className={`${serifText} mt-4 max-w-[34rem] text-[1.125rem] leading-[1.5] text-ivory/75`}>
-              Our specialists give free, no-obligation valuations. Send us a few photographs and we will be in touch.
-            </p>
+            {nextSale?.date && nextSale.consignmentDeadline ? (
+              <dl className="mt-6 flex flex-wrap gap-x-10 gap-y-4">
+                <div>
+                  <dt className="type-label text-ivory/60">Sale</dt>
+                  <dd className="mt-1 font-serif text-[1.25rem]">{formatSaleDate(nextSale.date)}</dd>
+                </div>
+                <div>
+                  <dt className="type-label text-ivory/60">Consign by</dt>
+                  <dd className="mt-1 font-serif text-[1.25rem] text-gold-pale">{formatShortDate(nextSale.consignmentDeadline, nextSale.consignmentDeadline.slice(0, 4) !== nextSale.date.slice(0, 4))}</dd>
+                </div>
+              </dl>
+            ) : (
+              <p className={`${serifText} mt-4 max-w-[34rem] text-[1.125rem] leading-[1.5] text-ivory/75`}>
+                Our specialists give free, no-obligation valuations. Send us a few photographs and we will be in touch.
+              </p>
+            )}
           </div>
           <div className="flex flex-col gap-4 md:col-span-4 md:col-start-9 md:items-end">
             <Link
@@ -276,7 +338,8 @@ type ShownLot = ReturnType<typeof departmentLots>[number] & { ratio: number };
 
 /** One lot on the wall: the picture at its true shape with a soft shadow (none for cut-out objects), caption beneath. */
 function HungLot({ lot, bare = false }: { lot: ShownLot; bare?: boolean }) {
-  const r = Math.min(Math.max(lot.ratio, 0.55), 2.2);
+  // True shape (only extreme shapes are trimmed), so a long sword stays whole and simply hangs lower.
+  const r = Math.min(Math.max(lot.ratio, 0.55), 4);
   const body = (
     <>
       <div
@@ -363,5 +426,41 @@ function FramedLot({ lot }: { lot: ShownLot }) {
     </a>
   ) : (
     <div className="group">{body}</div>
+  );
+}
+
+/** One year of results on the stone wall: the year large on the left, the lots hung to its right. */
+function Chapter({ year, group }: { year: string; group: ShownLot[] }) {
+  return (
+            <div id={`year-${year.replace(/\W+/g, "-")}`} className="scroll-mt-28 border-t border-[#cfc4b2] py-12 md:grid md:grid-cols-12 md:gap-8 md:py-16">
+      <div className="mb-8 md:col-span-2 md:mb-0">
+        <div className="md:sticky md:top-32">
+          <h3 className="font-serif text-[2.75rem] leading-none font-[300] text-navy-deep [font-variation-settings:'opsz'_72] md:text-[3.5rem]">{year}</h3>
+          <p className="type-label mt-3 text-ink-soft">{group.length} {group.length === 1 ? "lot" : "lots"}</p>
+        </div>
+      </div>
+      <div className="md:col-span-10">
+        <ul className="grid grid-cols-2 gap-x-4 gap-y-10 md:hidden">
+          {group.map((lot) => (
+            <li key={lot.image}><HungLot lot={lot} /></li>
+          ))}
+        </ul>
+        <div className="hidden flex-col gap-14 md:flex">
+          {hangRows(group, 3).map((row, r) => {
+            const used = row.reduce((a, l) => a + Math.min(Math.max(l.ratio, 0.55), 1.7), 0);
+            return (
+              <ul key={r} className="flex items-end gap-10 lg:gap-12">
+                {row.map((lot) => (
+                  <li key={lot.image} className="min-w-0" style={{ flex: `${Math.min(Math.max(lot.ratio, 0.55), 1.7)} 1 0%` }}>
+                    <HungLot lot={lot} />
+                  </li>
+                ))}
+                {used < 2.2 && <li aria-hidden="true" style={{ flex: `${3 - used} 1 0%` }} />}
+              </ul>
+            );
+          })}
+        </div>
+      </div>
+    </div>
   );
 }

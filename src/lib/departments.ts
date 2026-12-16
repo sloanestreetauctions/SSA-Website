@@ -1,4 +1,4 @@
-import { hasPhoto, highlights, home, pastResults } from "@/content";
+import { hasPhoto, highlights, home, pastResults, teamPage } from "@/content";
 import archive from "@/content/department-archive.json";
 
 /**
@@ -14,7 +14,23 @@ export type Department = {
   intro: string | null;
   caption: string | null;
   room: { image: string; alt: string } | null;
+  specialists: Specialist[];
 };
+
+export type Specialist = { name: string; role: string | null; note: string | null; email: string | null; photo: { image: string; alt: string } | null };
+
+/** A person named on a department, with their photograph, role and email taken from Meet the Team. */
+function specialist(name: string, note?: string | null): Specialist {
+  const people = [teamPage.featured, ...(teamPage.members ?? [])].filter(Boolean) as { name?: string | null; role?: string | null; email?: string | null; photo?: { image?: string | null; alt?: string | null } | null }[];
+  const p = people.find((m) => m.name?.trim().toLowerCase() === name.trim().toLowerCase());
+  return {
+    name,
+    role: p?.role ?? null,
+    note: note?.trim() || null,
+    email: p?.email ?? null,
+    photo: p?.photo?.image ? { image: p.photo.image, alt: p.photo.alt ?? name } : null,
+  };
+}
 
 export type DepartmentLot = {
   image: string;
@@ -44,6 +60,7 @@ export function departments(): Department[] {
       intro: d.intro?.trim() || null,
       caption: d.caption?.trim() || null,
       room: d.room?.image ? { image: d.room.image, alt: d.room.alt ?? "" } : null,
+      specialists: (d.specialists ?? []).filter((x) => x.name?.trim()).map((x) => specialist(x.name, x.note)),
     }));
 }
 
