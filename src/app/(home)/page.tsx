@@ -7,6 +7,7 @@ import { jsonLd, organisationData, salesData } from "@/lib/structured-data";
 import { routes } from "@/lib/routes";
 import { home, isPageOn, isShown } from "@/content";
 import { versioned } from "@/lib/photo-version";
+import { departmentPath } from "@/lib/departments";
 import { BreakLines } from "@/components/ui/RichText";
 import { FeaturedLots } from "@/components/sales/FeaturedLots";
 import { CoversReel } from "@/components/sales/CoversReel";
@@ -768,9 +769,9 @@ function RoomMosaic({
             return (
               <li key={i} className="md:min-w-0" style={style}>
                 <Link
-                  href={link}
+                  href={it.slug ? departmentPath(it.slug) : link}
                   className="group relative block h-full overflow-hidden bg-navy-deep"
-                  aria-label={`${it.name}: request a valuation`}
+                  aria-label={it.slug ? `${it.name}: see what we have sold` : `${it.name}: request a valuation`}
                 >
                   <Image
                     src={versioned(it.room.image)}
@@ -869,9 +870,9 @@ function Departments() {
           {items.map((it, i) => (
             <li key={i}>
               <Link
-                href={d.buttonLink || "/valuation"}
+                href={it.slug ? departmentPath(it.slug) : d.buttonLink || "/valuation"}
                 className="group block"
-                aria-label={`${it.name}: request a valuation`}
+                aria-label={it.slug ? `${it.name}: see what we have sold` : `${it.name}: request a valuation`}
               >
                 <Collage
                   pictures={[
