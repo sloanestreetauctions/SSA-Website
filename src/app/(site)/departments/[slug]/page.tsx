@@ -230,9 +230,9 @@ export default async function DepartmentPage({ params }: { params: Promise<{ slu
 
       <section aria-labelledby="sold-title" className="bg-[#e6dfd3] py-16 md:py-24">
         <div className="shell">
-          <div className="mb-12 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2 md:mb-16">
-            <h2 id="sold-title" className="font-serif text-[2rem] leading-tight font-[360] [font-variation-settings:'opsz'_60] md:text-[2.75rem]">
-              Sold at Sloane Street Auctions
+          <div className="mb-8 flex flex-wrap items-baseline justify-end gap-x-8 gap-y-2 md:mb-10">
+            <h2 id="sold-title" className="sr-only">
+              Results by year
             </h2>
             <nav aria-label="Jump to a year" className="flex flex-wrap gap-x-5 gap-y-2">
               {chapterList.map(([year]) => (
