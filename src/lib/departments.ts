@@ -18,11 +18,11 @@ export type Department = {
   specialists: Specialist[];
 };
 
-export type Specialist = { name: string; role: string | null; note: string | null; email: string | null; photo: { image: string; alt: string } | null };
+export type Specialist = { name: string; role: string | null; note: string | null; email: string | null; photo: { image: string; alt: string } | null; button: { label: string; href: string } | null };
 
 /** A person named on a department, with their photograph, role and email taken from Meet the Team. */
 function specialist(name: string, note?: string | null): Specialist {
-  const people = [teamPage.featured, ...(teamPage.members ?? [])].filter(Boolean) as { name?: string | null; role?: string | null; email?: string | null; photo?: { image?: string | null; alt?: string | null } | null }[];
+  const people = [teamPage.featured, ...(teamPage.members ?? [])].filter(Boolean) as { name?: string | null; role?: string | null; email?: string | null; buttonLabel?: string | null; buttonHref?: string | null; photo?: { image?: string | null; alt?: string | null } | null }[];
   const p = people.find((m) => m.name?.trim().toLowerCase() === name.trim().toLowerCase());
   return {
     name,
@@ -30,6 +30,8 @@ function specialist(name: string, note?: string | null): Specialist {
     note: note?.trim() || null,
     email: p?.email ?? null,
     photo: p?.photo?.image ? { image: p.photo.image, alt: p.photo.alt ?? name } : null,
+    // Their own booking button from Meet the Team (Stephen: Book a Valuation → jewellery appointments).
+    button: p?.buttonLabel && p?.buttonHref ? { label: p.buttonLabel, href: p.buttonHref } : null,
   };
 }
 

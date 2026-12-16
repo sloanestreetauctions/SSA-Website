@@ -190,9 +190,6 @@ export default async function DepartmentPage({ params }: { params: Promise<{ slu
               <h2 id="specialists-title" className="font-serif text-[2rem] leading-[1.1] font-[360] [font-variation-settings:'opsz'_60] md:text-[2.5rem]">
                 {d.specialists.length === 1 ? "Talk to the person who knows" : "Talk to the people who know"}
               </h2>
-              <p className={`${serifText} mt-4 text-[1.125rem] leading-[1.5] text-ink-soft`}>
-                Every valuation is looked at by a specialist. There is no charge and no obligation to sell.
-              </p>
             </div>
             <ul className={`grid gap-8 sm:grid-cols-2 md:col-span-8 md:col-start-5 ${d.specialists.length >= 3 ? "lg:grid-cols-3" : ""}`}>
               {d.specialists.map((p) => (
@@ -214,12 +211,22 @@ export default async function DepartmentPage({ params }: { params: Promise<{ slu
                     <h3 className="font-serif text-[1.375rem] leading-tight font-[380] [font-variation-settings:'opsz'_36]">{p.name}</h3>
                     {p.role && <p className="mt-1 text-[0.875rem] leading-snug text-ink-soft">{p.role.split("|")[0].trim()}</p>}
                     {p.note && <p className="mt-2 font-serif text-[1rem] text-gold-ink italic">{p.note}</p>}
-                    <a
-                      href={`mailto:${p.email ?? "info@sloanestreetauctions.com"}?subject=${encodeURIComponent(`Valuation enquiry: ${d.name}`)}`}
-                      className="mt-3 inline-flex items-center gap-2 border-b border-ink/30 pb-0.5 text-[0.9375rem] hover:border-ink"
-                    >
-                      Email {p.name.split(" ")[0]}
-                    </a>
+                    <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
+                      {p.button && (
+                        <Link
+                          href={p.button.href}
+                          className="inline-flex min-h-12 items-center gap-3 bg-navy-deep px-6 font-serif text-[1.0625rem] text-ivory transition-colors [font-variation-settings:'opsz'_18] hover:bg-navy"
+                        >
+                          {p.button.label} <Arrow />
+                        </Link>
+                      )}
+                      <a
+                        href={`mailto:${p.email ?? "info@sloanestreetauctions.com"}?subject=${encodeURIComponent(`Valuation enquiry: ${d.name}`)}`}
+                        className="inline-flex items-center gap-2 border-b border-ink/30 pb-0.5 text-[0.9375rem] hover:border-ink"
+                      >
+                        Email {p.name.split(" ")[0]}
+                      </a>
+                    </div>
                   </div>
                 </li>
               ))}
