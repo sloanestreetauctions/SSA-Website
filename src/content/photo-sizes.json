@@ -647,7 +647,7 @@
     "width": 1023,
     "height": 1200
   },
-  "/images/pages/departments/archive/5e5eeaf5f56c0702ccd98cc17af149ad.webp": {
+  "/images/pages/departments/archive/5e5eeaf5f56c0702ccd98cc17af149ad-v2.webp": {
     "width": 1200,
     "height": 860
   },
@@ -663,8 +663,8 @@
     "width": 957,
     "height": 1200
   },
-  "/images/pages/departments/archive/61f8f231d8585e35427551a13ae8de89.webp": {
-    "width": 1092,
+  "/images/pages/departments/archive/61f8f231d8585e35427551a13ae8de89-v2.webp": {
+    "width": 980,
     "height": 1200
   },
   "/images/pages/departments/archive/62add3bb83ee746f37019e19e92199cd.webp": {
@@ -1202,6 +1202,14 @@
   "/images/pages/departments/cutouts/home-departments-items-5-picture2-image-v2.webp": {
     "width": 1200,
     "height": 814
+  },
+  "/images/pages/departments/cutouts/past-results-items-85-photo-image-v2.webp": {
+    "width": 1017,
+    "height": 1169
+  },
+  "/images/pages/departments/cutouts/past-results-items-86-photo-image-v2.webp": {
+    "width": 1200,
+    "height": 923
   },
   "/images/pages/highlights/items/0/photo/image.jpg": {
     "height": 1291,
