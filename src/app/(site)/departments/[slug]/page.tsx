@@ -71,6 +71,21 @@ export default async function DepartmentPage({ params }: { params: Promise<{ slu
     return { ...lot, ratio: size ? size.width / size.height : 1 };
   });
   const others = departments().filter((o) => o.slug !== slug);
+  const priceOf = (p: string | null) => Number((p ?? "").replace(/[^\d]/g, "")) || 0;
+  const byPrice = [...lots].sort((a, b) => priceOf(b.price) - priceOf(a.price));
+  const top = byPrice[0];
+  const runnersUp = byPrice.slice(1, 4);
+  const featured = new Set([top, ...runnersUp].filter(Boolean).map((l) => l.image));
+  const years = lots.map((l) => l.year).filter(Boolean).sort();
+  const firstYear = years[0] ?? null;
+  // The rest, one chapter per year, newest first.
+  const chapters = new Map<string, typeof lots>();
+  for (const lot of lots) {
+    if (featured.has(lot.image)) continue;
+    const key = lot.year ?? "More results";
+    chapters.set(key, [...(chapters.get(key) ?? []), lot]);
+  }
+  const chapterList = [...chapters.entries()].sort(([a], [b]) => (a === "More results" ? 1 : b === "More results" ? -1 : b.localeCompare(a)));
 
   return (
     <>
@@ -86,9 +101,23 @@ export default async function DepartmentPage({ params }: { params: Promise<{ slu
           </div>
           <div className="shell pt-6">
             <Breadcrumbs items={[{ label: "What we sell", href: "/#departments-title" }, { label: d.name }]} />
-            {d.intro && (
-              <p className={`${serifText} mt-8 max-w-[46rem] pb-4 text-[1.375rem] leading-[1.5] text-ink-soft md:text-[1.5rem]`}>{d.intro}</p>
-            )}
+            <div className="mt-8 grid gap-10 pb-6 md:grid-cols-12 md:items-end md:gap-8">
+              {d.intro && (
+                <p className={`${serifText} text-[1.375rem] leading-[1.5] text-ink-soft md:col-span-7 md:text-[1.5rem]`}>{d.intro}</p>
+              )}
+              <dl className="grid grid-cols-3 gap-4 border-t border-line pt-5 md:col-span-4 md:col-start-9 md:border-t-0 md:border-l md:pt-0 md:pl-8">
+                {[
+                  ["Results shown", String(lots.length)],
+                  ["Top price", top?.price ?? ""],
+                  ["Selling since", firstYear ?? ""],
+                ].map(([label, value]) => (
+                  <div key={label}>
+                    <dt className="type-label text-ink-soft">{label}</dt>
+                    <dd className="mt-2 font-serif text-[1.5rem] leading-none font-[360] text-navy-deep [font-variation-settings:'opsz'_36] md:text-[1.75rem]">{value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
           </div>
         </>
       ) : (
@@ -106,94 +135,92 @@ export default async function DepartmentPage({ params }: { params: Promise<{ slu
       </div>
 
       )}
-      <section aria-labelledby="sold-title" className="shell pb-16 md:pb-24">
-        <div className="mb-8 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2 border-t border-line pt-8 md:mb-10">
-          <h2 id="sold-title" className="font-serif text-[1.75rem] leading-tight font-[380] [font-variation-settings:'opsz'_36] md:text-[2.25rem]">
-            Sold at Sloane Street Auctions
-          </h2>
-          <p className="type-label text-ink-soft">{lots.length} lots sold</p>
-        </div>
-        {VARIANT !== "grid" ? (
-          <div className={VARIANT === "wall" || VARIANT === "both" ? "-mx-5 bg-[#e6dfd3] px-5 py-12 md:mx-0 md:px-12 md:py-16" : ""}>
-            {/* Phones: two columns. Larger screens: hung rows of shared height. */}
-            <ul className="grid grid-cols-2 gap-x-4 gap-y-10 md:hidden">
-              {lots.map((lot) => (
-                <li key={lot.image}><HungLot lot={lot} /></li>
-              ))}
-            </ul>
-            <div className="hidden flex-col gap-14 md:flex">
-              {hangRows(lots, 3.4).map((row, r) => (
-                <ul key={r} className="flex items-end gap-10 lg:gap-14">
-                  {row.map((lot) => (
-                    <li key={lot.image} className="min-w-0" style={{ flex: `${Math.min(Math.max(lot.ratio, 0.55), 2.2)} 1 0%` }}>
-                      <HungLot lot={lot} />
-                    </li>
-                  ))}
-                  {row.reduce((a, l) => a + Math.min(Math.max(l.ratio, 0.55), 2.2), 0) < 2.4 && <li aria-hidden="true" style={{ flex: `${3.4 - row.reduce((a, l) => a + Math.min(Math.max(l.ratio, 0.55), 2.2), 0)} 1 0%` }} />}
-                </ul>
-              ))}
+      {top && (
+        <section aria-labelledby="best-title" className="shell pt-10 pb-16 md:pt-14 md:pb-24">
+          <h2 id="best-title" className="type-eyebrow mb-8 text-ink-soft md:mb-10">Our best results</h2>
+          <div className="grid gap-10 md:grid-cols-12 md:items-center md:gap-12">
+            <div className="md:col-span-7">
+              <div className="flex items-center justify-center bg-[#e6dfd3] px-8 py-10 md:min-h-[34rem] md:px-14 md:py-14">
+                <div className="w-full" style={{ maxWidth: `min(100%, ${Math.round(30 * Math.min(Math.max(top.ratio, 0.55), 2.2))}rem)` }}>
+                  <HungLot lot={top} bare />
+                </div>
+              </div>
+            </div>
+            <div className="md:col-span-5">
+              <p className="type-label text-gold-ink">Top price in this department</p>
+              {top.maker && <p className="mt-5 font-sans text-[0.8125rem] tracking-[0.14em] text-ink-soft uppercase">{top.maker}</p>}
+              {top.title && <h3 className="mt-2 font-serif text-[2rem] leading-[1.12] font-[360] [font-variation-settings:'opsz'_60] md:text-[2.5rem]">{top.title}</h3>}
+              <p className="mt-6 font-serif text-[2.5rem] leading-none font-[340] text-gold-ink [font-variation-settings:'opsz'_72] md:text-[3.25rem]">
+                <span className="sr-only">Sold for </span>
+                {top.price}
+              </p>
+              {(top.sale || top.year) && <p className="mt-3 text-[0.9375rem] text-ink-soft">{[top.sale, top.year && !top.sale?.includes(top.year) ? top.year : null].filter(Boolean).join(", ")}</p>}
+              {top.link && (
+                <a href={top.link} className="mt-8 inline-flex items-center gap-3 border-b border-ink/30 pb-1 font-serif text-[1.0625rem] hover:border-ink">
+                  See the lot <Arrow />
+                </a>
+              )}
             </div>
           </div>
-        ) : (
-        <ul className="grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 md:gap-x-6 md:gap-y-14 lg:grid-cols-4">
-          {lots.map((lot) => {
-            const body = (
-              <>
-                <div
-                  className="relative aspect-[4/5] overflow-hidden"
-                  style={{ background: "radial-gradient(ellipse 85% 75% at 50% 42%, #efebe4 0%, #e3dccf 60%, #d6cebf 100%)" }}
-                >
-                  <div className="absolute inset-[12%] flex items-center justify-center [container-type:size]">
-                    <div
-                      className="relative transition-transform duration-[900ms] ease-(--ease-gallery) group-hover:scale-[1.05] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-                      style={{
-                        aspectRatio: `${lot.ratio}`,
-                        width: `min(100cqw, calc(100cqh * ${lot.ratio}))`,
-                        boxShadow: lot.cutout ? undefined : "0 16px 26px -12px rgba(50,38,25,.42), 0 2px 6px rgba(50,38,25,.12)",
-                      }}
-                    >
-                      <Image
-                        src={versioned(lot.image)}
-                        alt={lot.alt}
-                        fill
-                        sizes="(min-width: 1024px) 22vw, (min-width: 768px) 30vw, 45vw"
-                        className="object-contain"
-                        style={lot.cutout ? { filter: "drop-shadow(0 10px 8px rgba(60,45,30,.2))" } : undefined}
-                      />
-                    </div>
-                  </div>
+          {runnersUp.length > 0 && (
+            <ul className="mt-14 grid grid-cols-2 gap-x-6 gap-y-10 md:mt-20 md:grid-cols-3 md:gap-x-10">
+              {runnersUp.map((lot) => (
+                <li key={lot.image} className="last:max-md:hidden">
+                  <FramedLot lot={lot} />
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      )}
+
+      <section aria-labelledby="sold-title" className="bg-[#e6dfd3] py-16 md:py-24">
+        <div className="shell">
+          <div className="mb-12 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2 md:mb-16">
+            <h2 id="sold-title" className="font-serif text-[2rem] leading-tight font-[360] [font-variation-settings:'opsz'_60] md:text-[2.75rem]">
+              Sold at Sloane Street Auctions
+            </h2>
+            <nav aria-label="Jump to a year" className="flex flex-wrap gap-x-5 gap-y-2">
+              {chapterList.map(([year]) => (
+                <a key={year} href={`#year-${year.replace(/\W+/g, "-")}`} className="type-label text-ink-soft hover:text-navy">
+                  {year}
+                </a>
+              ))}
+            </nav>
+          </div>
+          {chapterList.map(([year, group]) => (
+            <div key={year} id={`year-${year.replace(/\W+/g, "-")}`} className="scroll-mt-28 border-t border-[#cfc4b2] py-12 md:grid md:grid-cols-12 md:gap-8 md:py-16">
+              <div className="mb-8 md:col-span-2 md:mb-0">
+                <div className="md:sticky md:top-32">
+                  <h3 className="font-serif text-[2.75rem] leading-none font-[300] text-navy-deep [font-variation-settings:'opsz'_72] md:text-[3.5rem]">{year}</h3>
+                  <p className="type-label mt-3 text-ink-soft">{group.length} {group.length === 1 ? "lot" : "lots"}</p>
                 </div>
-                <div className={`${serifText} mt-4`}>
-                  {lot.maker && <p className="line-clamp-1 font-sans text-[0.6875rem] tracking-[0.14em] text-ink-soft uppercase md:text-[0.75rem]">{lot.maker}</p>}
-                  {lot.title && <h3 className="mt-1 line-clamp-3 text-[1.0625rem] leading-snug [font-variation-settings:'opsz'_36] md:text-[1.1875rem]">{lot.title}</h3>}
-                  {lot.price && (
-                    <p className="mt-1.5 text-[1.125rem] text-gold-ink md:text-[1.25rem]">
-                      <span className="sr-only">Sold for </span>
-                      {lot.price}
-                    </p>
-                  )}
-                  {(lot.sale || lot.year) && (
-                    <p className="mt-1 line-clamp-1 font-sans text-[0.75rem] text-ink-soft">
-                      {[lot.sale, lot.year && !lot.sale?.includes(lot.year) ? lot.year : null].filter(Boolean).join(", ")}
-                    </p>
-                  )}
+              </div>
+              <div className="md:col-span-10">
+                <ul className="grid grid-cols-2 gap-x-4 gap-y-10 md:hidden">
+                  {group.map((lot) => (
+                    <li key={lot.image}><HungLot lot={lot} /></li>
+                  ))}
+                </ul>
+                <div className="hidden flex-col gap-14 md:flex">
+                  {hangRows(group, 3).map((row, r) => {
+                    const used = row.reduce((a, l) => a + Math.min(Math.max(l.ratio, 0.55), 2.2), 0);
+                    return (
+                      <ul key={r} className="flex items-end gap-10 lg:gap-12">
+                        {row.map((lot) => (
+                          <li key={lot.image} className="min-w-0" style={{ flex: `${Math.min(Math.max(lot.ratio, 0.55), 2.2)} 1 0%` }}>
+                            <HungLot lot={lot} />
+                          </li>
+                        ))}
+                        {used < 2.2 && <li aria-hidden="true" style={{ flex: `${3 - used} 1 0%` }} />}
+                      </ul>
+                    );
+                  })}
                 </div>
-              </>
-            );
-            return (
-              <li key={lot.image}>
-                {lot.link ? (
-                  <a href={lot.link} className="group block">
-                    {body}
-                  </a>
-                ) : (
-                  <div className="group">{body}</div>
-                )}
-              </li>
-            );
-          })}
-        </ul>
-        )}
+              </div>
+            </div>
+          ))}
+        </div>
       </section>
 
       <section className="theme-dark bg-navy-deep text-ivory">
@@ -248,7 +275,7 @@ export default async function DepartmentPage({ params }: { params: Promise<{ slu
 type ShownLot = ReturnType<typeof departmentLots>[number] & { ratio: number };
 
 /** One lot on the wall: the picture at its true shape with a soft shadow (none for cut-out objects), caption beneath. */
-function HungLot({ lot }: { lot: ShownLot }) {
+function HungLot({ lot, bare = false }: { lot: ShownLot; bare?: boolean }) {
   const r = Math.min(Math.max(lot.ratio, 0.55), 2.2);
   const body = (
     <>
@@ -268,7 +295,7 @@ function HungLot({ lot }: { lot: ShownLot }) {
           style={lot.cutout ? { filter: "drop-shadow(0 10px 8px rgba(60,45,30,.2))" } : undefined}
         />
       </div>
-      <div className={`${serifText} mt-4`}>
+      {!bare && <div className={`${serifText} mt-4`}>
         {lot.maker && <p className="line-clamp-1 font-sans text-[0.6875rem] tracking-[0.14em] text-ink-soft uppercase">{lot.maker}</p>}
         {lot.title && <h3 className="mt-1 line-clamp-2 text-[1.0625rem] leading-snug [font-variation-settings:'opsz'_36]">{lot.title}</h3>}
         <p className="mt-1 flex flex-wrap items-baseline gap-x-3 text-[0.8125rem] text-ink-soft">
@@ -280,6 +307,53 @@ function HungLot({ lot }: { lot: ShownLot }) {
           )}
           {(lot.sale || lot.year) && <span className="line-clamp-1 font-sans text-[0.75rem]">{lot.year && !lot.sale?.includes(lot.year) ? `${lot.sale ? `${lot.sale}, ` : ""}${lot.year}` : lot.sale}</span>}
         </p>
+      </div>}
+    </>
+  );
+  return lot.link ? (
+    <a href={lot.link} className="group block">
+      {body}
+    </a>
+  ) : (
+    <div className="group">{body}</div>
+  );
+}
+
+/** A runner-up result: the picture centred in a stone mount of one shape, so three sit level, with a fuller caption. */
+function FramedLot({ lot }: { lot: ShownLot }) {
+  const body = (
+    <>
+      <div className="relative aspect-[4/5] bg-[#e6dfd3]">
+        <div className="absolute inset-[13%] flex items-center justify-center [container-type:size]">
+          <div
+            className="relative transition-transform duration-[900ms] ease-(--ease-gallery) group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+            style={{
+              aspectRatio: `${lot.ratio}`,
+              width: `min(100cqw, calc(100cqh * ${lot.ratio}))`,
+              boxShadow: lot.cutout ? undefined : "0 18px 30px -14px rgba(50,38,25,.45), 0 2px 6px rgba(50,38,25,.14)",
+            }}
+          >
+            <Image
+              src={versioned(lot.image)}
+              alt={lot.alt}
+              fill
+              sizes="(min-width: 768px) 30vw, 45vw"
+              className="object-contain"
+              style={lot.cutout ? { filter: "drop-shadow(0 10px 8px rgba(60,45,30,.2))" } : undefined}
+            />
+          </div>
+        </div>
+      </div>
+      <div className={`${serifText} mt-5`}>
+        {lot.maker && <p className="line-clamp-1 font-sans text-[0.6875rem] tracking-[0.14em] text-ink-soft uppercase md:text-[0.75rem]">{lot.maker}</p>}
+        {lot.title && <h3 className="mt-1.5 line-clamp-2 text-[1.125rem] leading-snug [font-variation-settings:'opsz'_36] md:text-[1.3125rem]">{lot.title}</h3>}
+        {lot.price && (
+          <p className="mt-2 text-[1.375rem] text-gold-ink md:text-[1.625rem]">
+            <span className="sr-only">Sold for </span>
+            {lot.price}
+          </p>
+        )}
+        {(lot.sale || lot.year) && <p className="mt-1 line-clamp-1 font-sans text-[0.75rem] text-ink-soft">{[lot.sale, lot.year && !lot.sale?.includes(lot.year) ? lot.year : null].filter(Boolean).join(", ")}</p>}
       </div>
     </>
   );

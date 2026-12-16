@@ -54,14 +54,21 @@ export function department(slug: string) {
 const isCutout = (image: string, onWhite?: boolean | null) => Boolean(onWhite) || /\.(webp|png)$/i.test(image);
 const tidyMaker = (m?: string | null) => (m ? m.replace(/\s*\([^)]*\d{4}[^)]*\)\s*/g, " ").trim() : null);
 const yearOf = (s?: string | null) => s?.match(/\b(19|20)\d{2}\b/)?.[0] ?? null;
+/** Long official sale names, shortened for captions. */
+const shortSale = (sale?: string | null) =>
+  sale ? sale.replace(/^The Baroness Margaret Thatcher.*$/, "The Baroness Thatcher Auction").replace(/^The Winter Fine Art, Old Masters.*$/, "The Winter Fine Art Sale") : null;
 const priceValue = (p?: string | null) => Number((p ?? "").replace(/[^\d]/g, "")) || 0;
 
 export function departmentLots(slug: string): DepartmentLot[] {
   const seen = new Set<string>();
   const dated: { lot: DepartmentLot; when: string }[] = [];
+  const lotId = (link?: string | null) => link?.match(/lot\/([0-9a-f]{32})/i)?.[1]?.toLowerCase() ?? null;
   const add = (lot: DepartmentLot, when = "") => {
-    if (seen.has(lot.image)) return;
+    const id = lotId(lot.link);
+    if (seen.has(lot.image) || (id && seen.has(id))) return;
     seen.add(lot.image);
+    if (id) seen.add(id);
+    lot.sale = shortSale(lot.sale);
     dated.push({ lot, when });
   };
 
@@ -74,7 +81,20 @@ export function departmentLots(slug: string): DepartmentLot[] {
   ] as const) {
     if (!hasPhoto(pic)) continue;
     const [who, price] = (label ?? "").split("·").map((s) => s.trim());
-    add({ image: pic.image, alt: pic.alt ?? "", maker: null, title: who || pic.alt || null, price: price || null, sale: null, year: null, link: null, cutout: isCutout(pic.image, pic.onWhite), dark: false }, "9999");
+    // Find the same lot in the sold archive (a word of the label and the same price) for its sale, year and link.
+    const words = (who ?? "").toLowerCase().split(/[^\p{L}\d]+/u).filter((w) => w.length >= 4);
+    const sources: ArchiveLot[] = [
+      ...(archive as { items: ArchiveLot[] }).items,
+      ...[...(highlights.items ?? []), ...(pastResults.items ?? [])].map((l) => ({
+        department: l.department ?? "", maker: l.maker ?? null, title: l.title ?? "", price: l.price ?? "",
+        sale: l.sale ?? "", date: ("date" in l && typeof l.date === "string" ? l.date : null) ?? yearOf(l.sale) ?? "", link: l.link ?? "", image: "", alt: "",
+      })),
+    ];
+    const match = sources.find((a) => a.price === price && words.some((w) => `${a.maker ?? ""} ${a.title}`.toLowerCase().includes(w)));
+    add(
+      { image: pic.image, alt: pic.alt ?? "", maker: match ? tidyMaker(match.maker) : null, title: match ? match.title : who || pic.alt || null, price: price || null, sale: match?.sale ?? null, year: yearOf(match?.date), link: match?.link ?? null, cutout: isCutout(pic.image, pic.onWhite), dark: false },
+      match?.date ?? "9999",
+    );
   }
 
   for (const lot of highlights.items ?? []) {
