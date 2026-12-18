@@ -39,6 +39,12 @@ export async function getSales() {
 }
 
 const auctionId = (link?: string | null) => link?.match(/\/catalogue\/([0-9a-f]{32})\//i)?.[1]?.toLowerCase() ?? null;
+/** Easy Live's Register to Bid page for a catalogue address: /auction-registration/<id>/<name>/. */
+const registrationFor = (catalogue: string) => {
+  const u = new URL(catalogue);
+  const [, id, , name] = u.pathname.split("/").filter(Boolean);
+  return new URL(`/auction-registration/${id}/${name}/`, u.origin).toString();
+};
 const slash = (url: string) => (url.endsWith("/") ? url : `${url}/`);
 const onEasyLive = (link?: string | null) => {
   if (!link || !easyLive.site) return false;
@@ -63,12 +69,12 @@ function withEasyLive(sales: readonly CalendarSale[], feed: readonly EasyLiveAuc
       feed.find((a) => !used.has(a.id) && own && a.id === own) ??
       (own || (s as { kind?: string | null }).kind === "timed" ? undefined : feed.find((a) => !used.has(a.id) && a.date && a.date === s.date));
     if (el) used.add(el.id);
-    const catalogue = s.catalogueLink || el?.catalogue || null;
+    const catalogue = s.catalogueLink || (el?.catalogueReady ? el.catalogue : null) || null;
     const easyLiveCatalogue = catalogue && onEasyLive(catalogue) ? slash(catalogue) : null;
     return {
       ...s,
       catalogueLink: catalogue,
-      registerLink: el?.register ?? (easyLiveCatalogue ? `${easyLiveCatalogue}register/` : null),
+      registerLink: el?.register ?? (easyLiveCatalogue ? registrationFor(easyLiveCatalogue) : null),
       liveLink: s.liveLink || el?.bidLive || (easyLiveCatalogue ? `${easyLiveCatalogue}bid-live/` : null),
       easyLiveNow: el?.liveNow ?? false,
     };
@@ -80,7 +86,7 @@ function withEasyLive(sales: readonly CalendarSale[], feed: readonly EasyLiveAuc
       kind: a.kind,
       date: a.date ?? today,
       time: a.time,
-      catalogueLink: a.catalogue,
+      catalogueLink: a.catalogueReady ? a.catalogue : null,
       registerLink: a.register,
       liveLink: a.bidLive,
       easyLiveNow: a.liveNow,
