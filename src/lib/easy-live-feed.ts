@@ -23,6 +23,8 @@ export type EasyLiveAuction = {
   /** Easy Live shows "Live Now" on it. */
   liveNow: boolean;
   catalogue: string;
+  /** False while Easy Live shows "Coming Soon" instead of the catalogue. */
+  catalogueReady: boolean;
   register: string;
   /** The live bidding window (Easy Live opens it as a pop-up). */
   bidLive: string;
@@ -76,7 +78,13 @@ export function parseEasyLiveList(html: string, site: string): EasyLiveAuction[]
     const startDate = decode(ld.match(/"startDate":\s*"([^"]*)"/)?.[1] ?? "");
     let [date, time]: (string | null)[] = startDate ? [startDate.slice(0, 10), startDate.slice(11, 16) || null] : [null, null];
     if (!date) [date, time] = dateFromText(decode(block.replace(/<[^>]+>/g, " ")));
-    const register = block.match(/href="(\/catalogue\/[^"]*\/register\/)"/i)?.[1];
+    // Easy Live's own "Register to Bid" button (e.g. /auction-registration/<id>/<name>/).
+    const register =
+      block.match(/<a[^>]*href="([^"]+)"[^>]*>\s*Register to Bid\s*<\/a>/i)?.[1] ??
+      block.match(/href="(\/auction-registration\/[^"]+)"/i)?.[1] ??
+      block.match(/href="(\/catalogue\/[^"]*\/register\/)"/i)?.[1];
+    const slug = cat[1].split("/").filter(Boolean).pop();
+    const catalogueReady = !/>\s*Coming Soon\s*</i.test(block);
     const live = block.match(/showBiddingConsole\('([^']+)'\)/i)?.[1];
     const image = block.match(/<img[^>]*src="(https:\/\/content\.easyliveauction\.com\/[^"]+)"/i)?.[1] ?? null;
     out.push({
@@ -87,7 +95,8 @@ export function parseEasyLiveList(html: string, site: string): EasyLiveAuction[]
       kind: /aucTypeT/.test(block.slice(0, 200)) ? "timed" : "live",
       liveNow: /Live(&nbsp;|\s)Now/i.test(block),
       catalogue,
-      register: register ? abs(register) : `${catalogue}register/`,
+      catalogueReady,
+      register: register ? abs(register) : abs(`/auction-registration/${id}/${slug}/`),
       bidLive: live ? abs(live) : `${catalogue}bid-live/`,
       image,
     });

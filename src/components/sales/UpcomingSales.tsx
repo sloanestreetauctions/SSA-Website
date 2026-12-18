@@ -119,9 +119,9 @@ export function NextSale({ sale, priority = false }: { sale: Sale; priority?: bo
               {calendar.live?.buttonLabel || "Watch and bid live"} <Arrow />
             </LiveBidLink>
           )}
-          {(sale.registerLink || easyLive.register) && (
+          {sale.registerLink && (
             <a
-              href={(sale.registerLink || easyLive.register)!}
+              href={sale.registerLink}
               className="group inline-flex min-h-14 items-center gap-3.5 bg-navy-deep px-8 font-serif text-[1.125rem] text-ivory hover:bg-navy-soft"
             >
               Register to bid <Arrow />
