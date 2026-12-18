@@ -1,5 +1,6 @@
 import { calendar } from "@/content";
 import { getSales } from "@/lib/sales";
+import { LiveBidLink } from "./LiveBidLink";
 
 /**
  * LIVE NOW — a slim bar across the top of every page, shown only on the day
@@ -13,9 +14,9 @@ export async function LiveBar() {
   return (
     <aside aria-label="Live sale" className="bg-[#c8a8b1] text-navy-deep">
       {liveNow.map((sale, i) => (
-        <a
+        <LiveBidLink
           key={`${sale.title}-${i}`}
-          href={sale.liveLink ?? undefined}
+          href={sale.liveLink!}
           className="group shell flex min-h-11 flex-wrap items-center justify-center gap-x-4 gap-y-1 py-2.5 text-center font-sans text-[0.75rem] sm:text-[0.8125rem]"
         >
           <span className="inline-flex items-center gap-2 font-[600] tracking-[0.22em] text-navy-deep uppercase">
@@ -26,7 +27,7 @@ export async function LiveBar() {
           <span className="inline-flex items-center gap-1.5 font-[500] tracking-[0.04em] text-navy-deep underline decoration-navy-deep/40 underline-offset-[5px] group-hover:decoration-navy-deep">
             {words.buttonLabel || "Bid live"} <span aria-hidden="true">→</span>
           </span>
-        </a>
+        </LiveBidLink>
       ))}
     </aside>
   );

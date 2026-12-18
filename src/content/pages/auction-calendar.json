@@ -1,7 +1,8 @@
 {
   "easyLive": {
     "site": "https://auctions.sloanestreetauctions.com",
-    "signIn": "https://auctions.sloanestreetauctions.com/login"
+    "signIn": "https://auctions.sloanestreetauctions.com/login/",
+    "register": "https://auctions.sloanestreetauctions.com/register/"
   },
   "deadlines": {
     "label": "Consign by",

@@ -4,6 +4,7 @@ import { calendar, easyLive, hasPhoto } from "@/content";
 import { formatSaleDate, formatShortDate, saleDateParts } from "@/lib/format";
 import type { Sale } from "@/lib/sales";
 import { AddToCalendar } from "./AddToCalendar";
+import { LiveBidLink } from "./LiveBidLink";
 
 /**
  * UPCOMING AUCTIONS — the next sale large, then every later sale as one tidy
@@ -109,9 +110,18 @@ export function NextSale({ sale, priority = false }: { sale: Sale; priority?: bo
         </dl>
 
         <div className="mt-2 flex flex-wrap items-center gap-x-6 gap-y-3.5">
-          {easyLive.signIn && (
+          {sale.live && sale.liveLink && (
+            <LiveBidLink
+              href={sale.liveLink}
+              className="group inline-flex min-h-14 items-center gap-3.5 bg-[#c8a8b1] px-8 font-serif text-[1.125rem] text-navy-deep hover:bg-[#bd99a3]"
+            >
+              <span aria-hidden="true" className="size-2 rounded-full bg-[#9e1b2f] motion-safe:animate-pulse" />
+              {calendar.live?.buttonLabel || "Watch and bid live"} <Arrow />
+            </LiveBidLink>
+          )}
+          {(sale.registerLink || easyLive.register) && (
             <a
-              href={easyLive.signIn}
+              href={(sale.registerLink || easyLive.register)!}
               className="group inline-flex min-h-14 items-center gap-3.5 bg-navy-deep px-8 font-serif text-[1.125rem] text-ivory hover:bg-navy-soft"
             >
               Register to bid <Arrow />
@@ -199,6 +209,20 @@ export function LaterSales({ sales }: { sales: Sale[] }) {
                     )}
                   </p>
                   <div className="col-span-2 flex flex-wrap items-center gap-x-6 gap-y-1 md:col-span-1 md:justify-end">
+                    {sale.live && sale.liveLink && (
+                      <LiveBidLink
+                        href={sale.liveLink}
+                        className="inline-flex min-h-11 items-center gap-2 bg-[#c8a8b1] px-4 font-sans text-[0.9375rem] text-navy-deep hover:bg-[#bd99a3]"
+                      >
+                        <span aria-hidden="true" className="size-1.5 rounded-full bg-[#9e1b2f] motion-safe:animate-pulse" />
+                        {calendar.live?.buttonLabel || "Watch and bid live"}
+                      </LiveBidLink>
+                    )}
+                    {sale.registerLink && (
+                      <a href={sale.registerLink} className="inline-flex min-h-11 items-center font-sans text-[0.9375rem] text-ink underline decoration-ink/30 underline-offset-4 hover:text-navy hover:decoration-navy">
+                        Register to bid
+                      </a>
+                    )}
                     {sale.date && <AddToCalendar sale={sale} variant="link" align="right" />}
                     {hasViewing && (
                       <label

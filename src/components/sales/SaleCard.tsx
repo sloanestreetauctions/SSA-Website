@@ -5,6 +5,7 @@ import { formatShortDate, saleDateParts } from "@/lib/format";
 import { calendar } from "@/content";
 import type { Sale } from "@/lib/sales";
 import { googleCalendarUrl, saleEventId } from "@/lib/calendar-event";
+import { LiveBidLink } from "./LiveBidLink";
 
 /**
  * One sale from the Auction calendar. The whole card links to the sale's
@@ -124,13 +125,13 @@ export function SaleCard({
           </div>
         )}
         {!past && sale.live && sale.liveLink && (
-          <a
+          <LiveBidLink
             href={sale.liveLink}
             className="relative z-10 mt-4 inline-flex min-h-12 items-center gap-3 self-start bg-navy-deep px-6 font-serif text-[1.125rem] text-ivory hover:bg-navy-soft"
           >
             <span aria-hidden="true" className="size-2 rounded-full bg-[#e5534b] motion-safe:animate-pulse" />
             {calendar.live?.buttonLabel || "Bid live"} <Arrow />
-          </a>
+          </LiveBidLink>
         )}
         {!past && sale.consigning && sale.consignmentDeadline && (
           <p className="mt-3 inline-flex items-center gap-2 self-start border-l-2 border-gold pl-3 font-sans text-[0.9375rem] text-ink">

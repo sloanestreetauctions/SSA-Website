@@ -207,7 +207,11 @@ export default config({
           }),
           signIn: fields.url({
             label: "Sign in / create account page",
-            description: "Where “Sign in or register to bid” goes. Leave empty until Easy Live gives you the address.",
+            description: "Where “Sign in” goes, e.g. https://auctions.sloanestreetauctions.com/login/ (keep the slash at the end).",
+          }),
+          register: fields.url({
+            label: "Create account (register to bid) page",
+            description: "Where the “Register to bid” buttons go, e.g. https://auctions.sloanestreetauctions.com/register/ (keep the slash at the end). If empty, they use the sign-in page.",
           }),
           lotSearch: fields.url({
             label: "Lot search page",
