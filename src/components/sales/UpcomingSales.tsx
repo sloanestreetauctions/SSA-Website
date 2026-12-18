@@ -109,9 +109,9 @@ export function NextSale({ sale, priority = false }: { sale: Sale; priority?: bo
         </dl>
 
         <div className="mt-2 flex flex-wrap items-center gap-x-6 gap-y-3.5">
-          {easyLive.signIn && (
+          {easyLive.register && (
             <a
-              href={easyLive.signIn}
+              href={easyLive.register}
               className="group inline-flex min-h-14 items-center gap-3.5 bg-navy-deep px-8 font-serif text-[1.125rem] text-ivory hover:bg-navy-soft"
             >
               Register to bid <Arrow />

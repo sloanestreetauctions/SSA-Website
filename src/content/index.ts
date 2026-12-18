@@ -125,6 +125,8 @@ export const isShown = (section: { show?: boolean } | null | undefined): boolean
 export const easyLive = {
   site: calendar.easyLive.site ?? null,
   signIn: calendar.easyLive.signIn ?? null,
+  // “Register to bid” buttons: Easy Live's create-account page, else the sign-in page.
+  register: (calendar.easyLive as { register?: string | null }).register ?? calendar.easyLive.signIn ?? null,
   lotSearch: (calendar.easyLive as { lotSearch?: string | null }).lotSearch ?? null,
 };
 
