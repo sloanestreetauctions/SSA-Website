@@ -4,11 +4,25 @@
   "intro": "Sales, discoveries and stories from the saleroom, as reported in the press.",
   "articles": [
     {
+      "keyword": "Owl",
+      "publication": "Antique Collecting",
+      "headline": "Magritte’s Pipe-Smoking Owl Drawing Sells for £217,600",
+      "date": "December 2026",
+      "link": "https://antique-collecting.co.uk/2026/12/15/magrittes-pipe-smoking-owl-drawing-sells-for-217600/"
+    },
+    {
       "keyword": "Magritte",
       "publication": "Antiques Trade Gazette",
       "headline": "René Magritte owl sketch flies above estimate",
       "date": "December 2026",
       "link": "https://www.antiquestradegazette.com/news/2026/rene-magritte-owl-sketch-flies-above-estimate"
+    },
+    {
+      "keyword": "Dachshund",
+      "publication": "Antique Collecting",
+      "headline": "Queen Victoria’s Dachshund Etching Heads to Auction",
+      "date": "November 2026",
+      "link": "https://antique-collecting.co.uk/2026/11/20/queen-victorias-dachshund-etching-heads-to-auction/"
     },
     {
       "keyword": "Marco Pierre White",
